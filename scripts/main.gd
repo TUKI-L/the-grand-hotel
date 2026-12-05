@@ -1,0 +1,425 @@
+extends Control
+## Draws the current room from Rooms.DATA: background (art or grey box),
+## doors, clickable spots, back arrow, inventory bar and messages.
+##
+## Debug keys (only in debug builds): F1 previous stage, F2 next stage,
+## F3 unlock every room, F4 new game.
+
+const W := 1280.0
+const H := 720.0
+const DOOR_TOP := 120.0
+const DOOR_H := 280.0
+
+var bg: ColorRect
+var art: TextureRect
+var title: Label
+var subtitle: Label
+var layer: Control
+var msg: Label
+var inv_bar: HBoxContainer
+var stage_label: Label
+var code_panel: PanelContainer
+var code_edit: LineEdit
+var code_pending: Dictionary = {}
+var seq_panel: PanelContainer
+var seq_prompt: Label
+var seq_options: HBoxContainer
+var seq_progress: Label
+var seq_pending: Dictionary = {}
+var seq_picked: Array = []
+
+
+func _ready() -> void:
+	_build_ui()
+	GameState.changed.connect(refresh)
+	refresh()
+	say("You wake up. The hotel is warm and full of music.")
+
+
+# ---------- UI building ----------
+
+func _build_ui() -> void:
+	bg = ColorRect.new()
+	bg.size = Vector2(W, H)
+	add_child(bg)
+
+	art = TextureRect.new()
+	art.size = Vector2(W, H)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(art)
+
+	title = Label.new()
+	title.position = Vector2(40, 24)
+	title.add_theme_font_size_override("font_size", 34)
+	add_child(title)
+
+	subtitle = Label.new()
+	subtitle.position = Vector2(42, 70)
+	subtitle.modulate = Color(1, 1, 1, 0.6)
+	add_child(subtitle)
+
+	stage_label = Label.new()
+	stage_label.position = Vector2(W - 200, 24)
+	stage_label.size = Vector2(160, 30)
+	stage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	stage_label.modulate = Color(1, 1, 1, 0.6)
+	add_child(stage_label)
+
+	layer = Control.new()
+	layer.size = Vector2(W, H)
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(layer)
+
+	msg = Label.new()
+	msg.position = Vector2(40, 612)
+	msg.size = Vector2(W - 80, 30)
+	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(msg)
+
+	var bar_bg := ColorRect.new()
+	bar_bg.color = Color(0, 0, 0, 0.45)
+	bar_bg.position = Vector2(0, 650)
+	bar_bg.size = Vector2(W, 70)
+	add_child(bar_bg)
+
+	inv_bar = HBoxContainer.new()
+	inv_bar.position = Vector2(40, 660)
+	inv_bar.size = Vector2(W - 80, 50)
+	inv_bar.add_theme_constant_override("separation", 10)
+	add_child(inv_bar)
+
+	_build_code_panel()
+	_build_sequence_panel()
+
+
+func _build_code_panel() -> void:
+	code_panel = PanelContainer.new()
+	code_panel.position = Vector2(W / 2 - 160, H / 2 - 70)
+	code_panel.size = Vector2(320, 140)
+	code_panel.visible = false
+	var box := VBoxContainer.new()
+	code_panel.add_child(box)
+	var lbl := Label.new()
+	lbl.text = "Enter the code"
+	box.add_child(lbl)
+	code_edit = LineEdit.new()
+	code_edit.max_length = 12
+	code_edit.text_submitted.connect(func(_t): _submit_code())
+	box.add_child(code_edit)
+	var row := HBoxContainer.new()
+	box.add_child(row)
+	var ok := Button.new()
+	ok.text = "Try"
+	ok.pressed.connect(_submit_code)
+	row.add_child(ok)
+	var cancel := Button.new()
+	cancel.text = "Step back"
+	cancel.pressed.connect(func(): code_panel.visible = false)
+	row.add_child(cancel)
+	add_child(code_panel)
+
+
+## A puzzle where you click options in the right order (keys, valves, table setting).
+func _build_sequence_panel() -> void:
+	seq_panel = PanelContainer.new()
+	seq_panel.position = Vector2(W / 2 - 420, H / 2 - 130)
+	seq_panel.size = Vector2(840, 260)
+	seq_panel.visible = false
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 14)
+	seq_panel.add_child(box)
+	seq_prompt = Label.new()
+	seq_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	seq_prompt.custom_minimum_size = Vector2(800, 0)
+	box.add_child(seq_prompt)
+	seq_options = HBoxContainer.new()
+	seq_options.add_theme_constant_override("separation", 10)
+	box.add_child(seq_options)
+	seq_progress = Label.new()
+	seq_progress.modulate = Color(1, 1, 1, 0.7)
+	box.add_child(seq_progress)
+	var row := HBoxContainer.new()
+	box.add_child(row)
+	var reset := Button.new()
+	reset.text = "Start over"
+	reset.pressed.connect(_reset_sequence)
+	row.add_child(reset)
+	var cancel := Button.new()
+	cancel.text = "Step back"
+	cancel.pressed.connect(func(): seq_panel.visible = false)
+	row.add_child(cancel)
+	add_child(seq_panel)
+
+
+func _open_sequence(a: Dictionary) -> void:
+	seq_pending = a
+	seq_prompt.text = a.get("prompt", "")
+	for c in seq_options.get_children():
+		c.queue_free()
+	for opt in a.get("options", []):
+		var b := Button.new()
+		b.text = str(opt)
+		b.custom_minimum_size = Vector2(120, 48)
+		b.pressed.connect(func(): _pick_sequence(str(opt)))
+		seq_options.add_child(b)
+	_reset_sequence()
+	seq_panel.visible = true
+
+
+func _reset_sequence() -> void:
+	seq_picked.clear()
+	seq_progress.text = "..."
+
+
+func _pick_sequence(opt: String) -> void:
+	seq_picked.append(opt)
+	seq_progress.text = " → ".join(PackedStringArray(seq_picked))
+	var answer: Array = seq_pending.get("answer", [])
+	if seq_picked.size() < answer.size():
+		return
+	seq_panel.visible = false
+	var correct := true
+	for i in answer.size():
+		if str(answer[i]) != seq_picked[i]:
+			correct = false
+	if correct:
+		run_actions(seq_pending.get("then", []))
+	else:
+		say(seq_pending.get("fail", "Nothing happens."))
+
+
+func _make_button(text: String, rect: Rect2, fill: Color) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.position = rect.position
+	b.size = rect.size
+	b.clip_text = true
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = fill if state == "normal" else fill.lightened(0.15)
+		sb.border_color = Color(1, 0.9, 0.7, 0.35)
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(6)
+		b.add_theme_stylebox_override(state, sb)
+	layer.add_child(b)
+	return b
+
+
+# ---------- drawing the room ----------
+
+func refresh() -> void:
+	var id: String = GameState.room
+	var r: Dictionary = Rooms.get_room(id)
+
+	# The colour slowly drains away as the stages go on.
+	var base := Color.html(r.get("color", "#444444"))
+	var fade := float(GameState.stage - 1) / 5.0
+	bg.color = base.lerp(Color(0.22, 0.22, 0.22), fade * 0.6).darkened(fade * 0.35)
+	art.texture = _room_art(id)
+
+	title.text = r.get("name", id)
+	subtitle.text = Rooms.FLOORS.get(r.get("floor", ""), "")
+	stage_label.text = "Night %d" % GameState.stage
+
+	for c in layer.get_children():
+		c.queue_free()
+	_draw_doors(r)
+	_draw_spots(r)
+	if r.has("back"):
+		var back_id: String = r["back"]
+		var b := _make_button("▼  " + Rooms.get_room(back_id).get("name", back_id), Rect2(W / 2 - 160, 560, 320, 44), Color(0, 0, 0, 0.35))
+		b.pressed.connect(func(): go_to(back_id))
+	_draw_inventory()
+
+
+func _room_art(id: String) -> Texture2D:
+	for path in ["res://art/rooms/%s_s%d.svg" % [id, GameState.stage], "res://art/rooms/%s.svg" % id]:
+		if ResourceLoader.exists(path):
+			return load(path)
+	return null
+
+
+func _draw_doors(r: Dictionary) -> void:
+	var doors: Array = r.get("doors", [])
+	if doors.is_empty():
+		return
+	var gap := 16.0
+	var w := minf(180.0, (W - 80.0 - gap * (doors.size() - 1)) / doors.size())
+	var total := w * doors.size() + gap * (doors.size() - 1)
+	var x := (W - total) / 2.0
+	for d in doors:
+		var to: String = d if d is String else d["to"]
+		var label: String = Rooms.get_room(to).get("name", to) if d is String else d.get("label", to)
+		var state := GameState.room_state(to)
+		var fill := Color(0.12, 0.08, 0.06, 0.75)
+		if state == "locked":
+			label += "\n(locked)"
+		elif state == "forgotten":
+			label = "?"
+			fill = Color(0.1, 0.1, 0.1, 0.5)
+		var b := _make_button(label, Rect2(x, DOOR_TOP, w, DOOR_H), fill)
+		b.pressed.connect(func(): try_door(to))
+		x += w + gap
+
+
+func _draw_spots(r: Dictionary) -> void:
+	for s in r.get("spots", []):
+		if not _spot_visible(s):
+			continue
+		var rc: Array = s["rect"]
+		var b := _make_button(s.get("label", "?"), Rect2(rc[0], rc[1], rc[2], rc[3]), Color(0.3, 0.22, 0.12, 0.6))
+		b.pressed.connect(func(): run_spot(s))
+
+
+func _spot_visible(s: Dictionary) -> bool:
+	var stages: Array = s.get("stages", [1, GameState.MAX_STAGE])
+	if GameState.stage < stages[0] or GameState.stage > stages[1]:
+		return false
+	if s.has("hide_flag") and GameState.flag(s["hide_flag"]):
+		return false
+	if s.has("show_flag") and not GameState.flag(s["show_flag"]):
+		return false
+	return true
+
+
+func _draw_inventory() -> void:
+	for c in inv_bar.get_children():
+		c.queue_free()
+	if GameState.inventory.is_empty():
+		var empty := Label.new()
+		empty.text = "Your pockets are empty."
+		empty.modulate = Color(1, 1, 1, 0.5)
+		inv_bar.add_child(empty)
+		return
+	for item in GameState.inventory:
+		var b := Button.new()
+		b.text = Rooms.item_name(item)
+		b.toggle_mode = true
+		b.button_pressed = GameState.selected_item == item
+		b.pressed.connect(func(): _select_item(item))
+		inv_bar.add_child(b)
+
+
+func _select_item(item: String) -> void:
+	GameState.selected_item = "" if GameState.selected_item == item else item
+	if GameState.selected_item != "":
+		say(Rooms.item_desc(item))
+	_draw_inventory()
+
+
+# ---------- actions ----------
+
+func say(text: String) -> void:
+	msg.text = text
+
+
+func go_to(id: String) -> void:
+	GameState.room = id
+	GameState.save_game()
+	refresh()
+
+
+func try_door(id: String) -> void:
+	match GameState.room_state(id):
+		"open":
+			go_to(id)
+		"forgotten":
+			say("You stand at the door, but you can't remember what was behind it.")
+		"locked":
+			var key: String = Rooms.get_room(id).get("key", "")
+			if key != "" and GameState.has_item(key):
+				GameState.unlock(id)
+				say("The %s fits. The door opens." % Rooms.item_name(key).to_lower())
+				go_to(id)
+			else:
+				say("Locked.")
+
+
+func run_spot(s: Dictionary) -> void:
+	var need: Variant = s.get("needs", "")
+	var needs: Array = need if need is Array else ([] if str(need) == "" else [need])
+	for n in needs:
+		if not GameState.has_item(str(n)):
+			say(s.get("fail", "Nothing happens."))
+			return
+	run_actions(s.get("do", []))
+
+
+func run_actions(actions: Array) -> void:
+	for a in actions:
+		match a.get("do", ""):
+			"say":
+				say(a["text"])
+			"give":
+				GameState.give(a["item"])
+			"take":
+				GameState.take(a["item"])
+			"flag":
+				GameState.set_flag(a["flag"])
+			"unlock":
+				GameState.unlock(a["room"])
+			"go":
+				GameState.room = a["room"]
+			"sleep":
+				_sleep()
+				return
+			"sequence":
+				_open_sequence(a)
+				return
+			"code":
+				code_pending = a
+				code_edit.text = ""
+				code_panel.visible = true
+				code_edit.grab_focus()
+				return
+	GameState.save_game()
+	refresh()
+
+
+func _submit_code() -> void:
+	code_panel.visible = false
+	if code_edit.text.strip_edges() == str(code_pending.get("code", "")):
+		run_actions(code_pending.get("then", []))
+	else:
+		say(code_pending.get("fail", "Nothing happens."))
+
+
+func _sleep() -> void:
+	if GameState.stage >= GameState.MAX_STAGE:
+		say("You lie down, but sleep doesn't come anymore.")
+		return
+	for goal in Rooms.STAGE_GOALS.get(GameState.stage, []):
+		if not GameState.flag(goal):
+			say("You aren't tired yet. Something in the hotel still needs you.")
+			return
+	GameState.next_stage()
+	GameState.room = "your_room"
+	GameState.save_game()
+	refresh()
+	say("Night %d. Something in the hotel has changed." % GameState.stage)
+
+
+# ---------- debug ----------
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if not OS.is_debug_build() or key == null or not key.pressed:
+		return
+	match key.keycode:
+		KEY_F1:
+			GameState.stage = maxi(1, GameState.stage - 1)
+		KEY_F2:
+			GameState.next_stage()
+		KEY_F3:
+			for id in Rooms.DATA.keys():
+				GameState.unlock(id)
+		KEY_F4:
+			GameState.new_game()
+		_:
+			return
+	GameState.save_game()
+	refresh()
+	say("[debug] Night %d" % GameState.stage)

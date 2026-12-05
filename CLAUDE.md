@@ -1,0 +1,66 @@
+# The Grand Hotel (working title)
+
+Godot 4.7.2, GDScript, 2D point-and-click puzzle game. Boss is a hobby dev.
+
+## Working with Boss
+- Boss comes up with the ideas, Claude builds. Ask open questions; only offer options when asked. Don't invent story/content without checking.
+- Always number questions (continue from the last number used; we're at 31) so Boss can answer "31. yes".
+- Casual tone. Money in euro. Be usage efficient: short replies, small slices, no re-explaining.
+- Make sure the plan is clear before coding.
+- Godot exe (console): `C:\Users\tukil\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`
+  - Check: `--headless --path . --import`, then `--headless --path . --quit-after 120`
+  - (`--check-only --script` on main.gd falsely reports "GameState not found": autoloads aren't loaded in that mode. Ignore.)
+
+## Concept (all Boss's decisions)
+- Inspired by the mood of The Caretaker's "Everywhere at the End of Time": 1930s hotel, decaying memory, looping old records. Don't use those tracks (copyrighted); use public domain 1920s-30s records with crackle and loops.
+- You: an old fox in a grey suit who has lived in the hotel forever, losing their memory and sinking into depression.
+- Every character is an animal in 1930s evening wear and costumes. 25-30 guests.
+- Your partner: a swan who died years ago.
+- Tone: sad and mysterious, sadder every night; much sadder from halfway through Stage 4.
+- Look: cartoon-ish but not exactly, in the spirit of Rusty Lake's Cube Escape (inspiration, not a copy).
+- Style: 2D point-and-click, one view per room, puzzles, inventory.
+- Ending: you sit at your table in the dining room with two cups of tea; one stays untouched.
+- Guests die as nights go on: none in Stage 1, one in Stage 2 (Mr Badger), then more each night, speeding up after 4.5. Deaths leave clues, leads, sometimes blood.
+- Rooms unlock as you play, then lock again ("forgotten") as the memory fades.
+- Lots of variety: every stage brings new stuff.
+- Concept board (online): https://claude.ai/artifact/AthtABCoasKEAWqPH1347Q
+
+### The 6 stages (one per night)
+1. Warm: hotel full and lively, simple clearly labelled puzzles.
+2. Odd: first guest gone, empty chair at dinner, clues span 2-3 rooms.
+3. Looping: rooms move, corridors loop, labels fade, decoy memories.
+4. Reshuffled: layout changes on every visit, faces become blank masks, puzzles in fragments.
+5. Broken: abstract spaces, puzzles about following sound.
+6. Empty: no real puzzles, a slow walk to the dining room (tea ending).
+
+### Core loop (one night)
+Wake in your room → explore → find memory objects → solve puzzle → memory flashback → sleep → next stage.
+
+### Rooms (22 unique + corridors + guest rooms)
+- Basement: pool room (also reachable through a narrow door in the lounge), boiler room, wine cellar, laundry
+- Ground: lobby, dining room, kitchen, lounge, library, music room (gramophone), glass conservatory
+- 1st floor: games room, kids' playroom, barber shop, writing and post room, small chapel
+- 2nd floor: your room, linen closet, sun terrace (+ guest rooms 21 and 23)
+- Top: clock tower attic, rooftop observatory
+- The old lift connects floors (later: sometimes goes to the wrong floor)
+- Which rooms lock on which night (`lock_stage`) is PLACEHOLDER; Boss decides.
+
+## What's built (passes the headless check, not playtested yet)
+- `scripts/rooms.gd`: all rooms, items, spots, STAGE_GOALS as data.
+- `scripts/game_state.gd` (autoload GameState): stage, room, inventory, flags, unlocked, autosave to user://save.json.
+- `scripts/main.gd`: draws rooms (grey boxes, colour drains per stage), doors, spots, back arrow, inventory bar; code-entry panel; sequence-puzzle panel (click options in order).
+- Spot fields: label, rect [x,y,w,h] in 1280x720, stages [min,max], needs (item or array), fail, hide_flag, show_flag, do [actions].
+- Actions: say, give, take, flag, unlock, go, sleep, code {code, fail, then}, sequence {prompt, options, answer, fail, then}.
+- Art hook: `art/rooms/<room_id>.svg` or `<room_id>_s<stage>.svg` replaces the grey box automatically.
+- Debug keys: F1/F2 change night, F3 unlock all, F4 new game.
+
+### Puzzles in (Boss approved)
+- Stage 1: photo ("1931") → drawer code → glasses; luggage tags → hang 4 keys on hooks (Heron 12, Badger 23, Hare 21, Owl 9) → leftover pool key; menu card → set the table (spoon, bread plate, teacup, flower) → first swan memory; mosaic → pool valves (shell, fish, wave, moon) → white feather. Sleep requires memory_table + got_feather.
+- Stage 2: Mr Badger missing; note at reception + cufflink (7) + footprints (4) + table 2 → code 742 opens Room 23: blood stain, pocket watch "1931" (memories mixing), record piece. 3 record pieces (lounge, Room 23, pool drain) → gramophone plays "your song". Sleep requires got_watch + memory_record.
+
+## Next steps
+1. Boss playtests Stages 1-2 and reports bugs/feel.
+2. Art: Boss wants a cheap model (Haiku) to draw SVGs from one shared style guide (palette, line weight, how animals look). Godot loads SVG directly. Redo weak key pieces with a stronger model.
+3. Characters on screen (animals), memory flashback presentation.
+4. Music/sound: public domain 78s, looped, more crackle per stage.
+5. Stages 3-6.
