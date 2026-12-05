@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Sleek brown otter in a navy yacht blazer, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Light comes from the upper left: right sides are shaded. -->
+  <defs>
+    <linearGradient id="otter_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#8f6a4a"/><stop offset="0.55" stop-color="#6e4f36"/><stop offset="1" stop-color="#4f3725"/>
+    </linearGradient>
+    <linearGradient id="otter_blazer" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#2c3f5e"/><stop offset="0.5" stop-color="#1f2f4a"/><stop offset="1" stop-color="#142238"/>
+    </linearGradient>
+    <linearGradient id="otter_trouser" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ece3cf"/><stop offset="0.6" stop-color="#d9ceb5"/><stop offset="1" stop-color="#b9ae95"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="64" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- sleek tail (behind), trailing down on the right -->
+    <path d="M138 300 Q166 316 170 352 Q172 376 158 392 Q152 380 156 364 Q156 336 134 318 Z" fill="#4f3725"/>
+    <path d="M160 352 Q162 370 156 386" stroke="#6e4f36" stroke-width="1.5" fill="none"/>
+
+    <!-- cream trousers, lit from the left, with a crease -->
+    <path d="M68 300 L96 300 L95 388 L66 388 Z" fill="url(#otter_trouser)"/>
+    <path d="M104 300 L132 300 L134 388 L105 388 Z" fill="#b9ae95"/>
+    <path d="M81 306 L80 380" stroke="#a89e86" stroke-width="1.4" fill="none"/>
+    <path d="M119 306 L120 380" stroke="#8f8571" stroke-width="1.4" fill="none"/>
+    <path d="M70 302 L69 384 M130 302 L131 384" stroke="#f7f0df" stroke-width="1" fill="none" opacity="0.7"/>
+    <!-- brown webbed feet in navy deck shoes -->
+    <path d="M52 400 Q52 388 66 388 L96 389 Q102 393 100 402 L58 405 Q52 404 52 400 Z" fill="#1e1b18"/>
+    <path d="M104 402 Q102 393 108 389 L134 388 Q148 388 148 400 Q148 405 142 405 Z" fill="#1e1b18"/>
+    <path d="M60 396 Q70 392 80 393" stroke="#8f8a80" stroke-width="2" fill="none"/>
+    <path d="M118 394 Q128 392 138 394" stroke="#5e5a52" stroke-width="2" fill="none"/>
+    <path d="M58 402 L92 402 M110 402 L142 402" stroke="#f7f0df" stroke-width="1.4" fill="none"/>
+
+    <!-- navy double-breasted blazer body, lit from the left -->
+    <path d="M50 192 Q54 172 76 168 L124 168 Q146 172 150 192 L158 298 Q100 324 42 298 Z" fill="url(#otter_blazer)"/>
+    <path d="M60 206 Q58 250 64 294" stroke="#3a5278" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M140 210 Q144 256 138 296" stroke="#0c1828" stroke-width="2" fill="none" opacity="0.8"/>
+    <!-- sleeves -->
+    <path d="M52 190 Q36 236 42 284 L60 286 Q62 242 68 206 Z" fill="#1f2f4a"/>
+    <path d="M148 190 Q164 236 158 284 L140 286 Q138 242 132 206 Z" fill="#142238"/>
+    <path d="M46 232 Q52 236 58 232 M45 246 Q51 250 57 246" stroke="#3a5278" stroke-width="1.5" fill="none"/>
+    <path d="M154 232 Q148 236 142 232 M155 246 Q149 250 143 246" stroke="#0c1828" stroke-width="1.5" fill="none"/>
+    <!-- cuffs with brass buttons -->
+    <path d="M40 278 L62 278 L62 288 L40 288 Z" fill="#1f2f4a" stroke-width="2"/>
+    <path d="M138 278 L160 278 L160 288 L138 288 Z" fill="#142238" stroke-width="2"/>
+    <circle cx="46" cy="284" r="2.4" fill="#c9a152" stroke-width="1"/>
+    <circle cx="56" cy="284" r="2.4" fill="#c9a152" stroke-width="1"/>
+    <circle cx="144" cy="284" r="2.4" fill="#b08d57" stroke-width="1"/>
+    <circle cx="154" cy="284" r="2.4" fill="#b08d57" stroke-width="1"/>
+    <!-- brown paws with small claws -->
+    <path d="M38 292 Q38 306 49 308 Q60 306 60 292 Q49 288 38 292 Z" fill="#8f6a4a"/>
+    <path d="M140 292 Q140 306 151 308 Q162 306 162 292 Q151 288 140 292 Z" fill="#6e4f36"/>
+    <path d="M44 306 L44 311 M49 308 L49 313 M54 306 L54 311 M146 308 L146 313 M151 306 L151 311 M156 306 L156 311" stroke="#d9c7a8" stroke-width="1.4"/>
+
+    <!-- shirt front: white open collar, cream-white knit -->
+    <path d="M86 170 L114 170 L112 216 L88 216 Z" fill="#f4ecdc"/>
+    <path d="M100 176 L100 214" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+
+    <!-- double-breasted front: two columns of brass buttons, crossing panels -->
+    <path d="M84 170 L66 178 L80 262 L100 282 L92 214 L90 176 Z" fill="#1f2f4a"/>
+    <path d="M116 170 L134 178 L120 262 L100 282 L108 214 L110 176 Z" fill="#142238"/>
+    <path d="M88 184 L97 260 M112 184 L103 260" stroke="#3a5278" stroke-width="1.2" fill="none"/>
+    <!-- lapel satin sheen -->
+    <path d="M74 184 L84 236" stroke="#4a6289" stroke-width="1.5" fill="none"/>
+    <path d="M126 184 L116 236" stroke="#0c1828" stroke-width="1.5" fill="none"/>
+    <!-- brass buttons, two columns -->
+    <circle cx="94" cy="200" r="3" fill="#c9a152" stroke-width="1.2"/>
+    <circle cx="106" cy="200" r="3" fill="#c9a152" stroke-width="1.2"/>
+    <circle cx="94" cy="222" r="3" fill="#c9a152" stroke-width="1.2"/>
+    <circle cx="106" cy="222" r="3" fill="#c9a152" stroke-width="1.2"/>
+    <circle cx="94" cy="244" r="3" fill="#c9a152" stroke-width="1.2"/>
+    <circle cx="106" cy="244" r="3" fill="#c9a152" stroke-width="1.2"/>
+    <path d="M93 199 L95 198 M105 199 L107 198" stroke="#f0d890" stroke-width="1" fill="none"/>
+    <!-- notched lapel buttonhole and a pocket square in cream -->
+    <path d="M76 196 l6 -2" stroke="#0c1828" stroke-width="1.5"/>
+    <path d="M124 190 L132 186 L134 196 L126 198 Z" fill="#f4ecdc" stroke-width="1.6"/>
+    <path d="M126 192 L132 191" stroke="#c9bfab" stroke-width="1" fill="none"/>
+    <!-- silk yachting scarf knot at the neck -->
+    <path d="M100 176 L92 172 Q90 180 94 186 Z M100 176 L108 172 Q110 180 106 186 Z" fill="#b0463e" stroke-width="1.6"/>
+    <path d="M96 176 L104 176" stroke="#7d2e28" stroke-width="1.2" fill="none"/>
+    <!-- watch chain across the front -->
+    <path d="M80 258 Q90 270 100 262" fill="none" stroke="#c9a152" stroke-width="1.8"/>
+
+    <!-- ears: small, round, low on the sides of the head -->
+    <circle cx="72" cy="88" r="8" fill="#6e4f36" stroke-width="2.5"/>
+    <circle cx="128" cy="88" r="8" fill="#4f3725" stroke-width="2.5"/>
+    <circle cx="72" cy="89" r="4" fill="#c9ad8c" stroke-width="1.2"/>
+    <circle cx="128" cy="89" r="4" fill="#a88b6a" stroke-width="1.2"/>
+
+    <!-- head: long sleek skull, narrower at the top, rounded cheeks -->
+    <path d="M62 116 Q60 76 100 70 Q140 76 138 116 Q138 138 128 150 Q120 162 102 168 L98 168 Q80 162 72 150 Q62 138 62 116 Z" fill="url(#otter_fur)"/>
+    <!-- sleek hair flow over the top of the head -->
+    <path d="M78 84 Q90 76 104 78 M84 96 Q96 88 112 90 M122 96 Q112 92 106 96" stroke="#3d2a1d" stroke-width="1.4" fill="none"/>
+    <path d="M70 108 Q72 100 76 96 M130 108 Q128 100 124 96" stroke="#3d2a1d" stroke-width="1.4" fill="none"/>
+    <!-- pale throat and muzzle: cream cheeks and chin -->
+    <path d="M74 136 Q100 128 126 136 Q130 152 122 164 Q112 172 100 172 Q88 172 78 164 Q70 152 74 136 Z" fill="#e6d6b8" stroke="none"/>
+    <path d="M70 124 Q78 118 86 122 M130 124 Q122 118 114 122" stroke="#e6d6b8" stroke-width="1.5" fill="none"/>
+    <!-- nose: broad dark nose pad -->
+    <path d="M89 148 Q89 139 100 139 Q111 139 111 148 Q109 156 100 156 Q91 156 89 148 Z" fill="#1e1b18" stroke-width="2"/>
+    <path d="M96 143 L98 147 M104 143 L102 147" stroke="#5a5652" stroke-width="1" fill="none"/>
+    <path d="M100 156 L100 162" fill="none" stroke-width="2"/>
+    <path d="M96 162 Q100 165 104 162" fill="none" stroke-width="1.5"/>
+    <!-- whiskers: long, fanning out from the muzzle -->
+    <path d="M90 150 L60 144 M90 154 L58 152 M90 158 L62 162" stroke="#f4ecdc" stroke-width="1.1" fill="none"/>
+    <path d="M110 150 L140 144 M110 154 L142 152 M110 158 L138 162" stroke="#f4ecdc" stroke-width="1.1" fill="none"/>
+    <circle cx="88" cy="152" r="1.1" fill="#4f3725" stroke="none"/>
+    <circle cx="112" cy="152" r="1.1" fill="#4f3725" stroke="none"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_scared">
+      <circle cx="82" cy="117" r="6.8" fill="#efe6d4" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="118" cy="117" r="6.8" fill="#e2d8c4" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="82" cy="118" r="1.9" fill="#1e1b18" stroke="none"/>
+      <circle cx="118" cy="118" r="1.9" fill="#1e1b18" stroke="none"/>
+      <path d="M75 103 Q82 97 89 103 M111 103 Q118 97 125 103" stroke="#3d2a1d" stroke-width="2" fill="none"/>
+      <ellipse cx="100" cy="166" rx="3.5" ry="4" fill="#2a2420" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

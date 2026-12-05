@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Old Owl, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Light comes from the upper left: right sides are shaded. Accent: ochre. -->
+  <defs>
+    <linearGradient id="owl_feather" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#a88356"/><stop offset="0.6" stop-color="#8a6741"/><stop offset="1" stop-color="#5e4429"/>
+    </linearGradient>
+    <linearGradient id="owl_jacket" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3a3430"/><stop offset="0.55" stop-color="#2a2622"/><stop offset="1" stop-color="#1c1917"/>
+    </linearGradient>
+    <linearGradient id="owl_disc" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#efe3c6"/><stop offset="1" stop-color="#cdbb92"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- stout trousers with a crease -->
+    <path d="M70 296 L98 296 L96 390 L70 390 Z" fill="#2a2420" stroke-width="2.5"/>
+    <path d="M102 296 L130 296 L130 390 L104 390 Z" fill="#1f1a17" stroke-width="2.5"/>
+    <path d="M84 304 L83 384 M117 304 L118 384" stroke="#4a4038" stroke-width="1.2" fill="none"/>
+    <path d="M70 300 L68 388" stroke="#3d3530" stroke-width="2" fill="none"/>
+    <!-- patent shoes with shine -->
+    <path d="M56 398 Q56 386 70 386 L98 388 Q102 396 98 402 L60 404 Q56 402 56 398 Z" fill="#1e1b18" stroke-width="2.5"/>
+    <path d="M102 402 Q98 396 102 388 L130 386 Q144 386 144 398 Q144 402 140 404 Z" fill="#1e1b18" stroke-width="2.5"/>
+    <path d="M64 394 Q72 391 80 392" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M118 392 Q126 391 134 393" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <!-- round feathered body, seen at the sides -->
+    <path d="M46 170 Q40 140 62 130 L138 130 Q160 140 154 170 Q164 230 154 290 Q100 306 46 290 Q36 230 46 170 Z" fill="url(#owl_feather)"/>
+    <!-- speckles on the body -->
+    <path d="M50 186 l3 -3 l3 3 M46 214 l3 -3 l3 3 M48 242 l3 -3 l3 3 M150 186 l3 -3 l3 3 M152 214 l3 -3 l3 3 M150 242 l3 -3 l3 3 M52 270 l3 -3 l3 3 M146 270 l3 -3 l3 3" stroke="#4a3320" stroke-width="1.5" fill="none"/>
+    <path d="M52 200 q6 -4 12 0 M140 200 q6 -4 12 0 M50 226 q6 -4 12 0 M142 226 q6 -4 12 0" stroke="#c0a070" stroke-width="1.2" fill="none"/>
+
+    <!-- wing-arms with shirt cuffs and speckled feathers -->
+    <path d="M46 170 Q30 214 40 262 L58 262 Q56 220 62 176 Z" fill="url(#owl_feather)" stroke-width="2.5"/>
+    <path d="M154 170 Q170 214 160 262 L142 262 Q144 220 138 176 Z" fill="#6e4f30" stroke-width="2.5"/>
+    <path d="M44 200 l3 -3 l3 3 M46 224 l3 -3 l3 3 M152 200 l3 -3 l3 3 M154 224 l3 -3 l3 3" stroke="#4a3320" stroke-width="1.5" fill="none"/>
+    <rect x="37" y="252" width="22" height="9" rx="1" fill="#efe6d4" stroke-width="2"/>
+    <rect x="141" y="252" width="22" height="9" rx="1" fill="#d6ccb8" stroke-width="2"/>
+    <circle cx="48" cy="256" r="2.2" fill="#c9cdd2" stroke-width="1"/>
+    <circle cx="152" cy="256" r="2.2" fill="#a9adb2" stroke-width="1"/>
+    <path d="M42 262 Q42 272 48 274 Q54 272 54 262" fill="#6e4f30" stroke-width="2"/>
+    <path d="M146 262 Q146 272 152 274 Q158 272 158 262" fill="#5e4429" stroke-width="2"/>
+
+    <!-- dinner jacket: satin lapels, shirt front, ochre cummerbund -->
+    <path d="M66 152 Q100 142 134 152 L146 300 Q100 312 54 300 Z" fill="url(#owl_jacket)"/>
+    <path d="M62 168 Q60 230 66 296" stroke="#4a4038" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M138 180 Q142 240 138 298" stroke="#100d0c" stroke-width="2" fill="none" opacity="0.8"/>
+    <path d="M86 152 L114 152 L112 210 L88 210 Z" fill="#efe6d4" stroke-width="2"/>
+    <path d="M94 156 L94 208 M106 156 L106 208" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+    <path d="M86 152 L66 160 L86 240 L92 200 Z" fill="#4a4038" stroke-width="2"/>
+    <path d="M114 152 L134 160 L114 240 L108 200 Z" fill="#332d29" stroke-width="2"/>
+    <path d="M76 168 L86 220" stroke="#7a6d5e" stroke-width="1.5" fill="none"/>
+    <path d="M124 168 L114 220" stroke="#4a4038" stroke-width="1.5" fill="none"/>
+    <path d="M66 262 Q100 274 134 262 L134 272 Q100 284 66 272 Z" fill="#c08a3e" stroke-width="2"/>
+    <path d="M74 268 L126 268" stroke="#8f6228" stroke-width="1" fill="none"/>
+    <circle cx="100" cy="226" r="2.4" fill="#d8d0c2" stroke-width="1.2"/>
+    <circle cx="100" cy="246" r="2.4" fill="#d8d0c2" stroke-width="1.2"/>
+
+    <!-- ochre bow tie -->
+    <path d="M100 162 L84 154 Q80 162 84 170 Z M100 162 L116 154 Q120 162 116 170 Z" fill="#c08a3e" stroke-width="2"/>
+    <rect x="96" y="158" width="8" height="8" rx="2" fill="#a8722f" stroke-width="1.5"/>
+
+    <!-- monocle chain from the right eye to the waistcoat pocket -->
+    <path d="M122 102 Q132 140 128 200 Q126 220 118 236" fill="none" stroke="#b08d57" stroke-width="1.6"/>
+    <circle cx="118" cy="240" r="2.4" fill="#b08d57" stroke-width="1"/>
+
+    <!-- head: round, speckled, with ear tufts -->
+    <path d="M52 66 L44 24 L72 46 Z" fill="#6e4f30" stroke-width="2.5"/>
+    <path d="M148 66 L156 24 L128 46 Z" fill="#5e4429" stroke-width="2.5"/>
+    <ellipse cx="100" cy="84" rx="56" ry="48" fill="url(#owl_feather)"/>
+    <path d="M60 60 l4 -6 l4 6 M80 42 l4 -6 l4 6 M100 38 l4 -6 l4 6 M120 42 l4 -6 l4 6 M140 60 l4 -6 l4 6" stroke="#4a3320" stroke-width="1.5" fill="none"/>
+    <path d="M58 112 l4 -6 l4 6 M142 112 l4 -6 l4 6 M66 124 l4 -6 l4 6 M134 124 l4 -6 l4 6 M100 126 l4 -6 l4 6" stroke="#4a3320" stroke-width="1.5" fill="none"/>
+    <path d="M44 88 l4 -6 l4 6 M156 88 l4 -6 l4 6" stroke="#c0a070" stroke-width="1.2" fill="none"/>
+
+    <!-- facial discs with rings -->
+    <circle cx="80" cy="80" r="23" fill="url(#owl_disc)" stroke-width="2"/>
+    <circle cx="120" cy="80" r="23" fill="url(#owl_disc)" stroke-width="2"/>
+    <circle cx="80" cy="80" r="15" fill="none" stroke="#8a6a44" stroke-width="1.2"/>
+    <circle cx="120" cy="80" r="15" fill="none" stroke="#8a6a44" stroke-width="1.2"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="80" cy="81" r="9" fill="#1e1b18" stroke="none"/>
+      <circle cx="120" cy="81" r="9" fill="#1e1b18" stroke="none"/>
+      <circle cx="83" cy="78" r="2.2" fill="#f7f1e2" stroke="none"/>
+      <circle cx="123" cy="78" r="2.2" fill="#f7f1e2" stroke="none"/>
+    </g>
+
+    <!-- hooked beak, pointing down -->
+    <path d="M93 96 Q100 94 107 96 Q106 108 100 114 Q101 106 96 103 Z" fill="#bfa56a" stroke-width="2"/>
+
+    <!-- brass monocle over the right eye (on top of the faces) -->
+    <circle cx="120" cy="80" r="17" fill="#dfe9ee" fill-opacity="0.12" stroke="#b08d57" stroke-width="2.4"/>
+    <path d="M103 80 L106 80 M134 80 L137 80" stroke="#b08d57" stroke-width="1.2" fill="none"/>
+  </g>
+</svg>

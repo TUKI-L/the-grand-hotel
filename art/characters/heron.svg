@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Mrs Heron, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Light comes from the upper left: right sides are shaded. Accent: dusty plum. -->
+  <defs>
+    <linearGradient id="heron_feather" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#9aaab8"/><stop offset="0.6" stop-color="#7d8e9e"/><stop offset="1" stop-color="#5d6d7d"/>
+    </linearGradient>
+    <linearGradient id="heron_dress" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#8a6478"/><stop offset="0.55" stop-color="#6e4a5e"/><stop offset="1" stop-color="#4f3344"/>
+    </linearGradient>
+    <linearGradient id="heron_neck" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#b3c0cb"/><stop offset="1" stop-color="#6f7f8e"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="58" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- long thin neck (behind the bodice) -->
+    <path d="M94 204 Q90 150 96 118 Q102 84 94 64 L108 64 Q100 84 106 118 Q112 150 106 204 Z" fill="url(#heron_neck)" stroke-width="2.5"/>
+    <path d="M100 96 L100 104 M99 124 L100 132 M101 150 L102 158 M98 176 L98 184" stroke="#56646f" stroke-width="1.2" fill="none"/>
+
+    <!-- long stilt legs, yellow-grey, with a knee bend -->
+    <path d="M89 330 L97 330 L93 362 L95 398 L87 398 L85 362 Z" fill="#b3ab84" stroke-width="2.5"/>
+    <path d="M111 330 L119 330 L115 362 L117 398 L109 398 L107 362 Z" fill="#9c9470" stroke-width="2.5"/>
+    <!-- splayed bird feet -->
+    <path d="M96 396 Q88 398 76 404 Q72 408 80 408 L100 404 Z" fill="#b3ab84" stroke-width="2"/>
+    <path d="M104 396 Q112 398 124 404 Q128 408 120 408 L100 404 Z" fill="#9c9470" stroke-width="2"/>
+
+    <!-- skirt: fringed 1920s evening dress, pleats and bead rows -->
+    <path d="M72 252 L128 252 L148 334 Q100 344 52 334 Z" fill="url(#heron_dress)"/>
+    <path d="M90 262 Q96 300 88 336" stroke="#3f2b38" stroke-width="1.5" fill="none"/>
+    <path d="M112 262 Q106 300 114 336" stroke="#3f2b38" stroke-width="1.5" fill="none"/>
+    <path d="M56 336 L54 352 M65 338 L63 354 M75 340 L74 356 M85 341 L84 357 M95 342 L95 358 M105 342 L106 358 M115 341 L116 357 M125 340 L126 356 M135 338 L137 354 M144 336 L146 352" stroke="#3a2735" stroke-width="2" fill="none"/>
+    <g fill="#c9a86a" stroke-width="1">
+      <circle cx="66" cy="294" r="1.8"/><circle cx="76" cy="296" r="1.8"/><circle cx="86" cy="298" r="1.8"/><circle cx="96" cy="298" r="1.8"/>
+      <circle cx="106" cy="298" r="1.8"/><circle cx="116" cy="298" r="1.8"/><circle cx="126" cy="296" r="1.8"/><circle cx="136" cy="294" r="1.8"/>
+      <circle cx="72" cy="312" r="1.8"/><circle cx="84" cy="314" r="1.8"/><circle cx="96" cy="315" r="1.8"/><circle cx="108" cy="315" r="1.8"/><circle cx="120" cy="314" r="1.8"/><circle cx="132" cy="312" r="1.8"/>
+    </g>
+
+    <!-- bodice: plum satin with a V neckline and a beaded edge -->
+    <path d="M78 204 Q100 192 122 204 L128 256 Q100 264 72 256 Z" fill="url(#heron_dress)"/>
+    <path d="M78 204 Q100 214 122 204" stroke="#3f2b38" stroke-width="1.5" fill="none"/>
+    <path d="M92 210 Q100 222 108 210" stroke="#b3c0cb" stroke-width="1.2" fill="none"/>
+    <path d="M76 250 Q100 258 124 250" stroke="#c9a86a" stroke-width="1.2" fill="none" stroke-dasharray="2 2"/>
+
+    <!-- grey-blue feather collar -->
+    <path d="M74 204 Q100 184 126 204 Q122 216 100 218 Q78 216 74 204 Z" fill="url(#heron_feather)" stroke-width="2"/>
+    <path d="M80 207 l4 6 M88 209 l3 7 M100 211 l0 7 M112 209 l-3 7 M120 207 l-4 6" stroke="#4a5866" stroke-width="1.5" fill="none"/>
+
+    <!-- long arms with feathered sleeves and cream gloves -->
+    <path d="M76 204 L60 262 L68 264 L84 210 Z" fill="url(#heron_feather)" stroke-width="2"/>
+    <path d="M124 204 L140 262 L132 264 L116 210 Z" fill="#5d6d7d" stroke-width="2"/>
+    <path d="M62 240 L56 268 L70 270 L74 242 Z" fill="#e8dfcc" stroke-width="2"/>
+    <path d="M138 240 L144 268 L130 270 L126 242 Z" fill="#cfc5b1" stroke-width="2"/>
+    <path d="M64 248 L72 250 M59 256 L69 258 M140 248 L132 250 M141 256 L131 258" stroke="#b8ae9a" stroke-width="1.2" fill="none"/>
+    <path d="M56 268 Q62 276 70 270 M144 268 Q138 276 130 270" stroke="#b8ae9a" stroke-width="1.5" fill="none"/>
+
+    <!-- head: small, grey-blue feathers, long yellow-grey beak -->
+    <!-- crest plumes behind the head -->
+    <path d="M92 46 Q82 26 86 10 Q94 26 96 44 Z" fill="#5d6d7d" stroke-width="2"/>
+    <path d="M100 42 Q98 22 102 4 Q108 22 106 42 Z" fill="#6f7f8e" stroke-width="2"/>
+    <path d="M108 46 Q118 26 116 12 Q108 26 104 44 Z" fill="#5d6d7d" stroke-width="2"/>
+    <ellipse cx="100" cy="54" rx="17" ry="15" fill="url(#heron_feather)"/>
+    <path d="M90 60 l2 3 M98 62 l2 3 M106 61 l2 3" stroke="#56646f" stroke-width="1.2" fill="none"/>
+
+    <!-- long beak, yellow-grey, with a seam -->
+    <path d="M110 50 Q128 52 150 64 Q128 65 110 61 Z" fill="#c2b98f" stroke-width="2"/>
+    <path d="M112 56 L140 62" stroke="#8c8460" stroke-width="1.2" fill="none"/>
+
+    <!-- feathered headband in plum with one grey-blue plume -->
+    <path d="M84 44 Q100 38 118 44 L118 49 Q100 43 84 49 Z" fill="#6e4a5e" stroke-width="1.8"/>
+    <path d="M116 44 Q126 22 140 8 Q130 26 124 46 Z" fill="#9aaab8" stroke-width="1.8"/>
+    <path d="M120 40 Q128 28 134 20" stroke="#56646f" stroke-width="1" fill="none"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="92" cy="54" r="3.8" fill="#e8dfcc" stroke="none"/>
+      <circle cx="106" cy="54" r="3.8" fill="#e8dfcc" stroke="none"/>
+      <circle cx="92.5" cy="54.5" r="1.9" fill="#1e1b18" stroke="none"/>
+      <circle cx="106.5" cy="54.5" r="1.9" fill="#1e1b18" stroke="none"/>
+      <path d="M87 46 L97 46 M103 46 L113 46" stroke="#4a5866" stroke-width="1.6" fill="none"/>
+      <path d="M112 58 Q128 59 146 62" stroke="#5a4f3a" stroke-width="1.4" fill="none"/>
+    </g>
+  </g>
+</svg>

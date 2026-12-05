@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Stoat, neutral. Canvas 200x420, feet at the bottom centre. Light from the upper left.
+       Cream winter coat, black tail tip, rose satin gown, cream gloves, fur-trimmed wrap. -->
+  <defs>
+    <linearGradient id="stoat_gown" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d69aa1"/><stop offset="0.45" stop-color="#b8737c"/><stop offset="1" stop-color="#7a4248"/>
+    </linearGradient>
+    <linearGradient id="stoat_glove" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#f3ecdc"/><stop offset="0.6" stop-color="#e0d5bf"/><stop offset="1" stop-color="#bfb39c"/>
+    </linearGradient>
+    <linearGradient id="stoat_wrap" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#4a3a42"/><stop offset="0.6" stop-color="#34282e"/><stop offset="1" stop-color="#231b20"/>
+    </linearGradient>
+    <linearGradient id="stoat_head" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#f3ebdb"/><stop offset="0.6" stop-color="#e4dac6"/><stop offset="1" stop-color="#c7bca8"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="112" cy="405" rx="58" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- tail, behind the gown, out from under the hem; black tip -->
+    <path d="M142 352 Q172 352 180 378 Q186 392 192 400 Q182 406 176 396 Q170 382 142 384 Z" fill="#e4dac6" stroke-width="2"/>
+    <path d="M186 392 Q191 399 193 402 Q188 407 183 402 Q179 396 180 388 Z" fill="#1e1b18" stroke-width="1.5"/>
+    <path d="M160 366 Q172 370 176 384" stroke="#c7bca8" stroke-width="1.2" fill="none"/>
+
+    <!-- slim satin shoes peeking under the hem -->
+    <path d="M74 386 Q76 382 90 383 L96 392 Q96 402 86 403 L72 402 Q70 394 74 386 Z" fill="#2e1a1f" stroke-width="2"/>
+    <path d="M126 386 Q124 382 110 383 L104 392 Q104 402 114 403 L128 402 Q130 394 126 386 Z" fill="#2e1a1f" stroke-width="2"/>
+    <path d="M76 390 Q82 388 88 389" stroke="#8f7f88" stroke-width="1.5" fill="none"/>
+    <path d="M124 390 Q118 388 112 389" stroke="#8f7f88" stroke-width="1.5" fill="none"/>
+
+    <!-- slinky satin gown, cut close to the body, flaring at the hem -->
+    <path d="M76 182 Q88 176 100 180 Q112 176 124 182 L130 214 Q134 256 140 300 Q146 350 150 392 Q100 398 50 392 Q54 350 60 300 Q66 256 70 214 Z" fill="url(#stoat_gown)"/>
+    <path d="M84 226 Q80 290 84 380 M116 226 Q120 290 116 380" stroke="#8a4c54" stroke-width="1.4" fill="none" opacity="0.7"/>
+    <path d="M96 240 Q92 300 96 384" stroke="#a45f68" stroke-width="1.2" fill="none" opacity="0.6"/>
+    <path d="M108 260 Q106 320 112 372" stroke="#8a4c54" stroke-width="1" fill="none" opacity="0.5"/>
+    <path d="M76 240 Q72 300 70 360" stroke="#f3d9da" stroke-width="2.5" fill="none" opacity="0.5"/>
+    <path d="M62 384 Q100 392 140 384" stroke="#e4b9bd" stroke-width="1.2" fill="none" opacity="0.6"/>
+
+    <!-- long cream gloves (arms down) -->
+    <path d="M76 190 Q60 220 56 260 L50 296 Q52 304 62 302 Q68 300 68 292 L72 262 Q78 230 86 206 Z" fill="url(#stoat_glove)"/>
+    <path d="M124 190 Q140 220 144 260 L150 296 Q148 304 138 302 Q132 300 132 292 L128 262 Q122 230 114 206 Z" fill="url(#stoat_glove)"/>
+    <path d="M51 290 Q60 296 68 292 M149 290 Q140 296 132 292" stroke="#8f8270" stroke-width="1.5" fill="none"/>
+    <path d="M62 236 Q60 262 58 280 M138 236 Q140 262 142 280" stroke="#a89b84" stroke-width="1.2" fill="none"/>
+
+    <!-- neck -->
+    <path d="M92 150 L92 178 Q100 184 108 178 L108 150 Z" fill="url(#stoat_head)" stroke-width="2"/>
+
+    <!-- ears -->
+    <circle cx="72" cy="82" r="9" fill="#e4dac6"/>
+    <circle cx="72" cy="83" r="4.5" fill="#8a6f62" stroke-width="1.2"/>
+    <circle cx="128" cy="82" r="9" fill="#d6ccb6"/>
+    <circle cx="128" cy="83" r="4.5" fill="#7a5f52" stroke-width="1.2"/>
+
+    <!-- head: narrow cream face with a brown crown and a pointed snout -->
+    <path d="M70 110 Q68 74 100 68 Q132 74 130 110 Q130 138 116 152 L106 166 Q100 172 94 166 L84 152 Q70 138 70 110 Z" fill="url(#stoat_head)"/>
+    <path d="M70 110 Q68 74 100 68 Q132 74 130 110 Q120 90 100 90 Q80 90 70 110 Z" fill="#6b5346" stroke-width="2"/>
+    <path d="M124 100 Q128 130 116 152 L106 166 Q112 150 116 130 Q120 112 124 100 Z" fill="#b9ad98" stroke="none"/>
+    <path d="M80 128 l-3 3 M84 140 l-3 3 M120 128 l3 3 M116 140 l3 3" stroke="#a39a8e" stroke-width="1.3" fill="none"/>
+
+    <!-- pale muzzle and nose (outside the faces) -->
+    <path d="M92 150 Q100 146 108 150 Q106 164 100 170 Q94 164 92 150 Z" fill="#efe6d4" stroke="none"/>
+    <path d="M96 148 Q100 144 104 148 Q103 152 100 152 Q97 152 96 148 Z" fill="#1e1b18" stroke-width="1.5"/>
+    <path d="M100 152 L100 156" stroke-width="1.2" fill="none"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="86" cy="112" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="114" cy="112" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="86" cy="112.5" r="2.2" fill="#1e1b18" stroke="none"/>
+      <circle cx="114" cy="112.5" r="2.2" fill="#1e1b18" stroke="none"/>
+      <path d="M80 103 L92 103 M108 103 L120 103" stroke="#6b5346" stroke-width="1.8" fill="none"/>
+      <path d="M96 160 L104 160" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="face_sad">
+      <circle cx="86" cy="113" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="114" cy="113" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="86" cy="114" r="2.2" fill="#1e1b18" stroke="none"/>
+      <circle cx="114" cy="114" r="2.2" fill="#1e1b18" stroke="none"/>
+      <path d="M81.5 111 Q86 107 90.5 111 Z M109.5 111 Q114 107 118.5 111 Z" fill="#6b5346" stroke="none"/>
+      <path d="M80 106 L92 100 M108 100 L120 106" stroke="#6b5346" stroke-width="1.8" fill="none"/>
+      <path d="M96 163 Q100 159 104 163" stroke-width="1.4" fill="none"/>
+      <path d="M86 118 Q85 124 86 127" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="face_scared">
+      <circle cx="86" cy="112" r="6" fill="#f7f1e3" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="114" cy="112" r="6" fill="#f7f1e3" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="86" cy="112" r="1.8" fill="#1e1b18" stroke="none"/>
+      <circle cx="114" cy="112" r="1.8" fill="#1e1b18" stroke="none"/>
+      <path d="M79 100 Q86 93 93 100 M107 100 Q114 93 121 100" stroke="#6b5346" stroke-width="1.8" fill="none"/>
+      <ellipse cx="100" cy="161" rx="3" ry="3.6" fill="#2a1c1f" stroke-width="1.4"/>
+    </g>
+    <g id="face_laughing">
+      <path d="M81 113 Q86 108 91 113 M109 113 Q114 108 119 113" stroke="#6b5346" stroke-width="2.2" fill="none"/>
+      <path d="M80 103 Q86 100 92 103 M108 103 Q114 100 120 103" stroke="#6b5346" stroke-width="1.8" fill="none"/>
+      <path d="M93 157 Q100 170 107 157 Z" fill="#2a1c1f" stroke-width="1.6"/>
+      <path d="M97 164 Q100 168 103 164" fill="#8f4a4c" stroke="none"/>
+    </g>
+
+    <!-- gown neckline brooch (rose) -->
+    <circle cx="100" cy="196" r="5" fill="#8f4a4c" stroke-width="1.5"/>
+    <path d="M97 195 Q100 192 103 195 M97 198 Q100 201 103 198" stroke="#6e2f35" stroke-width="1" fill="none"/>
+
+    <!-- fur-trimmed wrap: dark velvet panels with cream fur edges -->
+    <path d="M82 182 Q92 188 96 210 L100 300 Q90 304 84 296 Q80 260 80 216 Q80 196 82 182 Z" fill="url(#stoat_wrap)"/>
+    <path d="M118 182 Q108 188 104 210 L100 300 Q110 304 116 296 Q120 260 120 216 Q120 196 118 182 Z" fill="url(#stoat_wrap)"/>
+    <path d="M80 182 Q90 188 96 210" stroke="#e8dfcc" stroke-width="6" fill="none"/>
+    <path d="M120 182 Q110 188 104 210" stroke="#e8dfcc" stroke-width="6" fill="none"/>
+    <path d="M82 296 Q92 304 100 300" stroke="#e8dfcc" stroke-width="7" fill="none"/>
+    <path d="M118 296 Q108 304 100 300" stroke="#e8dfcc" stroke-width="7" fill="none"/>
+    <path d="M80 204 l-4 4 M80 214 l-4 4 M80 224 l-4 4 M82 236 l-4 4 M88 298 l-2 6 M94 303 l-1 6 M100 303 l0 6 M120 204 l4 4 M120 214 l4 4 M120 224 l4 4 M118 236 l4 4 M112 298 l2 6 M106 303 l1 6" stroke="#cfc4ae" stroke-width="1.3" fill="none"/>
+  </g>
+</svg>

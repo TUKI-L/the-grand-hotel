@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Raccoon in a harlequin party costume, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Light comes from the upper left: right sides are shaded. Accent: wine and ochre. -->
+  <defs>
+    <linearGradient id="raccoon_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#a39a8e"/><stop offset="0.6" stop-color="#8a8176"/><stop offset="1" stop-color="#6b6259"/>
+    </linearGradient>
+    <linearGradient id="raccoon_head" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#aaa196"/><stop offset="0.55" stop-color="#948b80"/><stop offset="1" stop-color="#746b62"/>
+    </linearGradient>
+    <linearGradient id="raccoon_suit" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#4a2a2e"/><stop offset="0.6" stop-color="#3a2024"/><stop offset="1" stop-color="#2a171b"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- ringed tail, behind the body: alternating grey and black bands, black tip -->
+    <path d="M138 294 L156 278 L166 266 L174 254 L178 242 L182 230" stroke="#1e1b18" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 294 L156 278" stroke="#8a8176" stroke-width="16" fill="none" stroke-linecap="butt"/>
+    <path d="M156 278 L166 266" stroke="#2a2420" stroke-width="16" fill="none" stroke-linecap="butt"/>
+    <path d="M166 266 L174 254" stroke="#8a8176" stroke-width="16" fill="none" stroke-linecap="butt"/>
+    <path d="M174 254 L178 242" stroke="#2a2420" stroke-width="16" fill="none" stroke-linecap="butt"/>
+    <path d="M178 242 L182 230" stroke="#8a8176" stroke-width="16" fill="none" stroke-linecap="butt"/>
+    <path d="M182 230 L184 224" stroke="#2a2420" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+    <!-- harlequin tights: alternating wine and ochre diamonds -->
+    <path d="M68 300 L96 300 L94 394 L66 394 Z" fill="#8f4a4c"/>
+    <path d="M104 300 L132 300 L134 394 L106 394 Z" fill="#6e2f35"/>
+    <path d="M70 308 L80 320 L70 332 L60 320 Z M90 330 L100 342 L90 354 L80 342 Z M72 352 L82 364 L72 376 L62 364 Z" fill="#b08d57" stroke-width="1.2"/>
+    <path d="M110 318 L120 330 L110 342 L100 330 Z M124 340 L134 352 L124 364 L114 352 Z M104 362 L114 374 L104 386 L94 374 Z" fill="#b08d57" stroke-width="1.2"/>
+
+    <!-- shoes: black ankle shoes with ochre bows -->
+    <path d="M54 399 Q54 390 66 390 L94 391 Q100 395 98 402 L58 404 Q54 403 54 399 Z" fill="#1e1b18"/>
+    <path d="M102 402 Q100 395 106 391 L134 390 Q146 390 146 399 Q146 403 142 404 Z" fill="#1e1b18"/>
+    <path d="M62 395 Q70 392 78 393" stroke="#8a8176" stroke-width="2" fill="none"/>
+    <path d="M118 393 Q126 392 132 394" stroke="#6b6259" stroke-width="2" fill="none"/>
+    <path d="M74 385 l-4 -4 l4 -3 l4 3 l-4 4 Z M118 385 l-4 -4 l4 -3 l4 3 l-4 4 Z" fill="#b08d57" stroke-width="1.2"/>
+
+    <!-- lower body: the harlequin's wine-and-ochre suit covering the waist -->
+    <path d="M70 180 Q100 170 130 180 Q140 230 146 296 Q100 310 54 296 Q60 230 70 180 Z" fill="url(#raccoon_suit)"/>
+    <!-- diamond pattern: wine and ochre -->
+    <path d="M84 187 L92 198 L84 209 L76 198 Z M100 187 L108 198 L100 209 L92 198 Z M116 187 L124 198 L116 209 L108 198 Z" fill="#b08d57" stroke-width="1.2"/>
+    <path d="M76 209 L84 220 L76 231 L68 220 Z M92 209 L100 220 L92 231 L84 220 Z M108 209 L116 220 L108 231 L100 220 Z M124 209 L132 220 L124 231 L116 220 Z" fill="#8f4a4c" stroke-width="1.2"/>
+    <path d="M84 231 L92 242 L84 253 L76 242 Z M100 231 L108 242 L100 253 L92 242 Z M116 231 L124 242 L116 253 L108 242 Z" fill="#b08d57" stroke-width="1.2"/>
+    <path d="M76 253 L84 264 L76 275 L68 264 Z M92 253 L100 264 L92 275 L84 264 Z M108 253 L116 264 L108 275 L100 264 Z M124 253 L132 264 L124 275 L116 264 Z" fill="#8f4a4c" stroke-width="1.2"/>
+    <path d="M84 275 L92 284 L84 293 L76 284 Z M100 275 L108 284 L100 293 L92 284 Z M116 275 L124 284 L116 293 L108 284 Z" fill="#b08d57" stroke-width="1.2"/>
+    <!-- waist sash with a buckle -->
+    <path d="M58 290 Q100 302 142 290 L144 298 Q100 310 56 298 Z" fill="#b08d57" stroke-width="1.5"/>
+    <rect x="94" y="292" width="12" height="10" rx="1.5" fill="#d2b47a" stroke-width="1.5"/>
+
+    <!-- arms, in the suit sleeves with fur hands showing -->
+    <path d="M70 186 Q50 230 48 282 L60 286 Q66 236 82 198 Z" fill="#3a2024"/>
+    <path d="M130 186 Q150 230 152 282 L140 286 Q134 236 118 198 Z" fill="#2a171b"/>
+    <path d="M50 226 L62 226 M149 226 L137 226" stroke="#8f4a4c" stroke-width="2" fill="none"/>
+    <path d="M52 240 l-2 6 M59 240 l1 6 M140 240 l-1 6 M147 240 l2 6" stroke="#b08d57" stroke-width="1.5" fill="none"/>
+    <!-- ochre cuffs with a lace ruffle -->
+    <path d="M45 276 Q52 284 60 276 L60 284 Q52 290 46 284 Z" fill="#e8dfcc" stroke-width="1.5"/>
+    <path d="M155 276 Q148 284 140 276 L140 284 Q148 290 154 284 Z" fill="#d2c8b4" stroke-width="1.5"/>
+    <!-- paws: grey fur with black finger tips -->
+    <path d="M40 286 Q38 300 48 304 Q60 302 60 290 Q50 284 40 286 Z" fill="#8a8176"/>
+    <path d="M160 286 Q162 300 152 304 Q140 302 140 290 Q150 284 160 286 Z" fill="#6b6259"/>
+    <path d="M42 302 L42 307 M48 304 L48 309 M54 302 L54 307 M158 302 L158 307 M152 304 L152 309 M146 302 L146 307" stroke="#2a2420" stroke-width="1.8"/>
+
+    <!-- ruff collar: layered cream frills around the neck -->
+    <path d="M56 180 Q62 164 76 170 Q84 158 100 168 Q116 158 124 170 Q138 164 144 180 Q138 194 124 188 Q100 198 76 188 Q62 194 56 180 Z" fill="#e8dfcc"/>
+    <path d="M66 178 Q72 186 80 182 M80 172 Q86 180 94 176 M106 176 Q114 180 120 172 M120 182 Q128 186 134 178" stroke="#b9ae98" stroke-width="1.4" fill="none"/>
+    <path d="M70 184 Q100 196 130 184" stroke="#b9ae98" stroke-width="1.2" fill="none"/>
+    <!-- neck -->
+    <path d="M88 148 L112 148 L114 176 L86 176 Z" fill="#8a8176"/>
+
+    <!-- head: grey fur, ragged cheek edges -->
+    <path d="M64 110 Q64 72 100 68 Q136 72 136 110 Q136 140 118 150 Q100 158 82 150 Q64 140 64 110 Z" fill="url(#raccoon_head)"/>
+    <path d="M70 124 l-5 2 M68 134 l-5 3 M72 144 l-4 3 M130 124 l5 2 M132 134 l5 3 M128 144 l4 3" stroke-width="1.4" fill="none"/>
+    <path d="M76 84 l-3 4 M84 78 l-2 4 M116 78 l2 4 M124 84 l3 4" stroke="#5a5048" stroke-width="1.4" fill="none"/>
+    <!-- ears, round, dark with pale inners -->
+    <circle cx="72" cy="72" r="12" fill="#4a423c"/>
+    <circle cx="128" cy="72" r="12" fill="#3a332e"/>
+    <circle cx="72" cy="73" r="6" fill="#d8d0c2" stroke-width="1.5"/>
+    <circle cx="128" cy="73" r="6" fill="#c4baa6" stroke-width="1.5"/>
+    <!-- pale muzzle -->
+    <path d="M84 132 Q100 124 116 132 Q112 152 100 158 Q88 152 84 132 Z" fill="#d8d0c2" stroke-width="2"/>
+    <!-- black eye mask -->
+    <path d="M66 104 Q80 96 96 104 Q100 108 104 104 Q120 96 134 104 Q132 124 116 126 Q104 126 100 118 Q96 126 84 126 Q68 124 66 104 Z" fill="#1e1b18" stroke="none"/>
+    <!-- nose -->
+    <path d="M94 138 Q100 134 106 138 Q102 144 100 144 Q98 144 94 138 Z" fill="#1e1b18" stroke-width="1.5"/>
+    <path d="M100 144 L100 148" stroke-width="1.5"/>
+    <path d="M86 140 L70 136 M86 143 L70 146 M114 140 L130 136 M114 143 L130 146" stroke="#1e1b18" stroke-width="1" opacity="0.6"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_scared">
+      <circle cx="84" cy="112" r="7" fill="#f2ead8" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="116" cy="112" r="7" fill="#f2ead8" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="84" cy="113" r="1.7" fill="#1e1b18" stroke="none"/>
+      <circle cx="116" cy="113" r="1.7" fill="#1e1b18" stroke="none"/>
+      <path d="M77 88 Q84 80 91 88 M109 88 Q116 80 123 88" stroke="#2a2420" stroke-width="2" fill="none"/>
+      <ellipse cx="100" cy="154" rx="3" ry="4" fill="#1e1b18" stroke-width="1.5"/>
+    </g>
+
+    <!-- nothing else over the faces; the mask and nose are fixed -->
+  </g>
+</svg>

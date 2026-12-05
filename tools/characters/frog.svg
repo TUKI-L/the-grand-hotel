@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Frog, neutral, party costume: striped blazer, straw boater, cane. Canvas 200x420, feet at the bottom centre (100, 404).
+       Light from the upper left: right sides are shaded. -->
+  <defs>
+    <linearGradient id="frog_skin" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#97a84e"/><stop offset="0.55" stop-color="#7d8a3c"/><stop offset="1" stop-color="#5a6a2a"/>
+    </linearGradient>
+    <linearGradient id="frog_blazer" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ece3c8"/><stop offset="0.6" stop-color="#ddd2b2"/><stop offset="1" stop-color="#b8ad90"/>
+    </linearGradient>
+    <linearGradient id="frog_straw" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#eedcA0"/><stop offset="0.6" stop-color="#d8b96a"/><stop offset="1" stop-color="#a88a48"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="72" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- trousers: charcoal with cream pinstripes and a crease -->
+    <path d="M60 300 L98 300 L96 394 L58 394 Z" fill="#2e2c2a"/>
+    <path d="M102 300 L140 300 L142 394 L104 394 Z" fill="#22201e"/>
+    <path d="M66 304 L64 390 M76 304 L75 390 M122 304 L124 390 M132 304 L134 390" stroke="#55514a" stroke-width="1.2" fill="none"/>
+    <path d="M86 310 L86 390 M114 310 L114 390" stroke="#3e3b38" stroke-width="1.5" fill="none"/>
+    <!-- patent shoes with shine -->
+    <path d="M46 399 Q46 390 60 390 L96 391 Q102 395 100 402 L52 404 Q46 403 46 399 Z" fill="#1e1b18"/>
+    <path d="M104 402 Q102 395 108 391 L140 390 Q154 390 154 399 Q154 403 148 404 Z" fill="#1e1b18"/>
+    <path d="M56 395 Q66 392 76 393" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M118 393 Q128 392 138 394" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <!-- cane, held in the right hand (drawn behind the hand and arm) -->
+    <path d="M150 266 L150 236 Q150 224 162 224 Q172 224 170 236" fill="none" stroke="#4a3322" stroke-width="5"/>
+    <path d="M150 266 L150 236 Q150 224 162 224 Q172 224 170 236" fill="none" stroke="#7a5a3a" stroke-width="2"/>
+    <path d="M150 266 L166 396" stroke="#1e1b18" stroke-width="7"/>
+    <path d="M150 266 L166 396" stroke="#5e4330" stroke-width="3.5"/>
+    <ellipse cx="166" cy="398" rx="5" ry="3" fill="#b08d57" stroke-width="1.5"/>
+
+    <!-- body: striped blazer, cream with ochre stripes, notch lapels -->
+    <path d="M52 186 Q100 170 148 186 L154 300 L46 300 Z" fill="url(#frog_blazer)"/>
+    <path d="M118 184 L146 186 L154 300 L126 300 Z" fill="#a89c80" opacity="0.5" stroke="none"/>
+    <path d="M68 190 L66 298 M84 186 L82 298 M116 186 L118 298 M134 188 L136 298" stroke="#c8962e" stroke-width="4" fill="none" stroke-linecap="butt"/>
+    <path d="M60 300 L48 298 M140 300 L152 298" stroke="none"/>
+    <!-- shirt front and ochre buttons -->
+    <path d="M94 180 L106 180 L108 236 L92 236 Z" fill="#efe6d4" stroke-width="2"/>
+    <path d="M100 190 L100 234" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+    <circle cx="100" cy="222" r="3" fill="#c8962e" stroke-width="1.2"/>
+    <circle cx="100" cy="252" r="3" fill="#c8962e" stroke-width="1.2"/>
+    <!-- notch lapels -->
+    <path d="M94 182 L72 186 L88 240 L100 210 Z" fill="#c8b98f"/>
+    <path d="M106 182 L128 186 L112 240 L100 210 Z" fill="#b8a77e"/>
+    <path d="M80 194 L86 222" stroke="#8a7d5e" stroke-width="1.5" fill="none"/>
+    <path d="M120 194 L114 222" stroke="#7a6d4e" stroke-width="1.5" fill="none"/>
+    <!-- pocket square in ochre -->
+    <path d="M124 214 Q130 208 136 214 L134 224 L126 224 Z" fill="#c8962e" stroke-width="1.5"/>
+
+    <!-- arms: frog-green, short, with toe pads -->
+    <path d="M56 188 Q34 222 38 262 L54 264 Q56 230 70 202 Z" fill="#6f7d34"/>
+    <path d="M144 188 Q166 222 162 262 L146 264 Q144 230 130 202 Z" fill="#5a6a2a"/>
+    <!-- left hand, relaxed -->
+    <ellipse cx="46" cy="270" rx="9" ry="7" fill="#7d8a3c" stroke-width="2.5"/>
+    <path d="M40 274 L40 278 M46 276 L46 280 M52 274 L52 277" stroke="#a7b56a" stroke-width="1.5"/>
+    <!-- right hand, gripping the cane -->
+    <ellipse cx="152" cy="266" rx="9" ry="7" fill="#5a6a2a" stroke-width="2.5"/>
+    <path d="M147 262 L153 262 M147 266 L153 266 M147 270 L153 270" stroke="#3e4a1c" stroke-width="1.3"/>
+
+    <!-- eyes sit on top of the head: sclera bulges above the skull -->
+    <circle cx="58" cy="100" r="17" fill="#e8e2c8" stroke-width="2.5"/>
+    <circle cx="142" cy="100" r="17" fill="#e0d9bb" stroke-width="2.5"/>
+
+    <!-- head: wide, flat, green -->
+    <path d="M32 130 Q32 92 100 90 Q168 92 168 130 Q170 170 140 182 Q100 192 60 182 Q30 170 32 130 Z" fill="url(#frog_skin)"/>
+    <!-- throat, paler -->
+    <ellipse cx="100" cy="176" rx="30" ry="8" fill="#b4bd78" stroke="none" opacity="0.5"/>
+    <!-- spots and skin texture -->
+    <path d="M48 146 l4 -2 M150 140 l4 2 M92 116 l3 -2 M118 124 l2 3" stroke="#4a5820" stroke-width="2"/>
+    <circle cx="60" cy="150" r="2.5" fill="#5a6a2a" stroke="none"/>
+    <circle cx="140" cy="158" r="2" fill="#5a6a2a" stroke="none"/>
+    <!-- nostrils -->
+    <path d="M90 124 l2 0 M108 124 l2 0" stroke="#3e4a1c" stroke-width="2.2"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="58" cy="102" r="5.5" fill="#1e1b18" stroke="none"/>
+      <circle cx="142" cy="102" r="5.5" fill="#1e1b18" stroke="none"/>
+      <circle cx="59.5" cy="98.5" r="1.4" fill="#e8e2c8" stroke="none"/>
+      <circle cx="143.5" cy="98.5" r="1.4" fill="#e8e2c8" stroke="none"/>
+      <path d="M58 152 Q100 156 142 152" fill="none" stroke="#1e1b18" stroke-width="2.5"/>
+    </g>
+    <g id="face_sad">
+      <circle cx="58" cy="104" r="4.5" fill="#1e1b18" stroke="none"/>
+      <circle cx="142" cy="104" r="4.5" fill="#1e1b18" stroke="none"/>
+      <path d="M43 98 Q58 92 73 98 L73 102 L43 102 Z M127 98 Q142 92 157 98 L157 102 L127 102 Z" fill="#6f7d34" stroke-width="2"/>
+      <path d="M60 157 Q100 140 140 157" fill="none" stroke="#1e1b18" stroke-width="2.5"/>
+      <path d="M48 116 Q46 122 48 126" stroke="#8fb0c8" stroke-width="1.6" fill="none"/>
+    </g>
+    <g id="face_scared">
+      <circle cx="58" cy="98" r="2.2" fill="#1e1b18" stroke="none"/>
+      <circle cx="142" cy="98" r="2.2" fill="#1e1b18" stroke="none"/>
+      <path d="M44 80 Q58 72 72 80 M128 80 Q142 72 156 80" stroke="#1e1b18" stroke-width="2" fill="none"/>
+      <ellipse cx="100" cy="158" rx="8" ry="8" fill="#2a2420" stroke-width="2"/>
+    </g>
+    <g id="face_laughing">
+      <path d="M46 100 Q58 88 70 100 M130 100 Q142 88 154 100" stroke="#1e1b18" stroke-width="2.5" fill="none"/>
+      <path d="M50 148 Q100 200 150 148 Q100 160 50 148 Z" fill="#2a2420" stroke-width="2"/>
+      <path d="M90 160 Q100 154 110 160 Q100 170 90 160 Z" fill="#8f4a4c" stroke="none"/>
+    </g>
+
+    <!-- boater hat: straw crown, ochre band, tilted a little -->
+    <g transform="rotate(-8 100 86)">
+      <ellipse cx="100" cy="86" rx="34" ry="6" fill="url(#frog_straw)" stroke-width="2.5"/>
+      <path d="M84 86 L86 44 Q100 38 114 44 L116 86 Z" fill="url(#frog_straw)" stroke-width="2.5"/>
+      <rect x="84" y="76" width="32" height="8" fill="#c8962e" stroke-width="1.8"/>
+      <path d="M90 52 L89 72 M96 48 L96 72 M104 48 L104 72 M110 52 L111 72" stroke="#a88a48" stroke-width="1" fill="none"/>
+    </g>
+  </g>
+</svg>

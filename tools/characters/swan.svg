@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- The swan (the fox's late partner), neutral. Canvas 200x420, feet at the bottom centre. Light from the upper left. -->
+  <defs>
+    <linearGradient id="swan_gown" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#bccad4"/><stop offset="0.5" stop-color="#a2b2c0"/><stop offset="1" stop-color="#7f90a1"/>
+    </linearGradient>
+    <linearGradient id="swan_feather" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#f1e8d6"/><stop offset="0.6" stop-color="#e0d6c0"/><stop offset="1" stop-color="#bdb39f"/>
+    </linearGradient>
+    <linearGradient id="swan_beak" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#cf9340"/><stop offset="1" stop-color="#b87a2e"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- floor shadow -->
+    <ellipse cx="110" cy="405" rx="64" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- webbed feet peeking under the hem -->
+    <path d="M66 402 Q70 394 86 396 L98 400 L92 404 L86 401 L80 405 L74 402 L68 405 Z" fill="#b87a2e" stroke-width="2.4"/>
+    <path d="M102 400 L114 396 Q130 394 134 402 L130 405 L124 402 L118 405 L112 401 L106 404 Z" fill="#9c6624" stroke-width="2.4"/>
+
+    <!-- chest and shoulders in feathers, under the gown -->
+    <path d="M68 190 Q70 168 90 164 L110 164 Q130 168 132 190 L122 234 L78 234 Z" fill="url(#swan_feather)"/>
+    <path d="M80 190 q3 4 6 0 M92 196 q3 4 6 0 M104 196 q3 4 6 0 M116 190 q3 4 6 0 M86 206 q3 4 6 0 M98 210 q3 4 6 0 M110 206 q3 4 6 0" stroke="#bdb39f" stroke-width="1.2" fill="none"/>
+
+    <!-- bias-cut gown: pale grey-blue, fitted to the hip, flowing to the floor with a little train to the right -->
+    <path d="M84 178 Q100 206 116 178 L130 190 L122 236 Q117 264 124 292 Q142 340 154 386 Q100 400 46 386 Q58 340 76 292 Q83 264 78 236 L70 190 Z" fill="url(#swan_gown)"/>
+    <path d="M80 238 Q100 248 120 238" stroke="#7f90a1" stroke-width="2" fill="none"/>
+    <path d="M96 250 Q88 320 72 386 M104 250 Q112 320 130 386 M100 276 Q99 336 104 392" stroke="#8a9bab" stroke-width="1.5" fill="none"/>
+    <path d="M90 262 Q80 326 62 384 M112 262 Q124 326 142 384" stroke="#c9d4dc" stroke-width="1.3" fill="none" opacity="0.8"/>
+    <path d="M82 244 Q92 252 98 264 M118 244 Q108 252 102 264" stroke="#7f90a1" stroke-width="1.3" fill="none"/>
+    <path d="M86 186 Q100 214 114 186" stroke="#8a9bab" stroke-width="1.3" fill="none"/>
+    <path d="M54 382 Q76 392 100 394 Q128 394 146 382" stroke="#c9d4dc" stroke-width="1.4" fill="none" opacity="0.8"/>
+    <!-- thin shoulder straps -->
+    <path d="M72 188 L76 176 M128 188 L124 176" stroke="#8a9bab" stroke-width="2" fill="none"/>
+
+    <!-- slender feathered arms, wingtip hands with grey-blue primaries -->
+    <path d="M74 188 Q54 232 58 290 L76 292 Q76 242 84 214 Z" fill="#e6dcc8"/>
+    <path d="M126 188 Q146 232 142 290 L124 292 Q124 242 116 214 Z" fill="#c4baa6"/>
+    <path d="M62 236 q4 4 8 0 M62 252 q4 4 8 0 M64 268 q4 4 8 0 M130 236 q4 4 8 0 M130 252 q4 4 8 0 M128 268 q4 4 8 0" stroke="#bdb39f" stroke-width="1.2" fill="none"/>
+    <path d="M56 288 L54 316 L61 308 L64 320 L70 309 L76 316 L78 290 Z" fill="#cfd9e0"/>
+    <path d="M122 290 L124 316 L130 309 L136 320 L139 308 L146 316 L144 288 Z" fill="#a9b6c2"/>
+    <path d="M62 296 L60 312 M69 296 L68 314 M130 296 L128 312 M138 296 L140 312" stroke="#8a9bab" stroke-width="1.1" fill="none"/>
+
+    <!-- long graceful neck, S-curve, feather strokes -->
+    <path d="M85 76 Q99 100 96 118 Q80 140 76 184 L124 184 Q116 146 116 124 Q122 100 105 76 Z" fill="url(#swan_feather)"/>
+    <path d="M96 94 q3 3 6 0 M98 108 q3 3 6 0 M92 126 q3 3 6 0 M104 128 q3 3 6 0 M90 144 q3 3 6 0 M106 146 q3 3 6 0 M88 162 q3 3 6 0 M108 164 q3 3 6 0" stroke="#bdb39f" stroke-width="1.2" fill="none"/>
+    <path d="M87 80 Q100 102 97 120 Q84 140 80 176" stroke="#f6eedd" stroke-width="2" fill="none" opacity="0.7"/>
+
+    <!-- pearls: choker-length strand and one long strand -->
+    <g fill="#e8dfcc" stroke="#7d7566" stroke-width="1">
+      <circle cx="86" cy="172" r="2.7"/><circle cx="85" cy="180" r="2.7"/><circle cx="87" cy="188" r="2.7"/><circle cx="91" cy="196" r="2.7"/><circle cx="96" cy="201" r="2.7"/><circle cx="104" cy="201" r="2.7"/><circle cx="109" cy="196" r="2.7"/><circle cx="113" cy="188" r="2.7"/><circle cx="115" cy="180" r="2.7"/><circle cx="114" cy="172" r="2.7"/>
+      <circle cx="100" cy="207" r="2.9"/><circle cx="100" cy="215" r="2.9"/><circle cx="100" cy="223" r="2.9"/><circle cx="100" cy="231" r="2.9"/><circle cx="99" cy="239" r="3.3"/><circle cx="101" cy="239" r="1.4" fill="#cfc5b0"/>
+    </g>
+    <path d="M85 171 l1 -1 M84 179 l1 -1 M99 206 l1 -1 M99 214 l1 -1 M99 222 l1 -1" stroke="#fbf5e8" stroke-width="1"/>
+
+    <g transform="translate(-24.5 -15) scale(1.25)">
+    <!-- head: small, elegant, feather crest -->
+    <path d="M80 52 Q82 30 98 28 Q116 30 116 52 Q116 72 108 80 L90 80 Q80 70 80 52 Z" fill="url(#swan_feather)"/>
+    <path d="M88 34 Q98 30 108 34 M86 42 Q98 36 110 42" stroke="#f6eedd" stroke-width="1.6" fill="none" opacity="0.8"/>
+    <path d="M100 30 l2 -5 M95 31 l0 -5 M106 32 l3 -4" stroke-width="1.4"/>
+    <path d="M110 70 q3 3 6 0 M106 76 q3 3 6 0" stroke="#bdb39f" stroke-width="1.2" fill="none"/>
+    <!-- pale grey-blue feather in the hair -->
+    <path d="M110 34 Q128 12 140 22 Q134 30 122 32 Q116 36 112 42 Z" fill="#a9b8c4" stroke-width="2"/>
+    <path d="M112 38 Q126 24 138 22" stroke="#7f90a1" stroke-width="1.3" fill="none"/>
+    <path d="M118 26 l4 5 M124 22 l3 5 M130 20 l2 5" stroke="#7f90a1" stroke-width="1"/>
+
+    <!-- beak: orange-ochre, pointing left, dark knob at the base -->
+    <path d="M90 52 Q72 54 56 65 Q60 72 74 70 L92 65 Z" fill="url(#swan_beak)" stroke-width="2.6"/>
+    <path d="M72 57 Q64 60 60 64" stroke="#e0b060" stroke-width="1.4" fill="none"/>
+    <path d="M70 62 l2 0" stroke="#5a3a18" stroke-width="1.8"/>
+    <path d="M88 47 Q85 54 88 59 Q93 57 93 51 Q92 45 88 47 Z" fill="#2a2420" stroke-width="2"/>
+    <path d="M86 48 Q88 47 90 49" stroke="#6b6259" stroke-width="1.2" fill="none"/>
+
+    <!-- ===== faces ===== -->
+    <g id="face_neutral">
+      <circle cx="103" cy="47" r="4.2" fill="#e8dfcc" stroke-width="1"/>
+      <circle cx="104" cy="48" r="2.4" fill="#1e1b18" stroke="none"/>
+      <path d="M97 41 L110 41" stroke="#8a8170" stroke-width="1.8" fill="none"/>
+      <path d="M92 62 L60 66" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="face_sad">
+      <circle cx="103" cy="49" r="4.2" fill="#e8dfcc" stroke-width="1"/>
+      <circle cx="104" cy="51" r="2.4" fill="#1e1b18" stroke="none"/>
+      <path d="M98 49 Q103 44 108 49 Z" fill="#cfc5b0" stroke="#1e1b18" stroke-width="1.2"/>
+      <path d="M97 45 L110 40" stroke="#8a8170" stroke-width="1.8" fill="none"/>
+      <path d="M92 62 Q76 64 62 68" stroke-width="1.5" fill="none"/>
+      <path d="M62 68 q-2 3 -2 5" stroke-width="1.3" fill="none"/>
+      <path d="M102 56 Q101 61 102 64" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="face_scared">
+      <circle cx="103" cy="46" r="6" fill="#efe6d4" stroke-width="1"/>
+      <circle cx="103.5" cy="47" r="1.8" fill="#1e1b18" stroke="none"/>
+      <path d="M96 37 Q103 31 111 38" stroke="#8a8170" stroke-width="2" fill="none"/>
+      <path d="M92 61 Q76 62 62 67 Q76 70 92 65 Z" fill="#2a2420" stroke-width="1.4"/>
+    </g>
+    <g id="face_laughing">
+      <path d="M98 48 Q103 41 109 48" stroke="#2a2420" stroke-width="2.4" fill="none"/>
+      <path d="M97 40 Q103 37 110 40" stroke="#8a8170" stroke-width="1.8" fill="none"/>
+      <path d="M92 61 Q76 60 59 65 Q74 77 92 66 Z" fill="#2a2420" stroke-width="1.6"/>
+      <path d="M72 71 Q80 66 86 68" fill="#9c5a52" stroke="none"/>
+    </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Mole, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Short and round: head top ~y 128. Light comes from the upper left.
+       Accent: plum (quilted smoking jacket, spectacle frames). -->
+  <defs>
+    <linearGradient id="mole_jacket" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#6e4a64"/><stop offset="0.5" stop-color="#55364d"/><stop offset="1" stop-color="#3a2536"/>
+    </linearGradient>
+    <linearGradient id="mole_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#4a4249"/><stop offset="0.5" stop-color="#302a31"/><stop offset="1" stop-color="#1d191e"/>
+    </linearGradient>
+    <linearGradient id="mole_lens" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e6eeee"/><stop offset="1" stop-color="#a9bfc4"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- legs: dark trousers with a crease -->
+    <path d="M68 300 L96 300 L94 394 L66 394 Z" fill="#2a2530"/>
+    <path d="M104 300 L132 300 L134 394 L106 394 Z" fill="#211d27"/>
+    <path d="M70 304 L68 390" stroke="#3d3644" stroke-width="2.5" fill="none"/>
+    <path d="M130 304 L132 390" stroke="#332e3a" stroke-width="2.5" fill="none"/>
+    <path d="M82 310 L81 390 M119 310 L120 390" stroke="#3d3644" stroke-width="1.2" fill="none"/>
+    <!-- black shoes with shine -->
+    <path d="M54 399 Q54 390 66 390 L94 391 Q100 395 98 402 L58 404 Q54 403 54 399 Z" fill="#1e1b18"/>
+    <path d="M102 402 Q100 395 106 391 L134 390 Q146 390 146 399 Q146 403 142 404 Z" fill="#1e1b18"/>
+    <path d="M62 395 Q70 392 78 393" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M118 393 Q126 392 132 394" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <!-- smoking jacket: plum quilted silk, cord belt -->
+    <path d="M50 210 Q52 190 74 186 L126 186 Q148 190 150 210 L158 300 Q100 324 42 300 Z" fill="url(#mole_jacket)"/>
+    <!-- quilting lines -->
+    <path d="M56 226 L78 296 M68 214 L90 296 M132 214 L110 296 M144 226 L122 296" stroke="#2e1d2b" stroke-width="1.1" fill="none" opacity="0.7"/>
+    <path d="M60 252 L60 292 M140 252 L140 292 M48 262 L52 288 M152 262 L148 288" stroke="#7d5a72" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M56 200 Q54 240 60 290" stroke="#7d5a72" stroke-width="1.5" fill="none" opacity="0.7"/>
+    <path d="M142 214 Q146 256 140 296" stroke="#2e1d2b" stroke-width="2" fill="none" opacity="0.8"/>
+
+    <!-- arms: sleeves -->
+    <path d="M52 204 Q36 240 40 270 L58 272 Q60 240 66 212 Z" fill="#4e3146"/>
+    <path d="M148 204 Q164 240 160 270 L142 272 Q140 240 134 212 Z" fill="#3a2536"/>
+    <path d="M44 240 Q50 244 56 240 M156 240 Q150 244 144 240" stroke="#7d5a72" stroke-width="1.5" fill="none"/>
+    <!-- big pink digging paws with pale claws -->
+    <path d="M30 262 Q30 294 50 298 Q70 296 68 270 Q62 258 48 256 Q34 256 30 262 Z" fill="#e3a2aa" stroke-width="2.5"/>
+    <path d="M170 262 Q170 294 150 298 Q130 296 132 270 Q138 258 152 256 Q166 256 170 262 Z" fill="#cf8c96" stroke-width="2.5"/>
+    <path d="M38 280 Q46 284 54 280 M142 280 Q154 284 162 280" stroke="#b8707c" stroke-width="1.3" fill="none"/>
+    <path d="M36 292 L34 300 M44 296 L43 304 M52 297 L52 305 M60 294 L62 302" stroke="#f0e4d8" stroke-width="2.5"/>
+    <path d="M164 292 L166 300 M156 296 L157 304 M148 297 L148 305 M140 294 L138 302" stroke="#e6d6c8" stroke-width="2.5"/>
+
+    <!-- collar: satin shawl lapels with a sheen line -->
+    <path d="M88 186 L66 194 L76 236 L98 262 L98 210 Z" fill="#4a2c40" stroke-width="2.5"/>
+    <path d="M112 186 L134 194 L124 236 L102 262 L102 210 Z" fill="#31202e" stroke-width="2.5"/>
+    <path d="M76 202 L88 240" stroke="#8a6a84" stroke-width="1.4" fill="none"/>
+    <path d="M124 202 L112 240" stroke="#4a2c40" stroke-width="1.4" fill="none"/>
+    <!-- cream silk ascot with plum dots -->
+    <path d="M88 186 L112 186 L100 230 Z" fill="#e6dccb" stroke-width="2"/>
+    <path d="M92 192 Q100 200 108 192 L110 214 L100 228 L90 214 Z" fill="#d8cbb0" stroke-width="1.8"/>
+    <circle cx="98" cy="204" r="1.4" fill="#6e4a64" stroke="none"/>
+    <circle cx="103" cy="212" r="1.4" fill="#6e4a64" stroke="none"/>
+    <circle cx="97" cy="218" r="1.4" fill="#6e4a64" stroke="none"/>
+    <!-- cord belt, tied with ends -->
+    <path d="M54 262 Q100 278 146 262" fill="none" stroke="#8a6a4a" stroke-width="3.2"/>
+    <path d="M98 274 Q94 286 90 298 M102 274 Q106 286 110 298" fill="none" stroke="#8a6a4a" stroke-width="2.6"/>
+    <circle cx="100" cy="273" r="3.4" fill="#8a6a4a" stroke-width="1.5"/>
+
+    <!-- ears: small and close to the head -->
+    <circle cx="68" cy="152" r="5.5" fill="#231f24" stroke-width="2"/>
+    <circle cx="132" cy="152" r="5.5" fill="#1d191e" stroke-width="2"/>
+
+    <!-- head: short velvety dark fur, round -->
+    <path d="M66 170 Q66 128 100 128 Q134 128 134 170 Q134 192 116 196 Q100 200 84 196 Q66 192 66 170 Z" fill="url(#mole_fur)"/>
+    <!-- soft fur strokes on the crown -->
+    <path d="M88 136 Q92 132 96 136 M104 134 Q108 130 112 134 M96 142 Q100 139 104 142" stroke="#5a525b" stroke-width="1.2" fill="none"/>
+    <path d="M72 160 l-3 2 M128 160 l3 2 M74 176 l-3 2 M126 176 l3 2" stroke="#4a4249" stroke-width="1.2"/>
+    <!-- pink snout and nose, drawn over the head -->
+    <path d="M89 172 Q100 163 111 172 Q112 183 100 184 Q88 183 89 172 Z" fill="#e3a2aa" stroke-width="2"/>
+    <path d="M92 176 Q100 171 108 176" stroke="#b8707c" stroke-width="1" fill="none"/>
+    <!-- nostrils over the pink nose -->
+    <circle cx="96" cy="178" r="1.2" fill="#8a4f5c" stroke="none"/>
+    <circle cx="104" cy="178" r="1.2" fill="#8a4f5c" stroke="none"/>
+
+    <!-- spectacle lenses (fixed, drawn under the face) -->
+    <circle cx="84" cy="158" r="14" fill="url(#mole_lens)" stroke="none" opacity="0.45"/>
+    <circle cx="116" cy="158" r="14" fill="url(#mole_lens)" stroke="none" opacity="0.45"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="84" cy="159" r="2.3" fill="#1e1b18" stroke="none"/>
+      <circle cx="116" cy="159" r="2.3" fill="#1e1b18" stroke="none"/>
+      <path d="M76 146 L92 146 M108 146 L124 146" stroke="#2a2530" stroke-width="2" fill="none"/>
+      <path d="M96 188 L104 188" fill="none" stroke-width="1.8"/>
+    </g>
+
+    <!-- thick round spectacles, plum frames (fixed, drawn over the face) -->
+    <circle cx="84" cy="158" r="13.5" fill="none" stroke="#6b3a5a" stroke-width="4.5"/>
+    <circle cx="116" cy="158" r="13.5" fill="none" stroke="#6b3a5a" stroke-width="4.5"/>
+    <path d="M97.5 156 Q100 150 102.5 156" fill="none" stroke="#6b3a5a" stroke-width="3.5"/>
+    <path d="M70.5 156 L64 152 M129.5 156 L136 152" stroke="#6b3a5a" stroke-width="3" fill="none"/>
+    <path d="M77 149 Q80 146 84 145" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <path d="M109 149 Q112 146 116 145" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
+  </g>
+</svg>

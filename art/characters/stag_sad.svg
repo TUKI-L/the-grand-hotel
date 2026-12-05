@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Stag (deer), neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Light comes from the upper left: right sides are shaded. -->
+  <defs>
+    <linearGradient id="stag_coat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#2e2925"/><stop offset="0.5" stop-color="#1f1b18"/><stop offset="1" stop-color="#151311"/>
+    </linearGradient>
+    <linearGradient id="stag_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#9a7456"/><stop offset="0.55" stop-color="#7d5b41"/><stop offset="1" stop-color="#5e4330"/>
+    </linearGradient>
+    <linearGradient id="stag_legs" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7d5b41"/><stop offset="1" stop-color="#4f3a2a"/>
+    </linearGradient>
+    <linearGradient id="stag_antler" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d8c7a4"/><stop offset="0.6" stop-color="#b59d75"/><stop offset="1" stop-color="#8a7452"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- tailcoat tails (behind) -->
+    <path d="M54 285 L38 350 L58 346 L74 330 Z" fill="#1c1815"/>
+    <path d="M146 285 L162 350 L142 346 L126 330 Z" fill="#141210"/>
+    <path d="M50 300 L44 342" stroke="#2e2925" stroke-width="1.5" fill="none"/>
+
+    <!-- legs: slim deer legs with hooves, a shadow on the right -->
+    <path d="M70 300 L96 300 L94 380 L72 380 Z" fill="url(#stag_legs)"/>
+    <path d="M104 300 L130 300 L128 380 L106 380 Z" fill="#4a3628"/>
+    <path d="M76 310 L75 372" stroke="#9a7456" stroke-width="2" fill="none"/>
+    <path d="M124 310 L123 372" stroke="#3a2a1f" stroke-width="2" fill="none"/>
+    <!-- black trousers over the hocks -->
+    <path d="M68 300 L98 300 L97 334 L68 334 Z" fill="#2a2420"/>
+    <path d="M102 300 L132 300 L131 334 L102 334 Z" fill="#1c1815"/>
+    <path d="M80 304 L79 330 M118 304 L117 330" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+    <path d="M70 332 L97 332" stroke="#4a4038" stroke-width="1.2" fill="none"/>
+    <!-- hooves, dark with a sheen -->
+    <path d="M70 378 Q70 372 80 372 L96 373 Q99 378 97 384 L72 386 Q70 384 70 378 Z" fill="#1e1b18"/>
+    <path d="M104 373 L126 372 Q130 378 128 384 L106 386 Q103 380 104 373 Z" fill="#1e1b18"/>
+    <path d="M74 378 Q80 376 88 377" stroke="#8a8174" stroke-width="1.8" fill="none"/>
+    <path d="M112 378 Q120 377 124 379" stroke="#6b6259" stroke-width="1.8" fill="none"/>
+    <!-- patent-leather shoes peeking out -->
+    <path d="M64 400 Q64 390 76 390 L96 391 Q102 395 100 402 L68 404 Q64 403 64 400 Z" fill="#1e1b18"/>
+    <path d="M100 402 Q98 395 106 391 L124 390 Q136 390 136 400 Q136 404 132 404 Z" fill="#1e1b18"/>
+    <path d="M70 395 Q78 392 86 393" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M114 393 Q124 392 130 394" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <!-- body: tuxedo tailcoat, lit from the left -->
+    <path d="M50 192 Q52 174 72 170 L128 170 Q148 174 150 192 L158 298 Q100 322 42 298 Z" fill="url(#stag_coat)"/>
+    <path d="M56 200 Q54 250 60 296" stroke="#3d3530" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M142 214 Q146 260 140 298" stroke="#0f0d0c" stroke-width="2" fill="none" opacity="0.8"/>
+    <!-- arms: sleeves with folds, shirt cuffs and silver cufflinks -->
+    <path d="M52 190 Q34 236 40 284 L58 286 Q60 242 66 206 Z" fill="#2a2420"/>
+    <path d="M148 190 Q166 236 160 284 L142 286 Q140 242 134 206 Z" fill="#1a1714"/>
+    <path d="M44 232 Q50 236 56 232 M43 246 Q49 250 55 246" stroke="#3d3530" stroke-width="1.5" fill="none"/>
+    <path d="M156 232 Q150 236 144 232 M157 246 Q151 250 145 246" stroke="#241f1b" stroke-width="1.5" fill="none"/>
+    <rect x="39" y="280" width="20" height="8" rx="1" fill="#e8dfcc" stroke-width="2"/>
+    <rect x="141" y="280" width="20" height="8" rx="1" fill="#d2c8b4" stroke-width="2"/>
+    <circle cx="49" cy="284" r="2.2" fill="#c9cdd2" stroke-width="1"/>
+    <circle cx="151" cy="284" r="2.2" fill="#a9adb2" stroke-width="1"/>
+    <!-- hands: brown fur, short hooves-like nails -->
+    <path d="M38 290 Q38 304 49 306 Q60 304 60 290 Q49 286 38 290 Z" fill="#7d5b41"/>
+    <path d="M140 290 Q140 304 151 306 Q162 304 162 290 Q151 286 140 290 Z" fill="#5e4330"/>
+    <path d="M44 304 L44 308 M49 306 L49 310 M54 304 L54 308 M146 304 L146 308 M151 306 L151 310 M156 304 L156 308" stroke="#2a2420" stroke-width="1.5"/>
+
+    <!-- white waistcoat (the front of the tailcoat is a shirt) -->
+    <path d="M86 206 L114 206 L118 282 L108 290 L100 280 L92 290 L82 282 Z" fill="#e0d6c2"/>
+    <path d="M108 210 L112 280" stroke="#b8ae9a" stroke-width="2" fill="none"/>
+    <!-- sage green cummerbund: the accent -->
+    <path d="M84 232 Q100 240 116 232 L118 250 Q100 258 82 250 Z" fill="#7e8f74" stroke-width="2"/>
+    <path d="M86 236 Q100 243 114 236 M85 242 Q100 249 115 242" stroke="#5d6b55" stroke-width="1.2" fill="none"/>
+    <path d="M92 240 L90 248 M99 243 L99 251 M107 240 L109 248" stroke="#a3b294" stroke-width="1" fill="none"/>
+    <!-- shirt front with pleats and gold studs -->
+    <path d="M86 170 L114 170 L112 210 L88 210 Z" fill="#efe6d4"/>
+    <path d="M94 174 L94 208 M106 174 L106 208" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+    <circle cx="100" cy="194" r="2.2" fill="#b08d57" stroke-width="1"/>
+    <circle cx="100" cy="204" r="2.2" fill="#b08d57" stroke-width="1"/>
+    <!-- wing collar: stiff white points, pinned at the chest -->
+    <path d="M86 170 L74 166 L70 180 L84 186 Z" fill="#f2ecdf" stroke-width="1.8"/>
+    <path d="M114 170 L126 166 L130 180 L116 186 Z" fill="#e2d8c4" stroke-width="1.8"/>
+    <path d="M80 172 L78 180 M122 172 L124 180" stroke="#c9bfab" stroke-width="1" fill="none"/>
+    <!-- satin lapels with a sheen line and a buttonhole -->
+    <path d="M86 170 L68 178 L88 252 L90 206 Z" fill="#2a2420"/>
+    <path d="M114 170 L132 178 L112 252 L110 206 Z" fill="#1a1714"/>
+    <path d="M74 184 L86 238" stroke="#5a4e46" stroke-width="1.5" fill="none"/>
+    <path d="M126 184 L114 238" stroke="#2e2925" stroke-width="1.5" fill="none"/>
+    <path d="M78 198 l6 -2" stroke="#1e1b18" stroke-width="1.5"/>
+    <!-- bow tie -->
+    <path d="M100 178 L83 170 Q80 178 83 187 Z M100 178 L117 170 Q120 178 117 187 Z" fill="#1e1b18" stroke-width="2"/>
+    <path d="M86 174 L92 178 M114 174 L108 178" stroke="#4a4038" stroke-width="1.2"/>
+    <rect x="96" y="174" width="8" height="8" rx="2" fill="#2a2420" stroke-width="1.5"/>
+    <!-- watch chain, sage carnation, white pocket square -->
+    <path d="M84 262 Q92 276 104 268" fill="none" stroke="#b08d57" stroke-width="2.2"/>
+    <path d="M86 265 l2 1 M90 270 l2 1 M95 272 l2 0 M100 270 l2 -1" stroke="#d2b47a" stroke-width="1"/>
+    <circle cx="84" cy="262" r="2.8" fill="#b08d57" stroke-width="1.2"/>
+    <path d="M124 190 Q131 182 138 190 Q140 198 131 200 Q122 198 124 190 Z" fill="#a3b294" stroke-width="2"/>
+    <path d="M127 190 Q131 186 135 190 M126 195 Q131 192 136 195" stroke="#7e8f74" stroke-width="1.2" fill="none"/>
+    <path d="M131 200 L130 208" stroke="#3f4b40" stroke-width="2"/>
+    <path d="M60 214 L64 206 L68 213 L72 207 L74 216 Z" fill="#e8dfcc" stroke-width="1.5"/>
+    <path d="M58 216 L76 218" stroke="#1e1b18" stroke-width="2"/>
+
+    <!-- ears: long, leaf-shaped, pointing out to the sides, fur inside -->
+    <path d="M74 96 Q52 84 40 66 Q56 66 72 80 Z" fill="#5e4330" stroke-width="2.5"/>
+    <path d="M126 96 Q148 84 160 66 Q144 66 128 80 Z" fill="#4a3628" stroke-width="2.5"/>
+    <path d="M70 88 Q58 80 50 72 Q60 74 70 82 Z" fill="#d8c7a4" stroke-width="1.2"/>
+    <path d="M130 88 Q142 80 150 72 Q140 74 130 82 Z" fill="#c4b08c" stroke-width="1.2"/>
+
+    <!-- antlers: branching tines on both sides, from the top of the head -->
+    <path d="M84 84 Q80 60 84 38 Q86 24 80 12 Q88 22 90 34 Q91 50 90 66 Z" fill="url(#stag_antler)"/>
+    <path d="M84 56 Q74 48 66 50 Q70 44 80 46 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M84 38 Q76 30 70 32 Q74 24 84 30 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M86 24 Q80 14 84 8 Q88 14 90 22 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M116 84 Q120 60 116 38 Q114 24 120 12 Q112 22 110 34 Q109 50 110 66 Z" fill="url(#stag_antler)"/>
+    <path d="M116 56 Q126 48 134 50 Q130 44 120 46 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M116 38 Q124 30 130 32 Q126 24 116 30 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M114 24 Q120 14 116 8 Q112 14 110 22 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M86 40 L88 46 M114 40 L112 46" stroke="#6b5a40" stroke-width="1" fill="none"/>
+
+    <!-- head: long face, pale muzzle, brown fur with a lighter forehead -->
+    <path d="M60 116 Q60 78 100 70 Q140 78 140 116 Q140 132 130 146 L128 160 Q120 170 100 172 Q80 170 72 160 L70 146 Q60 132 60 116 Z" fill="url(#stag_fur)"/>
+    <path d="M70 98 Q82 82 100 80 Q94 96 88 108 Q76 108 70 98 Z" fill="#b08660" stroke="none"/>
+    <path d="M84 84 Q82 92 84 100 M100 80 L100 90 M116 84 Q118 92 116 100" stroke="#5e4330" stroke-width="1.3" fill="none"/>
+    <path d="M70 124 l-4 3 M68 134 l-4 3 M130 124 l4 3 M132 134 l4 3" stroke="#4a3628" stroke-width="1.5" fill="none"/>
+    <!-- pale muzzle and chin -->
+    <path d="M80 140 Q100 132 120 140 Q124 156 116 168 Q108 174 100 174 Q92 174 84 168 Q76 156 80 140 Z" fill="#e6d9c2" stroke="none"/>
+    <path d="M82 156 Q100 148 118 156" stroke="#b8a68a" stroke-width="1.2" fill="none"/>
+    <!-- nose: soft dark muzzle with nostrils -->
+    <path d="M90 150 Q90 142 100 142 Q110 142 110 150 Q108 158 100 158 Q92 158 90 150 Z" fill="#2a2420" stroke-width="2"/>
+    <path d="M95 150 Q96 152 97 150 M103 150 Q104 152 105 150" stroke="#8a8174" stroke-width="1" fill="none"/>
+    <path d="M100 158 L100 162" fill="none" stroke-width="2"/>
+    <!-- whisker dots on the muzzle -->
+    <circle cx="88" cy="154" r="0.9" fill="#6b5a40" stroke="none"/>
+    <circle cx="112" cy="154" r="0.9" fill="#6b5a40" stroke="none"/>
+    <circle cx="86" cy="160" r="0.9" fill="#6b5a40" stroke="none"/>
+    <circle cx="114" cy="160" r="0.9" fill="#6b5a40" stroke="none"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_sad">
+      <circle cx="82" cy="118" r="5" fill="#e8dfcc" stroke="none"/>
+      <circle cx="118" cy="118" r="5" fill="#d8d0c2" stroke="none"/>
+      <circle cx="82.5" cy="120" r="3" fill="#1e1b18" stroke="none"/>
+      <circle cx="117.5" cy="120" r="3" fill="#1e1b18" stroke="none"/>
+      <path d="M76.5 117 Q82 111 87.5 117 Z M112.5 117 Q118 111 123.5 117 Z" fill="#3a2a1f" stroke="none"/>
+      <path d="M76 107 L88 102 M112 102 L124 107" stroke="#4a3628" stroke-width="2" fill="none"/>
+      <path d="M95 169 Q100 165 105 169" fill="none" stroke-width="1.8"/>
+      <path d="M82 124 Q81 130 82 133" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+  </g>
+</svg>

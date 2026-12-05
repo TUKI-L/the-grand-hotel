@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Crow lady, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Light comes from the upper left: right sides are shaded. Accent: grey-blue. -->
+  <defs>
+    <linearGradient id="crow_dress" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#343a46"/><stop offset="0.5" stop-color="#242932"/><stop offset="1" stop-color="#171a20"/>
+    </linearGradient>
+    <linearGradient id="crow_plume" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3f4858"/><stop offset="0.5" stop-color="#283040"/><stop offset="1" stop-color="#1b202b"/>
+    </linearGradient>
+    <linearGradient id="crow_hat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3a414e"/><stop offset="0.35" stop-color="#2c323d"/><stop offset="1" stop-color="#171a21"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- long dress skirt (behind the legs) with a grey-blue hem ribbon -->
+    <path d="M62 252 Q100 262 138 252 L162 394 Q100 404 38 394 Z" fill="url(#crow_dress)"/>
+    <path d="M80 264 Q74 330 66 392 M120 264 Q126 330 134 392 M100 270 L100 398" stroke="#3a4150" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M90 300 Q86 340 82 384 M110 300 Q114 340 118 384" stroke="#141820" stroke-width="1.2" fill="none" opacity="0.7"/>
+    <path d="M40 392 Q70 402 100 396 Q130 402 160 392" stroke="#6f7f96" stroke-width="2.5" fill="none"/>
+
+    <!-- shoes: black with grey-blue buckles -->
+    <path d="M58 400 Q56 388 70 388 L96 390 Q100 394 98 401 L60 404 Z" fill="#14171d"/>
+    <path d="M142 400 Q144 388 130 388 L104 390 Q100 394 102 401 L140 404 Z" fill="#14171d"/>
+    <rect x="72" y="391" width="12" height="7" rx="1" fill="#7d8fa8" stroke-width="1.5"/>
+    <rect x="116" y="391" width="12" height="7" rx="1" fill="#6a7b93" stroke-width="1.5"/>
+    <path d="M62 395 Q70 392 78 393" stroke="#5c6878" stroke-width="1.5" fill="none"/>
+
+    <!-- bodice, fitted to a waist, with a grey-blue sash -->
+    <path d="M70 186 Q100 174 130 186 L134 232 Q136 250 138 256 Q100 266 62 256 Q64 250 66 232 Z" fill="url(#crow_dress)"/>
+    <path d="M62 250 Q100 262 138 250" stroke="#6f7f96" stroke-width="3" fill="none"/>
+    <path d="M70 200 Q68 230 66 250 M130 200 Q132 230 134 250" stroke="#3a4150" stroke-width="1.5" fill="none"/>
+    <path d="M100 196 L100 258" stroke="#3a4150" stroke-width="1.2" fill="none" opacity="0.7"/>
+    <!-- sash bow -->
+    <path d="M100 258 Q86 246 80 256 Q88 266 100 258 Z M100 258 Q114 246 120 256 Q112 266 100 258 Z" fill="#6f7f96" stroke-width="2"/>
+
+    <!-- sleeves, long and dark, with lace cuffs -->
+    <path d="M70 188 Q52 230 50 280 L62 284 Q68 236 82 200 Z" fill="#262b34"/>
+    <path d="M130 188 Q148 230 150 280 L138 284 Q132 236 118 200 Z" fill="#1a1e25"/>
+    <path d="M52 232 Q58 236 64 232 M149 232 Q143 236 137 232" stroke="#3a4150" stroke-width="1.3" fill="none"/>
+    <path d="M47 270 L64 273 L63 283 L47 280 Z" fill="#b9c0c9" stroke-width="1.5"/>
+    <path d="M153 270 L136 273 L137 283 L153 280 Z" fill="#9aa3b0" stroke-width="1.5"/>
+    <!-- hands: dark feathered, grey claws -->
+    <path d="M46 280 Q44 294 52 298 Q62 298 62 284 Z" fill="#2a2e36" stroke-width="2"/>
+    <path d="M154 280 Q156 294 148 298 Q138 298 138 284 Z" fill="#1f232b" stroke-width="2"/>
+    <path d="M50 297 l-2 5 M55 299 l-1 5 M60 297 l1 5" stroke="#8a909a" stroke-width="1.6" fill="none"/>
+    <path d="M150 297 l2 5 M145 299 l1 5 M140 297 l-1 5" stroke="#7b818c" stroke-width="1.6" fill="none"/>
+
+    <!-- neck, feathered -->
+    <path d="M88 148 L112 148 L114 184 L86 184 Z" fill="url(#crow_plume)"/>
+    <path d="M94 160 l3 6 M104 164 l3 6 M98 172 l3 5" stroke="#4a5468" stroke-width="1.2" fill="none"/>
+
+    <!-- high lace collar in pale grey -->
+    <path d="M80 176 Q100 188 120 176 L124 188 Q100 200 76 188 Z" fill="#b9c0c9" stroke-width="2"/>
+    <path d="M86 182 l3 5 M96 186 l1 5 M106 186 l-1 5 M114 182 l-3 5" stroke="#8c94a0" stroke-width="1.2" fill="none"/>
+    <!-- grey-blue brooch -->
+    <circle cx="100" cy="200" r="4" fill="#7d8fa8" stroke-width="1.5"/>
+    <circle cx="100" cy="200" r="1.5" fill="#c4d0de" stroke="none"/>
+
+    <!-- head: glossy feathers with a blue sheen -->
+    <path d="M66 112 Q66 72 100 70 Q134 72 134 112 Q134 146 100 150 Q66 146 66 112 Z" fill="url(#crow_plume)"/>
+    <path d="M76 96 Q84 82 96 80" stroke="#5b6a85" stroke-width="2" fill="none" opacity="0.7"/>
+    <path d="M122 120 Q128 128 124 138 M74 128 Q72 134 78 140" stroke="#4a5468" stroke-width="1.3" fill="none"/>
+    <path d="M70 116 l4 -2 M72 126 l4 -2 M128 116 l-4 -2 M126 126 l-4 -2" stroke="#4a5468" stroke-width="1.2"/>
+    <path d="M84 150 l-4 4 M116 150 l4 4" stroke="#4a5468" stroke-width="1.2" fill="none"/>
+    <!-- beak: grey, closed (the mouth line is in the faces) -->
+    <path d="M86 128 Q100 120 114 128 Q112 146 100 156 Q88 146 86 128 Z" fill="#8c9196" stroke-width="2.2"/>
+    <path d="M92 131 Q100 128 108 131" stroke="#c3c8ce" stroke-width="1.5" fill="none"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="86" cy="114" r="5" fill="#b9c3cf" stroke="none"/>
+      <circle cx="114" cy="114" r="5" fill="#a9b4c2" stroke="none"/>
+      <circle cx="86" cy="115" r="2.8" fill="#14171d" stroke="none"/>
+      <circle cx="114" cy="115" r="2.8" fill="#14171d" stroke="none"/>
+      <path d="M80 103 L92 103 M108 103 L120 103" stroke="#2a2e36" stroke-width="2" fill="none"/>
+      <path d="M94 138 L106 138" stroke="#3c4048" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="face_sad">
+      <circle cx="86" cy="116" r="5" fill="#b9c3cf" stroke="none"/>
+      <circle cx="114" cy="116" r="5" fill="#a9b4c2" stroke="none"/>
+      <circle cx="86" cy="118" r="2.8" fill="#14171d" stroke="none"/>
+      <circle cx="114" cy="118" r="2.8" fill="#14171d" stroke="none"/>
+      <path d="M80.5 115 Q86 110 91.5 115 Z M108.5 115 Q114 110 119.5 115 Z" fill="#1e222a" stroke="none"/>
+      <path d="M80 106 L92 100 M108 100 L120 106" stroke="#2a2e36" stroke-width="2" fill="none"/>
+      <path d="M94 141 Q100 138 106 141" stroke="#3c4048" stroke-width="1.8" fill="none"/>
+      <path d="M90 122 Q88 128 90 132" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="face_scared">
+      <circle cx="86" cy="113" r="6.8" fill="#d3dbe4" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="114" cy="113" r="6.8" fill="#c3ccd7" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="86" cy="114" r="1.8" fill="#14171d" stroke="none"/>
+      <circle cx="114" cy="114" r="1.8" fill="#14171d" stroke="none"/>
+      <path d="M79 99 Q86 91 93 99 M107 99 Q114 91 121 99" stroke="#2a2e36" stroke-width="2" fill="none"/>
+      <path d="M93 139 Q100 146 107 139 Q100 144 93 139 Z" fill="#2a2c30" stroke-width="1.5"/>
+    </g>
+    <g id="face_laughing">
+      <path d="M80 116 Q86 110 92 116 M108 116 Q114 110 120 116" stroke="#b9c3cf" stroke-width="2.4" fill="none"/>
+      <path d="M80 102 Q86 99 92 102 M108 102 Q114 99 120 102" stroke="#2a2e36" stroke-width="2" fill="none"/>
+      <path d="M91 138 Q100 152 109 138 Q100 144 91 138 Z" fill="#2a2c30" stroke-width="1.8"/>
+      <path d="M96 143 Q100 147 104 143" fill="#8f4a4c" stroke="none"/>
+    </g>
+
+    <!-- veil: grey-blue net hanging from the hat over the eyes -->
+    <path d="M70 92 L130 92 L132 124 Q100 131 68 124 Z" fill="#b4c0cf" opacity="0.14" stroke="none"/>
+    <path d="M70 92 L130 92 L132 124 Q100 131 68 124 Z" fill="none" stroke="#5c6878" stroke-width="1" opacity="0.5"/>
+    <path d="M69 108 L131 108 M80 92 L80 128 M100 92 L100 130 M120 92 L120 128" stroke="#5c6878" stroke-width="0.8" fill="none" opacity="0.35" stroke-linecap="butt"/>
+
+    <!-- small hat: pillbox with grey-blue band and a feather -->
+    <path d="M118 48 Q130 36 138 24 Q130 40 122 54 Z" fill="#6f7f96" stroke-width="1.5"/>
+    <path d="M80 74 L82 40 Q100 34 118 40 L120 74 Z" fill="url(#crow_hat)"/>
+    <path d="M81 60 L119 60 L119 66 L81 66 Z" fill="#6f7f96" stroke-width="1.5"/>
+    <path d="M86 46 L85 56" stroke="#5b6a85" stroke-width="2" fill="none" opacity="0.7"/>
+    <ellipse cx="100" cy="76" rx="30" ry="5" fill="#14171d" stroke-width="2"/>
+  </g>
+</svg>
