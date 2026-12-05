@@ -5,7 +5,9 @@ One shared guide so every SVG looks like the same game, whoever draws it.
 ## Canvas
 - Rooms: `viewBox="0 0 1280 720"`, one fixed view, straight-on, slight depth (back wall + floor + side walls in perspective).
 - Bottom 120 px (y 600-720) stays calm: the inventory bar sits there.
-- Clickable things go roughly where their `rect` is in `scripts/rooms.gd`, so the click areas line up.
+- Furniture stands ON the floor: legs/feet reach y 600-645 (in front of the wall line), never stop mid-wall. Wall things hang from something (rail, hook, nail).
+- Draw the floor BEFORE furniture so it does not cover legs and shadows.
+- Place things where they make sense; Claude moves the click `rect`s in `scripts/rooms.gd` to match the art afterwards. Keep feet above y 650 (inventory bar).
 
 ## Palette (neutral)
 | Use | Colour |
