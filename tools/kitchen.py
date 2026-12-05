@@ -1,4 +1,5 @@
 """Hotel kitchen (reached through the dining room swing door). Run: python tools/kitchen.py"""
+import math
 import os
 from roomkit import *
 
@@ -17,6 +18,28 @@ def pot(x, ytop, z, rad=0.22, h=0.24, color=None):
           % (top[0] - rx, top[1], base[1] - top[1], rx, ry, 2 * rx, top[1] - base[1], color, C["ink"]))
     r.raw('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="2"/>'
           % (top[0], top[1], rx, ry, shade(color, 0.3), C["ink"]))
+
+
+def hull(points):
+    p = sorted(set(points))
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for q in p:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0:
+            lo.pop()
+        lo.append(q)
+    for q in reversed(p):
+        while len(up) >= 2 and cross(up[-2], up[-1], q) <= 0:
+            up.pop()
+        up.append(q)
+    return lo[:-1] + up[:-1]
+
+
+def ring(cx, y, cz, R, n=24):
+    """A horizontal circle in world space, projected to the screen."""
+    return [P(cx + R * math.cos(2 * math.pi * i / n), y, cz + R * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
 def hook_rail(x0, x1, y, z=0.0):
@@ -39,10 +62,10 @@ for i in range(20):
 
 # ---------------- back wall: copper hood and stove on the right ----------------
 st_x0, st_x1, st_z0, st_z1 = 1.5, 3.9, 0.0, 0.95
-# hood
-r.box(st_x0 - 0.1, st_x1 + 0.1, 2.35, 2.5, 0.0, 0.5, C["brass"], sw=2)
-r.box(st_x0 + 0.1, st_x1 - 0.1, 2.5, 3.05, 0.0, 0.38, C["brass"], sw=2)
-r.box(st_x0 + 0.25, st_x1 - 0.25, 3.05, 3.9, 0.0, 0.2, C["brass_lt"], sw=1.5)
+# hood: a canopy directly above the stove, with a duct up to the cornice
+r.box(st_x0, st_x1, 1.75, 1.95, 0.0, 0.55, C["brass"], sw=2)
+r.box(st_x0 + 0.15, st_x1 - 0.15, 1.6, 1.75, 0.1, 0.42, C["brass_lt"], sw=1.5)
+r.box(2.7 - 0.2, 2.7 + 0.2, 1.95, 4.25, 0.12, 0.32, C["brass_lt"], sw=1.5)
 # stove body
 r.floor_shadow(st_x0, st_x1, st_z0, st_z1)
 r.legs(st_x0 + 0.05, st_x1 - 0.05, 0.12, st_z0 + 0.05, st_z1 - 0.05, C["ink"], t=0.08)
@@ -61,12 +84,13 @@ r.line3((st_x0 + 0.3, 0.8, st_z1 + 0.005), (st_x1 - 0.3, 0.8, st_z1 + 0.005), C[
 r.box(st_x0 + 0.5, st_x1 - 0.5, 0.2, 0.25, st_z1 + 0.0, st_z1 + 0.01, C["grey"], sw=0.5)
 
 # ---------------- back wall: copper pots on a rail, left ----------------
-hook_rail(-4.3, -1.6, 2.7)
-pot(-3.9, 2.6, 0.05, rad=0.26, h=0.42, color=C["brass"])
-pot(-3.45, 2.6, 0.05, rad=0.2, h=0.3, color=C["wine_lt"])
-pot(-2.95, 2.6, 0.05, rad=0.24, h=0.38, color=C["brass"])
-pot(-2.35, 2.6, 0.05, rad=0.18, h=0.26, color=C["grey_lt"])
-pot(-1.9, 2.6, 0.05, rad=0.22, h=0.36, color=C["brass"])
+# brass rail on the wall; each pot hangs from a small hook on it
+r.wall_rect(-4.3, -1.6, 2.66, 2.72, C["brass"], z=0.01, sw=1.2)
+for (px, ph, rad, col) in ((-3.9, 0.42, 0.26, C["brass"]), (-3.45, 0.3, 0.2, C["wine_lt"]),
+                           (-2.95, 0.38, 0.24, C["brass"]), (-2.35, 0.26, 0.18, C["grey_lt"]),
+                           (-1.9, 0.36, 0.22, C["brass"])):
+    r.line3((px, 2.66, 0.03), (px, 2.42, 0.03), C["ink"], sw=1.5)
+    pot(px, 2.42, 0.05, rad=rad, h=ph, color=col)
 
 # ---------------- sink and counter, left ----------------
 sk_x0, sk_x1, sk_z0, sk_z1 = -4.3, -1.6, 0.25, 0.95
@@ -103,11 +127,11 @@ for (ex, ez) in ((0.5, 2.5), (0.58, 2.45), (0.45, 2.4)):
     r.raw('<ellipse cx="%.1f" cy="%.1f" rx="10" ry="7" fill="%s" stroke="%s" stroke-width="1.5"/>' % (sx, sy, C["paper"], C["ink"]))
 
 # hanging ladle and whisk on a rail above the worktable
-hook_rail(-0.9, 0.9, 2.45)
-r.line3((-0.4, 2.3, 0.03), (-0.4, 1.95, 0.03), C["grey_lt"], sw=3)
-r.ellipse_on_wall(-0.4, 1.9, 0.07, 0.07, C["grey_lt"], z=0.03, sw=2)
-r.line3((0.1, 2.3, 0.03), (0.1, 1.85, 0.03), C["grey_lt"], sw=3)
-r.ellipse_on_wall(0.1, 1.8, 0.05, 0.12, C["brass_lt"], z=0.03, sw=2)
+hook_rail(-0.9, 0.9, 2.9)
+r.line3((-0.4, 2.8, 0.03), (-0.4, 2.55, 0.03), C["grey_lt"], sw=3)
+r.ellipse_on_wall(-0.4, 2.48, 0.07, 0.07, C["grey_lt"], z=0.03, sw=2)
+r.line3((0.1, 2.8, 0.03), (0.1, 2.55, 0.03), C["grey_lt"], sw=3)
+r.ellipse_on_wall(0.1, 2.42, 0.05, 0.12, C["brass_lt"], z=0.03, sw=2)
 
 # ---------------- stool and bin ----------------
 r.floor_shadow(2.0, 2.5, 2.3, 2.75, grow=0.1)
@@ -116,10 +140,16 @@ r.box(2.0, 2.5, 0.55, 0.62, 2.3, 2.75, C["wine"], sw=1.5)                       
 r.box(-2.9, -2.1, 0, 0.55, 2.05, 2.6, C["grey"], sw=2)                               # bin, front left
 r.line3((-2.9, 0.55, 2.05), (-2.1, 0.55, 2.05), C["ink"], sw=1, op=0.3)
 
-# ---------------- light: a caged bulb over the worktable ----------------
-r.line3((0, RH, 1.4), (0, 3.7, 1.4), C["ink"], sw=2)
-r.raw('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="2"/>'
-      % (*P(0, 3.7, 1.4), 0.5 * F / 7.6, 0.18 * F / 7.6, C["grey"], C["ink"]))
+# ---------------- swing door to the dining room, centre of the back wall ----------------
+back_door(r, "dining_room", -0.75, 0.75, h=2.1)
+r.ellipse_on_wall(0, 1.5, 0.2, 0.2, C["brass"], z=0.004, sw=2)          # porthole frame
+r.ellipse_on_wall(0, 1.5, 0.15, 0.15, C["navy"], z=0.005, sw=1.2, op=0.8)
+
+# ---------------- light: a bowl lamp on a cord from the ceiling ----------------
+r.line3((0, RH, 1.4), (0, 3.95, 1.4), C["grey_lt"], sw=3)
+r.poly(hull(ring(0, 3.95, 1.4, 0.09) + ring(0, 3.7, 1.4, 0.5)), C["grey"], sw=2)
+r.poly(ring(0, 3.7, 1.4, 0.5), "none", stroke=C["brass"], sw=2.5)
+r.poly(ring(0, 3.95, 1.4, 0.09), C["brass"], sw=1.5)
 glow(r, 0, 3.0, 1.4, rx=520, ry=380)
 
 finish(r, OUT)

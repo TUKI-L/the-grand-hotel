@@ -72,18 +72,18 @@ def pot(x, z, plant):
     base = P(x, 0.56, z)
     for (dx, dy, rot) in ((-0.22, 1.25, -0.7), (0.0, 1.45, 0.0), (0.22, 1.2, 0.7), (-0.12, 0.95, -0.3), (0.14, 0.95, 0.4)):
         top = P(x, 0.56 + dy, z)
-        lx, ly = base[0] + dx * 290, base[1] - dy * 150
+        lx, ly = base[0] + dx * 220, base[1] - dy * 115
         r.raw('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round"/>'
-              % (base[0] + dx * 60, base[1], lx - 30, ly - 30, lx + 8, ly - 4, lx + 40, ly + 2, base[0] + dx * 60, base[1], C["sage"]))
+              % (base[0] + dx * 46, base[1], lx - 30, ly - 30, lx + 8, ly - 4, lx + 40, ly + 2, base[0] + dx * 46, base[1], C["sage"]))
     r.raw('<ellipse cx="%.1f" cy="%.1f" rx="10" ry="4" fill="%s" stroke="none" opacity="0.5"/>' % (base[0], base[1] - 6, C["sage_lt"]))
 
 
 # ---------- deck chairs and plants, far to near ----------
-chair(-3.9, -2.5, 1.5, 2.6, C["paper"])
-chair(2.4, 3.8, 1.6, 2.7, C["sage"])
-pot(-1.0, 2.0, True)
 pot(3.7, 0.8, True)
-pot(-4.2, 0.6, True)
+pot(-4.6, 0.5, True)
+chair(-3.0, -1.6, 1.9, 2.9, C["paper"])
+chair(1.0, 2.4, 1.9, 2.9, C["sage"])
+pot(-1.0, 2.0, True)
 
 # ---------- near front: a small wicker table and two glasses, in the bottom-left ----------
 tx0, tx1, tz0, tz1 = -1.2, -0.2, 3.2, 4.0

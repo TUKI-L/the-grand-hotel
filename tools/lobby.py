@@ -26,10 +26,7 @@ shell(r, wall=C["wine"], wall_lt=C["rose"], wall_dk=shade(C["wine"], -0.3),
 
 # ---------------- back wall ----------------
 # lift (far left, brass doors)
-back_door(r, "lift", -4.4, -3.0, h=2.5, color=C["brass"], plate=True)
-r.line3((-3.7, 0.05, 0.003), (-3.7, 2.4, 0.003), C["ink"], sw=2.5)
-r.ellipse_on_wall(-3.2, 1.3, 0.05, 0.05, C["brass_lt"], z=0.004)              # call button
-r.wall_rect(-3.27, -3.13, 2.6, 2.75, C["ink"], z=0.004, stroke=None)           # floor dial
+lift_door(r, "lift", -4.4, -3.1, h=2.4, needle=0.33)
 r.wall_rect(-3.25, -3.15, 2.62, 2.73, C["brass_lt"], z=0.005, stroke=None)
 
 # dining room (swing doors, left of centre)

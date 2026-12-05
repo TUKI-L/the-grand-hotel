@@ -9,6 +9,7 @@ RW, RH, RD = 5.0, 4.5, 7.0
 GLASS, GLASS_LT, FRAME = C["navy"], C["navy_lt"], C["linen"]
 GL_BOT, GL_TOP = 0.95, 4.25
 WICKER = C["linen_dk"]
+TERRA, TERRA_LT = "#a65f43", "#c27b5c"   # terracotta pots
 
 
 def circle_pts(cx, cy, rx, ry, n=20):
@@ -48,7 +49,10 @@ def disc(cx, y, cz, R, fill, stroke=C["ink"], sw=1.5):
 def plant(x, z, s=1.0, n=9, pot_h=0.7, pot_w=0.24, base_y=None, a0=-20, a1=200, leaf=C["sage"]):
     """Palm or fern: leaves are curved fronds fanned out from one point. Pot unless base_y is given (hanging)."""
     if base_y is None:
-        r.box(x - pot_w, x + pot_w, 0, pot_h, z - pot_w, z + pot_w, C["wine_lt"], sw=2)
+        r.box(x - pot_w, x + pot_w, 0, pot_h - 0.12, z - pot_w, z + pot_w, TERRA, sw=2)          # terracotta body
+        r.box(x - pot_w - 0.04, x + pot_w + 0.04, pot_h - 0.12, pot_h, z - pot_w - 0.04, z + pot_w + 0.04,
+              TERRA_LT, sw=2)                                                                  # rim
+        disc(x, pot_h, z, pot_w * 0.9, C["wood_dk"], stroke=None)                              # soil
         base_y = pot_h
     bx, by = P(x, base_y, z)
     k = F / (CAM_Z - z)
@@ -58,13 +62,14 @@ def plant(x, z, s=1.0, n=9, pot_h=0.7, pot_w=0.24, base_y=None, a0=-20, a1=200, 
         dx, dy = math.cos(a), -math.sin(a)
         tx = bx + L * dx
         ty = by + L * dy * 0.85 + 0.3 * L * abs(dx)          # sideways fronds sag
-        mx, my = (bx + tx) / 2, (by + ty) / 2
         ex, ey = tx - bx, ty - by
         D = math.hypot(ex, ey) or 1
         nx, ny = -ey / D, ex / D
-        w = 0.16 * D
-        c1 = (mx + nx * w, my + ny * w)
-        c2 = (mx - nx * w, my - ny * w)
+        # the spine bows sideways, so each frond curves like a soft leaf
+        spx, spy = bx + ex * 0.5 + nx * 0.2 * D, by + ey * 0.5 + ny * 0.2 * D
+        w = 0.13 * D
+        c1 = (spx + nx * w, spy + ny * w)
+        c2 = (spx - nx * w, spy - ny * w)
         fill = leaf if i % 2 else shade(leaf, -0.2)
         r.raw('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s" stroke="%s" '
               'stroke-width="1.2" stroke-linejoin="round"/>'
@@ -114,26 +119,20 @@ for side in (-RW, RW):
         r.line3((side, GL_BOT, z), (side, GL_TOP, z), FRAME, sw=3)
     r.line3((side, 2.7, 0), (side, 2.7, RD), FRAME, sw=3)
 
-# ---- glass roof lines (top of the picture) ----
-for x in (-3.2, -1.6, 0.0, 1.6, 3.2):
-    r.line3((x, RH, 0), (x, RH, RD), FRAME, sw=2.5, op=0.7)
-for z in (1.75, 3.5, 5.25):
-    r.line3((-RW, RH, z), (RW, RH, z), FRAME, sw=2.5, op=0.7)
-
 # ---- plants and furniture, back to front ----
-plant(-3.9, 0.6, s=1.5)                     # back left palm
-plant(3.9, 0.5, s=1.5)                      # back right palm
-plant(-1.9, 0.55, s=0.8, n=7)               # small fern
-plant(1.9, 0.5, s=0.8, n=7)
+plant(-3.9, 0.6, s=0.75)                     # back left palm
+plant(3.9, 0.5, s=0.75)                      # back right palm
+plant(-1.9, 0.55, s=0.4, n=7)               # small fern
+plant(1.9, 0.5, s=0.4, n=7)
 wicker_chair(-2.2, 1.2)
 wicker_table(-0.9, 1.9)
 wicker_chair(0.1, 2.2)
-plant(-3.3, 2.7, s=1.9)                     # big palm, front left
+plant(-3.3, 2.7, s=0.95)                     # big palm, front left
 # hanging fern from the glass roof
 r.line3((1.4, RH, 2.8), (1.4, 2.95, 2.8), C["wood_dk"], sw=2)
 cone((1.4, 2.95, 2.8), 0.22, (1.4, 2.8, 2.8), 0.3, C["wood_lt"])
-plant(1.4, 2.8, s=0.9, n=8, base_y=2.85, a0=-165, a1=-15)
-plant(3.5, 3.0, s=2.0)                      # big palm, front right
+plant(1.4, 2.8, s=0.45, n=8, base_y=2.85, a0=-165, a1=-15)
+plant(3.5, 3.0, s=1.0)                      # big palm, front right
 
 glow(r, 0, 2.4, 0, rx=420, ry=280, cold=True)
 

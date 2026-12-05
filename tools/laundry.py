@@ -28,21 +28,65 @@ def ellipse_y(cx, y, cz, rx, rz, fill, n=24, **kw):
            fill, **kw)
 
 
-def tub(cx, cz, R, H, body, rim, inside=None, steps=12):
-    """A round tub standing on the floor: stacked rings make the body, then the rim and water."""
-    for k in range(steps + 1):
-        y = H * k / steps
-        ellipse_y(cx, y, cz, R, R, shade(body, -0.2 + 0.18 * (k / steps)), stroke=None)
-    ellipse_y(cx, 0.0, cz, R, R, "none", stroke=C["ink"], sw=2)             # bottom edge
-    ellipse_y(cx, H, cz, R, R, rim, stroke=C["ink"], sw=2)                  # top rim
-    ellipse_y(cx, H, cz, R * 0.82, R * 0.82, inside or C["ink"], stroke=None, op=0.85)
-    for hy in (H * 0.3, H * 0.7):                                           # hoops
-        ellipse_y(cx, hy, cz, R, R, "none", stroke=C["ink"], sw=1.5, op=0.6)
+def ring(cx, y, cz, rx, rz, a0, a1, n=24):
+    """Points on a horizontal ellipse from angle a0 to a1 (sin > 0 is the near side, z bigger)."""
+    return [P(cx + rx * math.cos(a0 + (a1 - a0) * i / n), y, cz + rz * math.sin(a0 + (a1 - a0) * i / n))
+            for i in range(n + 1)]
 
 
-def ellipse_x(x, yc, zc, ry, rz, fill, **kw):
-    r.poly([P(x, yc + ry * math.sin(2 * math.pi * i / 14), zc + rz * math.cos(2 * math.pi * i / 14)) for i in range(14)],
-           fill, **kw)
+def polyline(points, color, sw, op=1.0):
+    r.raw('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.1f" stroke-linecap="round" '
+          'stroke-linejoin="round" opacity="%.2f"/>' % (pts(points), color, sw, op))
+
+
+def body_grad(base):
+    """Sideways gradient: lit on the left, shaded on the right."""
+    gid = "tg_" + base.lstrip("#")
+    if not any(('id="%s"' % gid) in d for d in r.defs):
+        r.defs.append('<linearGradient id="%s" x1="0" y1="0" x2="1" y2="0">'
+                      '<stop offset="0" stop-color="%s"/><stop offset="0.55" stop-color="%s"/>'
+                      '<stop offset="1" stop-color="%s"/></linearGradient>'
+                      % (gid, shade(base, 0.12), base, shade(base, -0.42)))
+    return "url(#%s)" % gid
+
+
+_clip_n = [0]
+
+
+def solid_tub(cx, cz, R, H, body, rim, inside, water=None, hoops=(0.3, 0.7), suds=()):
+    """A solid round tub standing on the floor: back rim, filled body, water, front rim."""
+    top_full = ring(cx, H, cz, R, R, 0, 2 * math.pi, n=40)
+    r.poly(top_full, inside, stroke=None)                                       # inside of the tub
+    polyline(ring(cx, H, cz, R, R, math.pi, 2 * math.pi), C["ink"], 2.2)        # back half of the rim
+    band = ring(cx, H, cz, R, R, 0, math.pi) + ring(cx, 0, cz, R, R, math.pi, 0)
+    r.poly(band, body_grad(body), stroke=C["ink"], sw=2)                        # solid side wall
+    for hy in hoops:                                                           # metal hoops
+        polyline(ring(cx, hy * H, cz, R, R, 0, math.pi), C["grey_lt"], 3.0, 0.85)
+    if water:                                                                  # water, clipped to the opening
+        _clip_n[0] += 1
+        cid = "tubclip%d" % _clip_n[0]
+        r.defs.append('<clipPath id="%s"><polygon points="%s"/></clipPath>' % (cid, pts(top_full)))
+        r.raw('<g clip-path="url(#%s)">' % cid)
+        r.poly(ring(cx, H - 0.15, cz, R * 0.9, R * 0.9, 0, 2 * math.pi, n=32), water, stroke=None)
+        for dx, dz, rad in suds:
+            ellipse_y(cx + dx, H - 0.12, cz + dz, rad, rad, C["linen"], stroke=None, op=0.7)
+        r.raw('</g>')
+    polyline(ring(cx, H, cz, R, R, 0, math.pi), C["ink"], 4.0)                  # front rim
+    polyline(ring(cx, H, cz, R, R, 0, math.pi), rim, 2.4)
+
+
+def cloth(x0, x1, top, bot, base, z, shade_k=0.0, amp=0.06, n=18):
+    """A cloth hanging from a line at height `top`, with a slightly wavy bottom edge and pegs."""
+    xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+    outline = [(x, top, z) for x in xs] + [(xs[i], bot + amp * math.sin(3 * math.pi * i / n), z)
+                                           for i in reversed(range(n + 1))]
+    r.poly([P(*p) for p in outline], base, stroke=C["linen_dk"], sw=1.5)
+    r.line3((x0 + 0.05, top - 0.1, z + 0.001), (x1 - 0.05, top - 0.1, z + 0.001), C["linen_dk"], sw=1.2, op=0.6)
+    for f in (0.32, 0.66):                                                     # soft folds
+        xf = x0 + (x1 - x0) * f
+        r.line3((xf, top - 0.15, z + 0.001), (xf + 0.03, bot + 0.2, z + 0.001), C["linen_dk"], sw=1.2, op=0.45)
+    for px in (x0 + 0.15, x1 - 0.15):                                          # pegs on the line
+        r.ellipse_on_wall(px, top + 0.04, 0.05, 0.07, C["wood_lt"], z=z + 0.02, stroke=C["ink"], sw=1)
 
 
 # ---------------- back wall: a mangle ----------------
@@ -54,6 +98,9 @@ r.box(MX1 - 0.14, MX1, 0.3, 1.6, MZ0 + 0.1, MZ0 + 0.24, C["wood"], sw=2)
 r.box(MX0 + 0.14, MX1 - 0.14, 0.9, 1.2, MZ0 + 0.3, MZ0 + 0.4, C["wood_dk"], sw=1.5)   # back board
 r.box(MX0 + 0.1, MX1 - 0.1, 1.05, 1.25, MZ0 + 0.1, MZ1 - 0.1, C["wood_lt"], sw=2)     # top roller
 r.box(MX0 + 0.1, MX1 - 0.1, 0.45, 0.8, MZ0 + 0.1, MZ1 - 0.1, C["wood"], sw=2)         # bottom roller
+ellipse_x = lambda x, yc, zc, ry, rz, fill, **kw: r.poly(
+    [P(x, yc + ry * math.sin(2 * math.pi * i / 14), zc + rz * math.cos(2 * math.pi * i / 14)) for i in range(14)],
+    fill, **kw)
 ellipse_x(MX1 + 0.01, 1.1, 0.7, 0.2, 0.2, C["brass"], sw=2)                             # crank wheel
 r.line3((MX1 + 0.03, 1.1, 0.7), (MX1 + 0.45, 1.1, 0.5), C["ink"], sw=3)                  # crank handle
 
@@ -61,12 +108,7 @@ r.line3((MX1 + 0.03, 1.1, 0.7), (MX1 + 0.45, 1.1, 0.5), C["ink"], sw=3)         
 LZ = 1.0
 r.line3((-4.95, 3.05, LZ), (4.95, 3.05, LZ), C["ink"], sw=2.5)
 for (x0, x1, shade_k) in ((-3.9, -2.5, 0.0), (-2.1, -0.9, 0.05), (0.4, 1.9, 0.0), (2.6, 3.9, 0.04)):
-    top, bot = 3.0, 1.55
-    r.wall_rect(x0, x1, bot, top, shade(C["linen"], shade_k - 0.04), z=LZ + 0.01, sw=1.5)
-    r.wall_rect(x0 + 0.1, x1 - 0.1, bot + 0.08, top - 0.12, C["linen"], z=LZ + 0.012, stroke=None)
-    r.line3((x0 + 0.1, top - 0.35, LZ + 0.013), (x1 - 0.1, top - 0.35, LZ + 0.013), C["linen_dk"], sw=1.2, op=0.7)
-    for px in (x0 + 0.2, x1 - 0.2):                                          # clothes pegs
-        r.wall_rect(px - 0.05, px + 0.05, top - 0.08, top + 0.03, C["wood_lt"], z=LZ + 0.02, stroke=C["ink"], sw=1)
+    cloth(x0, x1, 3.0, 1.55, shade(C["linen"], shade_k - 0.04), LZ + 0.01, shade_k)
 # a pillowcase and a towel on the line
 r.wall_rect(-0.6, 0.0, 1.9, 2.5, C["paper"], z=LZ + 0.02, sw=1.5)
 r.wall_rect(-0.5, -0.1, 2.25, 2.4, C["linen_dk"], z=LZ + 0.021, stroke=None)
@@ -74,16 +116,17 @@ r.wall_rect(0.9, 1.25, 2.1, 2.95, C["sage_lt"], z=LZ + 0.02, sw=1.5)            
 r.line3((0.9, 2.5, LZ + 0.022), (1.25, 2.5, LZ + 0.022), C["sage_dk"], sw=3, op=0.6)
 
 # ---------------- the tubs (front, near the middle) ----------------
-tub(-1.9, 2.0, 0.6, 1.0, C["grey"], C["grey_lt"], inside=C["navy"])
-tub(0.4, 2.4, 0.6, 1.0, C["grey"], C["grey_lt"], inside=C["navy"])
-# suds in the second tub
-ellipse_y(0.4, 0.96, 2.4, 0.5, 0.5, C["linen"], stroke=None, op=0.5)
+solid_tub(-1.9, 2.0, 0.6, 1.0, C["grey"], C["grey_lt"], C["shadow"], water=C["navy"])
+solid_tub(0.4, 2.4, 0.6, 1.0, C["grey"], C["grey_lt"], C["shadow"], water=C["navy"],
+          suds=[(-0.25, 0.1, 0.09), (0.1, -0.15, 0.12), (0.2, 0.2, 0.08),
+                (-0.1, -0.3, 0.1), (0.3, -0.05, 0.07), (-0.05, 0.25, 0.06)])
+
 
 # ---------------- baskets and bundles of linen ----------------
 def basket(cx, cz, R, H):
-    tub(cx, cz, R, H, C["wood_lt"], C["wood"], inside=C["wood_dk"], steps=6)
+    solid_tub(cx, cz, R, H, C["wood_lt"], C["wood"], C["wood_dk"], hoops=())
     for k in range(3):                                                    # weave
-        ellipse_y(cx, H * (0.25 + 0.25 * k), cz, R + 0.01, R + 0.01, "none", stroke=C["wood_dk"], sw=1.2, op=0.6)
+        polyline(ring(cx, H * (0.25 + 0.25 * k), cz, R + 0.01, R + 0.01, 0, math.pi), C["wood_dk"], 1.2, 0.6)
 
 
 basket(-3.6, 2.6, 0.45, 0.45)

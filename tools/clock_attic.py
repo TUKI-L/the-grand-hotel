@@ -75,12 +75,6 @@ r.floor_shadow(-2.3, -1.2, 1.3, 1.9)
 r.box(-2.3, -1.2, 0, 0.42, 1.3, 1.9, C["sage_dk"], sw=2, top=C["sage"])
 r.box(-2.1, -1.4, 0.42, 0.66, 1.45, 1.75, C["linen_dk"], top=C["linen"], side=C["grey_lt"])
 
-# ---------- long pendulum on the left, hanging from a beam ----------
-PX, PZ = -3.8, 2.6
-r.line3((PX, 4.36, PZ), (PX, 1.45, PZ), C["ink"], sw=2.5)
-r.ellipse_on_wall(PX, 1.35, 0.2, 0.2, C["brass"], z=PZ, sw=2)
-r.ellipse_on_wall(PX, 1.35, 0.08, 0.08, C["brass_lt"], z=PZ, stroke=None)
-
 # ---------- dust: specks in the air and on the boards ----------
 for _ in range(60):
     x = random.uniform(-4.5, 4.5)

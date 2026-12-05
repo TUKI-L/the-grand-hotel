@@ -25,16 +25,14 @@ r.line3((-CW + 0.12, 3.6, 0.02), (-CW + 0.12, 3.6, RD), C["grey"], sw=7)
 r.line3((-CW + 0.12, 3.6, 0.02), (-CW + 0.12, 3.6, RD), C["grey_lt"], sw=2, op=0.4)
 
 # doors: back wall (pool room, lift, laundry), side walls (boiler room, wine cellar)
-back_door(r, "pool_room", -1.45, -0.6, h=2.3, color=C["sage_dk"])
-back_door(r, "laundry", 0.6, 1.45, h=2.3, color=C["sage_dk"])
-back_door(r, "lift", -0.5, 0.5, h=2.5, color=C["grey_lt"], plate=True)
-r.line3((0, 0.05, 0.003), (0, 2.45, 0.003), C["ink"], sw=2.5)    # lift doors split
-r.ellipse_on_wall(0, 2.85, 0.2, 0.12, C["brass_lt"])            # lift call button
+back_door(r, "pool_room", -2.2, -1.4, h=2.3, color=C["sage_dk"])
+back_door(r, "laundry", 1.4, 2.2, h=2.3, color=C["sage_dk"])
+lift_door(r, "lift", -0.7, 0.7, h=2.4, needle=0.0)
 side_door(r, "boiler_room", -1, 0.9, 2.9, h=2.3, color=C["grey"], width=CW)
 side_door(r, "wine_cellar", 1, 0.9, 2.9, h=2.3, color=C["wood_dk"], width=CW)
 
 # a single bulb on a cord, mid hall
-bx, by, bz = 0.0, 3.25, 3.4
+bx, by, bz = 1.6, 3.25, 3.4
 r.line3((bx, 4.22, bz), (bx, by + 0.1, bz), C["ink"], sw=1.5)
 sx, sy = P(bx, by, bz)
 r.raw('<circle cx="%.1f" cy="%.1f" r="13" fill="%s" stroke="#1e1b18" stroke-width="2"/>' % (sx, sy, C["linen"]))

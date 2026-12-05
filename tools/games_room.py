@@ -75,11 +75,15 @@ for rr, col in rings:
 r.line3((DX + 0.05, DY + 0.02, 0.0), (DX + 0.05, DY + 0.02, 0.3), C["ink"], sw=4)          # dart shaft
 r.poly([P(DX + 0.05, DY + 0.12, 0.3), P(DX + 0.14, DY + 0.02, 0.3), P(DX + 0.05, DY - 0.08, 0.3)], C["wine"], sw=1.0)
 
-# ---- lamp cord and green shade over the billiard table ----
-r.line3((0, 4.5, 1.8), (0, 3.0, 1.8), C["ink"], sw=1.5)
-cone((0, 3.0, 1.8), 0.2, (0, 2.7, 1.8), 0.8, shade(BAIZE, -0.2))
-r.ellipse_on_wall(0, 2.7, 0.8, 0.8, "none", z=1.8, stroke=C["brass"], sw=3)              # brass rim
-r.ellipse_on_wall(0, 2.7, 0.74, 0.74, shade(BAIZE, -0.45), z=1.8, stroke=None, op=0.6)
+# ---- hanging green shade over the billiard table: cord, wide trapezoid, brass rim ----
+def ring(cx, y, cz, R, n=24):
+    return [P(cx + R * math.cos(2 * math.pi * i / n), y, cz + R * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+r.line3((0, 4.5, 1.8), (0, 3.25, 1.8), C["ink"], sw=2)                                   # cord from the ceiling
+r.poly(ring(0, 3.25, 1.8, 0.14), C["brass"], sw=1.5)                                     # neck cap
+r.poly(hull(ring(0, 3.25, 1.8, 0.14) + ring(0, 2.75, 1.8, 0.95)), shade(BAIZE, -0.2), sw=2)
+r.poly(ring(0, 2.75, 1.8, 0.95), "none", stroke=C["brass"], sw=3)                         # brass rim
 
 # ---- billiard table ----
 x0, x1, z0, z1 = -1.3, 1.3, 1.0, 2.6
@@ -95,6 +99,9 @@ ball(-0.6, 0.94, 1.6, 0.1, C["linen"])
 ball(0.3, 0.94, 2.0, 0.1, C["wine"])
 ball(0.0, 0.94, 2.3, 0.1, C["brass_lt"])
 ball(-0.45, 0.94, 2.25, 0.1, C["linen"])
+
+# warm light pool on the felt
+r.poly(ring(0, 0.9, 1.8, 0.85), C["brass_lt"], stroke=None, op=0.16)
 
 # ---- card table, front right ----
 chair(2.15, 1.35)

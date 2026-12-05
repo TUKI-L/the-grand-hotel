@@ -353,3 +353,55 @@ def stairs(r, name, x0, x1, up=True, n=9, h=2.4, z=0.0):
     r.raw('</g>')
     r.wall_rect(x0, x1, 0, h, C["ink"], z=z + 0.002, stroke=None, op=0.35)
     r.spot(name, (x0 - 0.15, 0, z), (x1 + 0.15, h + 0.15, z))
+
+
+def lift_door(r, name, x0, x1, h=2.5, z=0.0, needle=0.3):
+    """The old lift seen from outside: brass frame, warm cabin behind a folding
+    scissor gate, a half-moon floor dial above and a call button beside it.
+    needle: 0..1, where the dial's hand points (B..2)."""
+    w = x1 - x0
+    # frame and the dial above it
+    r.wall_rect(x0 - 0.18, x1 + 0.18, 0, h + 0.18, C["brass"], z=z, sw=2.5)
+    r.wall_rect(x0 - 0.1, x1 + 0.1, 0, h + 0.1, shade(C["brass"], -0.3), z=z + 0.001, sw=1.5)
+    cx, cy = P((x0 + x1) / 2, h + 0.3, z + 0.002)
+    k = F / (CAM_Z - z)
+    rr = 0.42 * k
+    r.raw('<path d="M%.1f %.1f a%.1f %.1f 0 0 1 %.1f 0 Z" fill="%s" stroke="#1e1b18" stroke-width="2.5"/>' % (cx - rr, cy, rr, rr, 2 * rr, C["brass"]))
+    r.raw('<path d="M%.1f %.1f a%.1f %.1f 0 0 1 %.1f 0 Z" fill="%s" stroke="#1e1b18" stroke-width="1.5"/>' % (cx - rr * 0.8, cy, rr * 0.8, rr * 0.8, 1.6 * rr, C["paper"]))
+    for i in range(4):   # four floor ticks
+        a = math.pi * (1 - (i + 0.5) / 4)
+        r.raw('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#1e1b18" stroke-width="2"/>'
+              % (cx + math.cos(a) * rr * 0.6, cy - math.sin(a) * rr * 0.6, cx + math.cos(a) * rr * 0.75, cy - math.sin(a) * rr * 0.75))
+    a = math.pi * (1 - (needle * 0.75 + 0.125))
+    r.raw('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="3" stroke-linecap="round"/>'
+          % (cx, cy, cx + math.cos(a) * rr * 0.65, cy - math.sin(a) * rr * 0.65, C["wine"]))
+    r.raw('<circle cx="%.1f" cy="%.1f" r="3" fill="#1e1b18"/>' % (cx, cy))
+    # the cabin behind: dark, warm light from above, its back wall and floor
+    cid = "clip_lift_" + name
+    r.defs.append('<clipPath id="%s"><polygon points="%s"/></clipPath>' % (cid, pts([P(x0, 0, z), P(x1, 0, z), P(x1, h, z), P(x0, h, z)])))
+    r.raw('<g clip-path="url(#%s)">' % cid)
+    r.wall_rect(x0, x1, 0, h, C["shadow"], z=z + 0.003, stroke=None)
+    d = -1.3   # cabin depth, behind the wall
+    r.quad3((x0, 0, z), (x1, 0, z), (x1, 0, z + d), (x0, 0, z + d), C["wood_dk"])
+    r.wall_rect(x0 + 0.05, x1 - 0.05, 0, h, C["wood"], z=z + d, sw=1.5)
+    r.wall_rect(x0 + 0.2, x1 - 0.2, 0.9, h - 0.4, shade(C["wood"], 0.1), z=z + d, sw=1.2)
+    gx, gy = P((x0 + x1) / 2, h - 0.15, z + d / 2)
+    r.raw('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="url(#glow)"/>' % (gx, gy + 30, w * k * 0.8, h * k * 0.5))
+    r.raw('</g>')
+    # folding scissor gate across the opening
+    bars = 6
+    for i in range(bars + 1):
+        bx = x0 + w * i / bars
+        r.line3((bx, 0.02, z + 0.01), (bx, h - 0.02, z + 0.01), C["brass_lt"], sw=2.5)
+    for j in range(5):
+        y0, y1 = h * j / 5, h * (j + 1) / 5
+        for i in range(bars):
+            a, b = x0 + w * i / bars, x0 + w * (i + 1) / bars
+            r.line3((a, y0, z + 0.01), (b, y1, z + 0.01), C["brass"], sw=1.8)
+            r.line3((b, y0, z + 0.01), (a, y1, z + 0.01), C["brass"], sw=1.8)
+    r.line3((x0, h - 0.02, z + 0.01), (x1, h - 0.02, z + 0.01), C["brass_lt"], sw=4)
+    r.line3((x0, 0.03, z + 0.01), (x1, 0.03, z + 0.01), C["brass_lt"], sw=4)
+    # call button plate
+    r.wall_rect(x1 + 0.28, x1 + 0.42, 1.15, 1.5, C["brass"], z=z + 0.002, sw=1.5)
+    r.ellipse_on_wall(x1 + 0.35, 1.32, 0.04, 0.04, C["wine"], z=z + 0.003, sw=1)
+    r.spot(name, (x0 - 0.18, 0, z), (x1 + 0.18, h + 0.72, z))

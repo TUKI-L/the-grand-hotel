@@ -195,9 +195,6 @@
 <polygon points="503.2,485.8 497.5,498.7 497.5,474.3 503.2,462.4" fill="#a39a8e" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <polygon points="434.7,462.4 503.2,462.4 497.5,474.3 426.2,474.3" fill="#d9cfbc" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <polygon points="426.2,498.7 497.5,498.7 497.5,474.3 426.2,474.3" fill="#a99f8c" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
-<line x1="201.8" y1="87.4" x2="201.8" y2="422.9" stroke="#1e1b18" stroke-width="2.5" opacity="1.00" stroke-linecap="round"/>
-<ellipse cx="201.8" cy="434.5" rx="23.1" ry="23.1" fill="#b08d57" stroke="#1e1b18" stroke-width="2.0" opacity="1.00"/>
-<ellipse cx="201.8" cy="434.5" rx="9.2" ry="9.2" fill="#d2b47a" opacity="1.00"/>
 <circle cx="533.0" cy="459.9" r="1.4" fill="#e8dfcc" opacity="0.28"/>
 <circle cx="746.9" cy="508.6" r="1.6" fill="#e8dfcc" opacity="0.35"/>
 <circle cx="301.2" cy="364.1" r="1.8" fill="#e8dfcc" opacity="0.32"/>

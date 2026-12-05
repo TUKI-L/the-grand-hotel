@@ -12,9 +12,7 @@ rug(r, -1.0, 1.0, 0.3, 7.0, color=C["navy"], border=C["brass"])
 
 # back wall: stairs up (arch), the lift, stairs down (arch)
 stairs(r, "top_landing", -2.6, -1.4, up=True)
-back_door(r, "lift", -0.7, 0.7, h=2.5, color=C["brass"])
-r.line3((0, 0.05, 0.003), (0, 2.45, 0.003), C["ink"], sw=2.5)           # lift doors split
-r.ellipse_on_wall(0, 2.85, 0.25, 0.12, C["brass_lt"])                    # floor dial
+lift_door(r, "lift", -0.75, 0.75, h=2.4, needle=1.0)
 stairs(r, "corridor_1", 1.4, 2.6, up=False)
 
 # side doors, near to far
