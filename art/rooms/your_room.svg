@@ -1,9 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
   <defs>
     <radialGradient id="vig" cx="50%" cy="45%" r="75%">
       <stop offset="55%" stop-color="#1e1b18" stop-opacity="0"/>
       <stop offset="100%" stop-color="#1e1b18" stop-opacity="0.6"/>
     </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8d0c2" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#d8d0c2" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- wallpaper motif: small diamond fleur with curls -->
+    <g id="fleur" fill="#a39a8e" fill-opacity="0.55" stroke="#1e1b18" stroke-width="1" stroke-linejoin="round">
+      <path d="M0 -8 L5 0 L0 8 L-5 0 Z"/>
+      <path d="M-5 0 C-10 -5 -12 2 -8 4 M5 0 C10 -5 12 2 8 4" fill="none"/>
+      <circle r="1.6" fill="#1e1b18" stroke="none"/>
+    </g>
+    <!-- one column of motifs, seven high -->
+    <g id="col">
+      <use xlink:href="#fleur" y="0"/>
+      <use xlink:href="#fleur" y="56"/>
+      <use xlink:href="#fleur" y="112"/>
+      <use xlink:href="#fleur" y="168"/>
+      <use xlink:href="#fleur" y="224"/>
+      <use xlink:href="#fleur" y="280"/>
+      <use xlink:href="#fleur" y="336"/>
+    </g>
+    <!-- wood grain for one wainscot panel (panel 1 shape) -->
+    <g id="grain" fill="none" stroke="#1e1b18" stroke-width="1.5" opacity="0.3">
+      <path d="M190 512 C240 506 290 518 376 510"/>
+      <path d="M190 540 C250 548 300 532 378 544"/>
+      <path d="M190 566 C260 560 310 572 378 562"/>
+    </g>
   </defs>
 
   <!-- ceiling -->
@@ -12,21 +39,109 @@
   <!-- side walls -->
   <polygon points="0,0 150,90 150,600 0,720" fill="#3a322b" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
   <polygon points="1280,0 1130,90 1130,600 1280,720" fill="#3a322b" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <!-- side wall cornices -->
+  <polygon points="0,0 150,90 150,102 0,14" fill="#6b6259" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="1280,0 1130,90 1130,102 1280,14" fill="#6b6259" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
 
-  <!-- back wall with faded stripes -->
+  <!-- side walls darker than the back wall -->
+  <polygon points="0,0 150,90 150,600 0,720" fill="#1e1b18" opacity="0.35"/>
+  <polygon points="1280,0 1130,90 1130,600 1280,720" fill="#1e1b18" opacity="0.35"/>
+
+  <!-- back wall -->
   <rect x="150" y="90" width="980" height="510" fill="#6b6259" stroke="#1e1b18" stroke-width="3"/>
   <g fill="#a39a8e" opacity="0.35"><rect x="150" y="90" width="12" height="376"/><rect x="186" y="90" width="12" height="376"/><rect x="222" y="90" width="12" height="376"/><rect x="258" y="90" width="12" height="376"/><rect x="294" y="90" width="12" height="376"/><rect x="330" y="90" width="12" height="376"/><rect x="366" y="90" width="12" height="376"/><rect x="402" y="90" width="12" height="376"/><rect x="438" y="90" width="12" height="376"/><rect x="474" y="90" width="12" height="376"/><rect x="510" y="90" width="12" height="376"/><rect x="546" y="90" width="12" height="376"/><rect x="582" y="90" width="12" height="376"/><rect x="618" y="90" width="12" height="376"/><rect x="654" y="90" width="12" height="376"/><rect x="690" y="90" width="12" height="376"/><rect x="726" y="90" width="12" height="376"/><rect x="762" y="90" width="12" height="376"/><rect x="798" y="90" width="12" height="376"/><rect x="834" y="90" width="12" height="376"/><rect x="870" y="90" width="12" height="376"/><rect x="906" y="90" width="12" height="376"/><rect x="942" y="90" width="12" height="376"/><rect x="978" y="90" width="12" height="376"/><rect x="1014" y="90" width="12" height="376"/><rect x="1050" y="90" width="12" height="376"/><rect x="1086" y="90" width="12" height="376"/><rect x="1122" y="90" width="12" height="376"/></g>
+
+  <!-- wallpaper motif: half-drop columns in the gaps between stripes -->
+  <g opacity="0.9">
+    <use xlink:href="#col" x="174" y="112"/>
+    <use xlink:href="#col" x="210" y="140"/>
+    <use xlink:href="#col" x="246" y="112"/>
+    <use xlink:href="#col" x="282" y="140"/>
+    <use xlink:href="#col" x="318" y="112"/>
+    <use xlink:href="#col" x="354" y="140"/>
+    <use xlink:href="#col" x="390" y="112"/>
+    <use xlink:href="#col" x="426" y="140"/>
+    <use xlink:href="#col" x="462" y="112"/>
+    <use xlink:href="#col" x="498" y="140"/>
+    <use xlink:href="#col" x="534" y="112"/>
+    <use xlink:href="#col" x="570" y="140"/>
+    <use xlink:href="#col" x="606" y="112"/>
+    <use xlink:href="#col" x="642" y="140"/>
+    <use xlink:href="#col" x="678" y="112"/>
+    <use xlink:href="#col" x="714" y="140"/>
+    <use xlink:href="#col" x="750" y="112"/>
+    <use xlink:href="#col" x="786" y="140"/>
+    <use xlink:href="#col" x="822" y="112"/>
+    <use xlink:href="#col" x="858" y="140"/>
+    <use xlink:href="#col" x="894" y="112"/>
+    <use xlink:href="#col" x="930" y="140"/>
+    <use xlink:href="#col" x="966" y="112"/>
+    <use xlink:href="#col" x="1002" y="140"/>
+    <use xlink:href="#col" x="1038" y="112"/>
+    <use xlink:href="#col" x="1074" y="140"/>
+    <use xlink:href="#col" x="1110" y="112"/>
+  </g>
+
+  <!-- corner and ceiling-line shading -->
+  <rect x="150" y="90" width="14" height="510" fill="#1e1b18" opacity="0.3"/>
+  <rect x="1116" y="90" width="14" height="510" fill="#1e1b18" opacity="0.3"/>
+  <rect x="150" y="102" width="980" height="10" fill="#1e1b18" opacity="0.25"/>
+
+  <!-- faded rectangle where a frame used to hang, with its picture wire -->
+  <rect x="420" y="160" width="110" height="84" fill="#d8d0c2" opacity="0.14"/>
+  <rect x="420" y="160" width="110" height="84" fill="none" stroke="#3a322b" stroke-width="2" opacity="0.5"/>
+
+  <!-- water stain with tide line and drip -->
   <ellipse cx="300" cy="215" rx="62" ry="30" fill="#6b6259" opacity="0.5"/>
+  <ellipse cx="300" cy="215" rx="60" ry="28" fill="none" stroke="#3a322b" stroke-width="2" opacity="0.6"/>
+  <path d="M300 245 C302 262 296 270 300 290" fill="none" stroke="#3a322b" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
   <ellipse cx="1000" cy="300" rx="50" ry="24" fill="#6b6259" opacity="0.4"/>
 
-  <!-- wood panel wainscot -->
+  <!-- peeling wallpaper corner, left edge -->
+  <path d="M150 300 C166 302 176 316 182 336 C176 332 168 332 160 340 L150 352 Z" fill="#a39a8e" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M160 340 C168 332 176 332 182 336 C178 342 170 348 160 352 Z" fill="#1e1b18" opacity="0.4"/>
+
+  <!-- ceiling cornice and dentils -->
+  <rect x="150" y="90" width="980" height="12" fill="#a39a8e" stroke="#1e1b18" stroke-width="2"/>
+  <line x1="150" y1="106" x2="1130" y2="106" stroke="#6b6259" stroke-width="4" stroke-dasharray="5 7"/>
+
+  <!-- picture rail with hook and wire -->
+  <rect x="150" y="196" width="980" height="8" fill="#3a322b" stroke="#1e1b18" stroke-width="2"/>
+  <line x1="152" y1="197" x2="1128" y2="197" stroke="#6b6259" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="475" cy="200" r="3" fill="#b08d57" stroke="#1e1b18" stroke-width="1.5"/>
+  <path d="M475 203 V208" stroke="#1e1b18" stroke-width="2"/>
+  <path d="M475 203 L424 236 M475 203 L526 236" fill="none" stroke="#3a322b" stroke-width="1.5"/>
+
+  <!-- wall clock on the rail -->
+  <line x1="1000" y1="196" x2="1000" y2="192" stroke="#1e1b18" stroke-width="2"/>
+  <circle cx="1000" cy="230" r="38" fill="#b08d57" stroke="#1e1b18" stroke-width="3"/>
+  <circle cx="1000" cy="230" r="31" fill="#d8d0c2" stroke="#1e1b18" stroke-width="2"/>
+  <path d="M1000 202 V207 M1028 230 H1023 M1000 258 V253 M972 230 H977" stroke="#1e1b18" stroke-width="2.5"/>
+  <path d="M1000 230 V209 M1000 230 L1013 238" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="1000" cy="230" r="3" fill="#1e1b18"/>
+
+  <!-- wainscot: panels with highlight and shadow, grain, rails -->
   <rect x="150" y="466" width="980" height="134" fill="#3a322b"/>
   <rect x="176" y="486" width="214" height="96" fill="none" stroke="#1e1b18" stroke-width="2"/>
   <rect x="414" y="486" width="214" height="96" fill="none" stroke="#1e1b18" stroke-width="2"/>
   <rect x="652" y="486" width="214" height="96" fill="none" stroke="#1e1b18" stroke-width="2"/>
   <rect x="890" y="486" width="214" height="96" fill="none" stroke="#1e1b18" stroke-width="2"/>
+  <path d="M180 580 V490 H386 M418 580 V490 H624 M656 580 V490 H862 M894 580 V490 H1100" fill="none" stroke="#6b6259" stroke-width="2" opacity="0.7"/>
+  <path d="M386 492 V578 H180 M624 492 V578 H418 M862 492 V578 H656 M1100 492 V578 H894" fill="none" stroke="#1e1b18" stroke-width="2" opacity="0.6"/>
+  <use xlink:href="#grain" x="0" y="0"/>
+  <use xlink:href="#grain" x="238" y="0"/>
+  <use xlink:href="#grain" x="476" y="0"/>
+  <use xlink:href="#grain" x="714" y="0"/>
   <rect x="150" y="462" width="980" height="8" fill="#1e1b18"/>
   <rect x="150" y="594" width="980" height="8" fill="#1e1b18"/>
+  <line x1="150" y1="595" x2="1130" y2="595" stroke="#6b6259" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- coat hook with a hat -->
+  <path d="M258 288 Q268 296 262 306 Q254 312 248 306" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="258" cy="286" r="3" fill="#b08d57" stroke="#1e1b18" stroke-width="1.5"/>
+  <ellipse cx="232" cy="304" rx="22" ry="5" fill="#3a322b" stroke="#1e1b18" stroke-width="2"/>
+  <path d="M216 302 L220 274 Q232 266 244 274 L248 302 Z" fill="#3a322b" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="218" y="292" width="28" height="4" fill="#1e1b18"/>
 
   <!-- window (night outside) -->
   <rect x="700" y="150" width="160" height="240" fill="#1e1b18"/>
@@ -36,58 +151,102 @@
   <circle cx="820" cy="190" r="2" fill="#d8d0c2"/>
   <circle cx="735" cy="300" r="2" fill="#d8d0c2"/>
   <circle cx="832" cy="330" r="2" fill="#d8d0c2"/>
+  <path d="M712 340 L760 300 M790 370 L846 318" stroke="#6b6259" stroke-width="2" opacity="0.6"/>
   <line x1="780" y1="158" x2="781" y2="382" stroke="#1e1b18" stroke-width="4"/>
   <line x1="708" y1="270" x2="852" y2="271" stroke="#1e1b18" stroke-width="4"/>
+  <rect x="704" y="392" width="172" height="6" fill="#1e1b18" opacity="0.3"/>
   <rect x="690" y="382" width="180" height="12" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
 
   <!-- curtain rail and heavy curtains -->
   <line x1="628" y1="108" x2="932" y2="108" stroke="#b08d57" stroke-width="6" stroke-linecap="round"/>
   <circle cx="626" cy="108" r="5" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
   <circle cx="934" cy="108" r="5" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
-  <path d="M 646 110 L 706 110 C 700 220 698 300 712 402 C 690 412 664 412 652 400 C 662 300 652 200 646 110 Z" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M 672 130 C 668 220 676 300 670 392" fill="none" stroke="#6b6259" stroke-width="2"/>
-  <path d="M 914 110 L 854 110 C 860 220 862 300 848 402 C 870 412 896 412 908 400 C 898 300 908 200 914 110 Z" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M 888 130 C 892 220 884 300 890 392" fill="none" stroke="#6b6259" stroke-width="2"/>
+  <path d="M646 110 L706 110 C 700 220 698 300 712 402 C 690 412 664 412 652 400 C 662 300 652 200 646 110 Z" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M672 130 C 668 220 676 300 670 392" fill="none" stroke="#6b6259" stroke-width="2"/>
+  <path d="M684 150 C 680 230 690 300 684 380" fill="none" stroke="#6b6259" stroke-width="1" opacity="0.6"/>
+  <path d="M914 110 L854 110 C 860 220 862 300 848 402 C 870 412 896 412 908 400 C 898 300 908 200 914 110 Z" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M888 130 C 892 220 884 300 890 392" fill="none" stroke="#6b6259" stroke-width="2"/>
+  <path d="M876 150 C 872 230 880 300 876 380" fill="none" stroke="#6b6259" stroke-width="1" opacity="0.6"/>
+  <!-- tiebacks -->
+  <ellipse cx="684" cy="300" rx="7" ry="5" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
+  <ellipse cx="876" cy="300" rx="7" ry="5" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
+
+  <!-- wider soft shadow on the wall under the photo frame -->
+  <rect x="116" y="450" width="252" height="150" rx="4" fill="#1e1b18" opacity="0.12"/>
 
   <!-- framed photo above side table -->
+  <rect x="124" y="446" width="240" height="140" rx="2" fill="#1e1b18" opacity="0.25"/>
   <rect x="120" y="440" width="240" height="140" rx="2" fill="#b08d57" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M124 444 H356 M124 444 V576" fill="none" stroke="#d8c9a8" stroke-width="1.5" opacity="0.6"/>
   <rect x="134" y="454" width="212" height="112" fill="#d8d0c2" stroke="#1e1b18" stroke-width="2"/>
   <rect x="142" y="462" width="196" height="96" fill="#a39a8e"/>
   <circle cx="205" cy="490" r="14" fill="#3a322b"/>
-  <path d="M 180 556 C 182 520 186 508 205 506 C 224 508 228 520 230 556 Z" fill="#3a322b"/>
-  <path d="M 250 548 C 250 528 276 522 296 526 C 318 530 326 542 322 556 Z" fill="#d8d0c2" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M 300 530 C 306 510 292 496 304 480" fill="none" stroke="#d8d0c2" stroke-width="9" stroke-linecap="round"/>
+  <path d="M180 556 C 182 520 186 508 205 506 C 224 508 228 520 230 556 Z" fill="#3a322b"/>
+  <path d="M250 548 C 250 528 276 522 296 526 C 318 530 326 542 322 556 Z" fill="#d8d0c2" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M300 530 C 306 510 292 496 304 480" fill="none" stroke="#d8d0c2" stroke-width="9" stroke-linecap="round"/>
   <circle cx="306" cy="476" r="7" fill="#d8d0c2" stroke="#1e1b18" stroke-width="2"/>
-  <path d="M 312 473 L 322 477 L 312 480 Z" fill="#1e1b18"/>
-  <path d="M 150 468 L 190 464 L 160 556 L 146 556 Z" fill="#d8d0c2" opacity="0.15"/>
+  <path d="M312 473 L 322 477 L 312 480 Z" fill="#1e1b18"/>
+  <path d="M150 468 L 190 464 L 160 556 L 146 556 Z" fill="#d8d0c2" opacity="0.15"/>
 
-  <!-- side table -->
+  <!-- side table with glass and book -->
+  <ellipse cx="171" cy="600" rx="80" ry="5" fill="#1e1b18" opacity="0.3"/>
   <rect x="96" y="582" width="150" height="10" fill="#3a322b" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="98" y1="583" x2="244" y2="583" stroke="#6b6259" stroke-width="1.5"/>
   <rect x="106" y="592" width="8" height="8" fill="#1e1b18"/>
+  <polygon points="96,582 246,582 254,576 104,576" fill="#6b6259" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="246,582 254,576 254,586 246,592" fill="#1e1b18" opacity="0.45"/>
   <rect x="226" y="592" width="8" height="8" fill="#1e1b18"/>
+  <path d="M116 582 L120 562 L134 562 L138 582 Z" fill="#d8d0c2" opacity="0.6" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M118 574 L120 582 L136 582 L137 574 Z" fill="#a39a8e" opacity="0.8"/>
+  <rect x="176" y="572" width="54" height="10" rx="1" fill="#6b6259" stroke="#1e1b18" stroke-width="2"/>
+  <rect x="180" y="574" width="46" height="6" fill="#d8d0c2"/>
+
+  <!-- lamp: warm pool on the wall and cast shadow of the desk on the wall behind -->
+  <ellipse cx="600" cy="380" rx="170" ry="110" fill="#b08d57" opacity="0.14"/>
+  <path d="M520 412 H760 L770 428 H530 Z" fill="#1e1b18" opacity="0.25"/>
 
   <!-- writing desk with locked drawer -->
+  <ellipse cx="640" cy="532" rx="130" ry="6" fill="#1e1b18" opacity="0.35"/>
   <rect x="520" y="420" width="240" height="12" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M530 426 C 580 424 640 428 750 424" fill="none" stroke="#6b6259" stroke-width="1.5"/>
   <rect x="662" y="421" width="44" height="9" fill="#d8d0c2" stroke="#1e1b18" stroke-width="2" transform="rotate(-4 684 425)"/>
   <rect x="528" y="432" width="224" height="70" fill="#6b6259" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M540 436 C600 430 650 440 724 434" fill="none" stroke="#1e1b18" stroke-width="1.5" opacity="0.3"/>
   <rect x="540" y="442" width="200" height="22" fill="#3a322b" stroke="#1e1b18" stroke-width="2"/>
+  <path d="M548 452 C600 448 650 456 732 450" fill="none" stroke="#6b6259" stroke-width="1.5" opacity="0.6"/>
   <rect x="634" y="448" width="12" height="10" rx="2" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
   <rect x="639" y="452" width="2" height="4" fill="#1e1b18"/>
   <rect x="540" y="470" width="200" height="26" fill="#3a322b" stroke="#1e1b18" stroke-width="2"/>
+  <path d="M548 480 C600 476 660 484 732 478 M548 488 C620 492 670 484 732 490" fill="none" stroke="#1e1b18" stroke-width="1.5" opacity="0.35"/>
   <rect x="610" y="478" width="60" height="4" rx="2" fill="#b08d57"/>
+  <path d="M566 500 l 14 -2 M700 506 l 16 1" stroke="#a39a8e" stroke-width="2" opacity="0.4"/>
   <rect x="530" y="502" width="12" height="28" fill="#3a322b" stroke="#1e1b18" stroke-width="2"/>
   <rect x="730" y="502" width="12" height="28" fill="#3a322b" stroke="#1e1b18" stroke-width="2"/>
+
+  <!-- desk 3D: lit top, shaded right side and thickness -->
+  <polygon points="520,420 760,420 768,414 528,414" fill="#d8d0c2" opacity="0.5" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="760,420 768,414 768,426 760,432" fill="#3a322b" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="752,432 762,424 762,496 752,502" fill="#1e1b18" opacity="0.45" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round"/>
 
   <!-- desk lamp -->
   <ellipse cx="600" cy="420" rx="16" ry="5" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
   <rect x="597" y="372" width="6" height="48" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
-  <path d="M 578 368 L 622 368 L 614 332 L 586 332 Z" fill="#d8d0c2" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M578 368 L622 368 L614 332 L586 332 Z" fill="#d8d0c2" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="580" y1="368" x2="620" y2="368" stroke="#b08d57" stroke-width="2"/>
 
   <!-- single bed -->
-  <path d="M 904 512 V 452 Q 904 440 916 440 H 1144 Q 1156 440 1156 452 V 512 Z" fill="#3a322b" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M904 512 V 452 Q 904 440 916 440 H 1144 Q 1156 440 1156 452 V 512 Z" fill="#3a322b" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M912 450 Q1030 444 1148 452" fill="none" stroke="#1e1b18" stroke-width="1.5" opacity="0.4"/>
   <rect x="922" y="466" width="100" height="34" rx="14" fill="#d8d0c2" stroke="#1e1b18" stroke-width="2"/>
-  <path d="M 898 506 L 1162 502 L 1160 590 L 900 592 Z" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M 900 540 Q 1030 552 1161 538" fill="none" stroke="#6b6259" stroke-width="2"/>
+  <rect x="1034" y="462" width="96" height="32" rx="14" fill="#a39a8e" stroke="#1e1b18" stroke-width="2"/>
+  <path d="M1046 470 Q1082 478 1118 470" fill="none" stroke="#6b6259" stroke-width="1.5"/>
+  <path d="M898 506 L1162 502 L1160 590 L900 592 Z" fill="#a39a8e" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M898 504 Q1030 516 1162 502 L1162 514 Q1030 528 898 516 Z" fill="#d8d0c2" opacity="0.7" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M900 540 Q1030 552 1161 538" fill="none" stroke="#6b6259" stroke-width="2"/>
+  <path d="M1000 566 Q1030 572 1060 566" fill="none" stroke="#6b6259" stroke-width="1.5" opacity="0.6"/>
+  <!-- bed 3D: lit mattress top, shaded right side -->
+  <polygon points="898,506 1162,502 1170,494 906,498" fill="#d8d0c2" opacity="0.35"/>
+  <polygon points="1162,502 1170,494 1168,584 1160,590" fill="#1e1b18" opacity="0.45"/>
   <rect x="902" y="592" width="10" height="8" fill="#1e1b18"/>
   <rect x="1146" y="592" width="10" height="8" fill="#1e1b18"/>
 
@@ -102,6 +261,41 @@
     <line x1="900" y1="600" x2="1030" y2="720"/>
     <line x1="1030" y1="600" x2="1225" y2="720"/>
   </g>
+  <!-- knots on the planks -->
+  <g fill="#1e1b18" opacity="0.7">
+    <ellipse cx="120" cy="664" rx="3" ry="2"/>
+    <ellipse cx="300" cy="690" rx="3" ry="2"/>
+    <ellipse cx="980" cy="690" rx="3" ry="2"/>
+    <ellipse cx="1100" cy="650" rx="3" ry="2"/>
+  </g>
+  <g fill="none" stroke="#1e1b18" stroke-width="1.2" opacity="0.5">
+    <ellipse cx="120" cy="664" rx="7" ry="4"/>
+    <ellipse cx="300" cy="690" rx="7" ry="4"/>
+    <ellipse cx="980" cy="690" rx="7" ry="4"/>
+    <ellipse cx="1100" cy="650" rx="7" ry="4"/>
+  </g>
+  <path d="M200 620 q 14 -4 26 2 M1040 628 q 12 4 24 -2 M180 672 q 16 -3 28 2" fill="none" stroke="#6b6259" stroke-width="2" opacity="0.5"/>
+
+  <!-- worn rug with border, motif and fringe (low contrast) -->
+  <polygon points="404,630 876,630 930,706 350,706" fill="#6b6259" opacity="0.7" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="420,640 860,640 912,696 368,696" fill="none" stroke="#a39a8e" stroke-width="2" opacity="0.6"/>
+  <polygon points="450,650 830,650 870,686 410,686" fill="none" stroke="#1e1b18" stroke-width="1.5" opacity="0.5"/>
+  <path d="M640 654 L660 668 L640 682 L620 668 Z" fill="#a39a8e" opacity="0.3"/>
+  <ellipse cx="600" cy="668" rx="110" ry="14" fill="#a39a8e" opacity="0.08"/>
+  <line x1="352" y1="710" x2="928" y2="710" stroke="#a39a8e" stroke-width="5" stroke-dasharray="3 6" opacity="0.4"/>
+
+  <!-- shadows on the floor under furniture -->
+  <ellipse cx="1030" cy="600" rx="140" ry="6" fill="#1e1b18" opacity="0.35"/>
+
+  <!-- slippers by the bed -->
+  <g stroke="#1e1b18" stroke-width="2" stroke-linejoin="round" fill="#6b6259">
+    <path d="M850 612 Q850 604 862 604 L880 606 Q884 612 878 616 L856 616 Q850 616 850 612 Z"/>
+    <path d="M872 610 Q872 602 884 602 L902 604 Q906 610 900 614 L878 614 Q872 614 872 610 Z" transform="rotate(-6 888 608)"/>
+  </g>
+
+  <!-- lamp light falling across the room -->
+  <ellipse cx="600" cy="420" rx="230" ry="170" fill="url(#glow)"/>
+  <ellipse cx="620" cy="458" rx="130" ry="34" fill="#b08d57" opacity="0.18"/>
 
   <!-- soft vignette -->
   <rect width="1280" height="720" fill="url(#vig)"/>

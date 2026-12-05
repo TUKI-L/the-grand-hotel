@@ -25,6 +25,21 @@ One shared guide so every SVG looks like the same game, whoever draws it.
 - Shapes slightly wonky, hand-made, not perfectly straight. Simple, chunky, readable.
 - No text in the art except tiny signs (room numbers, labels), always readable.
 
+## Detail (rooms should feel rich, not empty)
+- Wallpaper: a real repeating motif (small damask/fleur shapes, diamonds or vines between stripes), not just bars. Draw it as repeated shapes, never `<pattern>` (Godot may not render it).
+- Wear: water stains, peeling wallpaper corners, faded squares where frames used to hang, scuffs on wood.
+- Trim: picture rail, ceiling cornice, skirting board, panel mouldings with highlight + shadow lines.
+- Wood: grain lines on panels, floor planks with knots, a rug with a border and fringe.
+- Small props: books, a clock, a glass, a hat on a hook, slippers. Keep them away from click areas unless they belong there.
+- Light: a soft lamp glow (semi-transparent shape) and cast shadows under furniture.
+
+## Depth (dimensionality)
+- Pick one light source per room (window or lamp) and shade everything from it.
+- Side walls darker than the back wall; dark shading in corners and along the ceiling line.
+- Furniture shows its thickness: lit top/front, darker side face.
+- Cast shadows on floor and wall behind objects: semi-transparent #1e1b18, pointing away from the light.
+- Frames and shelves cast a small shadow on the wall below them.
+
 ## Mood
 - 1930s hotel: wallpaper stripes, wood panels, brass fittings, lamps, frames.
 - Quiet and a bit too still. Rooms feel lived in but slightly wrong.
@@ -36,4 +51,5 @@ One shared guide so every SVG looks like the same game, whoever draws it.
 
 ## File rules
 - Plain SVG, no external images, no fonts (draw letters as paths or use simple shapes), no scripts.
-- Keep it under ~40 KB.
+- Keep it under ~60 KB.
+- No `<pattern>` elements. Gradients only for the vignette and lamp glow.
