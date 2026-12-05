@@ -9,18 +9,17 @@ One shared guide so every SVG looks like the same game, whoever draws it.
 - Draw the floor BEFORE furniture so it does not cover legs and shadows.
 - Place things where they make sense; Claude moves the click `rect`s in `scripts/rooms.gd` to match the art afterwards. Keep feet above y 650 (inventory bar).
 
-## Palette (neutral)
-| Use | Colour |
-|---|---|
-| Darkest (outlines, shadows) | #1e1b18 |
-| Dark wood / deep shadow | #3a322b |
-| Mid wall | #6b6259 |
-| Light wall / fabric | #a39a8e |
-| Paper / highlights | #d8d0c2 |
-| Brass / one warm accent | #b08d57 |
-| Faded rose (her colour, use rarely) | #b9908a |
-- Max 6-7 colours per room. Flat fills, no gradients except one soft vignette.
-- Later stages: the same art, then less colour (desaturated `_s<stage>.svg` versions).
+## Palette (muted 1930s, more variety)
+Defined in `tools/roomkit.py` (`C`): ink, wood (dk/mid/lt), sage green wallpaper (dk/mid/lt), wine + rose,
+navy, brass, linen/paper, grey. Each room picks one main wall colour + one accent (e.g. your room: sage + wine).
+Later stages: same files, colours drained (desaturated `_s<stage>` versions).
+
+## How rooms are made now (roomkit)
+- Rooms are Python scripts in `tools/` that use `tools/roomkit.py` (3D boxes projected with one-point perspective,
+  high camera so you see the tops of beds, desks, drawers). Run `python tools/<room>.py` → writes `art/rooms/<room>.svg`
+  and prints the click rects for `scripts/rooms.gd`.
+- `r.box(...)` gives every object a lit top, base front and darker side automatically.
+- Always render and look at the result before calling it done.
 
 ## Line and shape
 - Outlines: stroke #1e1b18, 3 px for big shapes, 2 px for details. Round joins.
