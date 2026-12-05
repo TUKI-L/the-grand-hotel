@@ -89,6 +89,8 @@ func _ready() -> void:
 	print("RESULT: %s (%d failures)" % ["PASS" if fails == 0 else "FAIL", fails])
 	if had_save:
 		DirAccess.copy_absolute(ProjectSettings.globalize_path("user://save_backup.json"), ProjectSettings.globalize_path(GameState.SAVE_PATH))
+	else:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_PATH))
 	get_tree().quit()
 
 

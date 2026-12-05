@@ -432,8 +432,10 @@ func _draw_spots(r: Dictionary) -> void:
 			continue
 		var rc: Array = s["rect"]
 		var art_rc := ArtRects.get_rect(GameState.room, s.get("label", ""))
-		if has_art and not art_rc.is_empty():
+		if has_art and not art_rc.is_empty() and not s.has("sprite"):
 			rc = art_rc
+		if s.has("sprite"):
+			_draw_sprite(s["sprite"], rc)
 		var rect := Rect2(rc[0], rc[1], rc[2], rc[3])
 		var b: Button
 		if has_art:
@@ -441,6 +443,23 @@ func _draw_spots(r: Dictionary) -> void:
 		else:
 			b = _make_button(s.get("label", "?"), rect, Color(0.3, 0.22, 0.12, 0.6))
 		b.pressed.connect(func(): run_spot(s))
+
+
+## A character (or other cut-out) standing in the room: art/characters/<id>.svg,
+## drawn into the spot's rect and drained of colour like the room.
+func _draw_sprite(id: String, rc: Array) -> void:
+	var path := "res://art/characters/%s.svg" % id
+	if not ResourceLoader.exists(path):
+		return
+	var t := TextureRect.new()
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE   # must come before size, or the texture's own size wins
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.texture = load(path)
+	t.position = Vector2(rc[0], rc[1])
+	t.size = Vector2(rc[2], rc[3])
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.material = art.material
+	layer.add_child(t)
 
 
 func _spot_visible(s: Dictionary) -> bool:
