@@ -11,7 +11,7 @@ from place import place
 
 GUESTS = [
     # ---- lobby ----
-    dict(id="badger", name="Mr Badger", room="lobby", x=3.66, z=1.87, stages=[1, 1],
+    dict(id="badger", name="Mr Badger", room="lobby", x=2.75, z=2.05, stages=[1, 1],
          line="Mr Badger tips his hat. 'Evening, old friend. Same table tonight? Just like always.'"),
     dict(id="hound", name="Mr Archibald Pemberton", room="guest_wing", x=-0.7, z=0.9, stages=[1, 2],
          line="Mr Pemberton sighs through his jowls. 'Forty years I've checked in on this date. The porter still can't say my name.'"),

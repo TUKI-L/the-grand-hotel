@@ -5,7 +5,7 @@ extends RefCounted
 const SPOTS := {
 	"dining_room": [
 		{"label": "Mrs Siobhan Gallagher", "sprite": "crow", "rect": [869, 291, 97, 204], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Gallagher doesn't lift her veil. 'I always dine in black. One gets used to it.'"}]},
-		{"label": "Herr Otto Brandt", "sprite": "pig", "rect": [363, 296, 101, 213], "stages": [1, 2], "do": [{"do": "say", "text": "Herr Brandt raises his glass. 'Prost! The soup tonight, mein Freund. You must try the soup.'"}], "face": "laughing"},
+		{"label": "Herr Otto Brandt", "sprite": "pig_sit", "rect": [363, 296, 101, 213], "stages": [1, 2], "do": [{"do": "say", "text": "Herr Brandt raises his glass. 'Prost! The soup tonight, mein Freund. You must try the soup.'"}], "face": "laughing"},
 		{"label": "Mrs Halina Kowalska", "sprite": "tortoise", "rect": [435, 296, 101, 213], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Kowalska takes a long time to look up. 'Ah. You. You were younger yesterday.'"}]},
 		{"label": "Mrs Ingrid Halvorsen", "sprite": "sheep", "rect": [779, 296, 101, 213], "stages": [1, 2], "do": [{"do": "say", "text": "'From Bergen,' says Mrs Halvorsen. 'The fjords are cold, but the people are colder. Here it is warm. Too warm.'"}]},
 		{"label": "Mrs Leyla Demir", "sprite": "hedgehog", "rect": [992, 320, 121, 255], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Demir clutches her bag. 'Istanbul. I sat at the wrong table. All the tables look the same.'"}]},
@@ -40,7 +40,7 @@ const SPOTS := {
 		{"label": "Miss Hanako Mori", "sprite": "mouse", "rect": [470, 312, 115, 241], "stages": [1, 2], "do": [{"do": "say", "text": "Miss Mori bows. 'From Kyoto. I came to see the hotel my mother wrote about. It is smaller than in her letters.'"}]},
 	],
 	"lobby": [
-		{"label": "Mr Badger", "sprite": "badger", "rect": [961, 313, 116, 243], "stages": [1, 1], "do": [{"do": "say", "text": "Mr Badger tips his hat. 'Evening, old friend. Same table tonight? Just like always.'"}]},
+		{"label": "Mr Badger", "sprite": "badger", "rect": [873, 317, 119, 250], "stages": [1, 1], "do": [{"do": "say", "text": "Mr Badger tips his hat. 'Evening, old friend. Same table tonight? Just like always.'"}]},
 	],
 	"pool_room": [
 		{"label": "Captain Erik Lindqvist", "sprite": "otter", "rect": [167, 320, 121, 255], "stages": [1, 2], "do": [{"do": "say", "text": "Captain Lindqvist stares at the water. 'Stockholm. I sailed for thirty years. I never liked water I couldn't see the bottom of.'"}]},

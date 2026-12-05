@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Herr Otto Brandt (portly pig), SITTING on an invisible chair, seat at y 322.
+       3/4 turn to the viewer's right, leaning back; right elbow on the armrest, glass raised at chest height,
+       left paw resting on his thigh. Light from the upper left. Accent: wine red. -->
+  <defs>
+    <linearGradient id="pig_coat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3a3430"/><stop offset="0.55" stop-color="#262220"/><stop offset="1" stop-color="#1a1715"/>
+    </linearGradient>
+    <linearGradient id="pig_skin" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ecc7b2"/><stop offset="0.6" stop-color="#dcae98"/><stop offset="1" stop-color="#c39480"/>
+    </linearGradient>
+    <linearGradient id="pig_belly" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#f1ece0"/><stop offset="0.6" stop-color="#e2dac9"/><stop offset="1" stop-color="#c8bfab"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- small shadows under the shoes (the room draws the chair shadow) -->
+    <ellipse cx="78" cy="404" rx="22" ry="3.5" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="140" cy="406" rx="22" ry="3.5" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- coat tails hanging over the seat edge: between the legs and beside the near thigh -->
+    <path d="M88 320 L122 318 L118 374 L105 366 L94 376 Z" fill="#1a1715"/>
+    <path d="M98 330 L99 366" stroke="#2f2a26" stroke-width="1.5" fill="none"/>
+    <path d="M46 314 L36 362 L50 356 L58 330 Z" fill="#262220"/>
+    <path d="M44 326 L40 352" stroke="#3a3430" stroke-width="1.5" fill="none"/>
+
+    <!-- shins: full length (they hang straight down), far one first -->
+    <path d="M114 344 L120 396 L146 396 L146 344 Z" fill="#1c1917"/>
+    <path d="M145 346 L143 390" stroke="#3a3430" stroke-width="2.5" fill="none"/>
+    <path d="M130 348 L132 390" stroke="#2f2a26" stroke-width="1.2" fill="none"/>
+    <path d="M58 346 L61 394 L87 394 L88 346 Z" fill="#262220"/>
+    <path d="M59 346 L62 390" stroke="#4a433e" stroke-width="2.5" fill="none"/>
+    <path d="M74 348 L75 390" stroke="#3a3430" stroke-width="1.2" fill="none"/>
+    <path d="M86 380 Q81 384 86 388" stroke="#3a3430" stroke-width="1.2" fill="none"/>
+    <!-- shadow the knee casts on the top of each shin -->
+    <path d="M58 350 Q73 364 88 350 L88 358 Q73 371 58 358 Z M114 348 Q130 362 146 348 L146 356 Q130 369 114 356 Z" fill="#141110" opacity="0.6" stroke="none"/>
+    <!-- patent shoes in 3/4, toes to the viewer's right; far foot turned out and a bit forward -->
+    <path d="M54 397 Q54 388 65 388 L84 389 Q96 392 97 399 Q97 404 91 404 L59 404 Q54 403 54 397 Z" fill="#1e1b18"/>
+    <path d="M116 401 Q116 392 127 392 L144 392 Q157 395 159 402 Q159 407 153 407 L121 407 Q116 406 116 401 Z" fill="#1e1b18"/>
+    <path d="M61 394 Q70 391 80 392" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M126 397 Q135 395 145 396" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <g transform="rotate(-4 100 322)">
+    <!-- coat torso: wide, sits down onto the seat (bottom edge at y ~322) -->
+    <path d="M54 250 Q50 230 76 228 L128 222 Q152 224 150 244 Q176 280 170 322 Q106 336 32 326 Q28 284 54 250 Z" fill="url(#pig_coat)"/>
+    <path d="M56 262 Q46 290 50 316" stroke="#4a433e" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M152 262 Q164 290 158 318" stroke="#100d0c" stroke-width="2" fill="none" opacity="0.8"/>
+
+    </g>
+    <!-- thighs: foreshortened, they come TOWARD the viewer: short and wide, a lit top plane,
+         then the darker front of the knee that overhangs the narrower shin -->
+    <path d="M104 312 Q98 334 108 348 Q130 359 150 346 Q162 330 158 310 Z" fill="#1c1917"/>
+    <path d="M108 316 Q104 330 112 338 Q130 344 150 336 Q158 326 156 314 Z" fill="#38322e" stroke="none"/>
+    <path d="M114 341 Q130 347 148 339" stroke="#4a433e" stroke-width="1.5" fill="none"/>
+    <path d="M112 324 Q130 330 152 322" stroke="#4a433e" stroke-width="1.2" fill="none"/>
+    <path d="M42 312 Q36 336 50 350 Q70 361 94 350 Q102 334 98 312 Z" fill="#262220"/>
+    <path d="M46 316 Q44 330 52 338 Q72 344 94 338 Q98 326 96 316 Z" fill="#4a433e" stroke="none"/>
+    <path d="M45 318 Q41 334 52 344" stroke="#4a433e" stroke-width="2.5" fill="none"/>
+    <path d="M56 343 Q72 349 90 343" stroke="#6b6259" stroke-width="1.5" fill="none"/>
+    <path d="M52 324 Q70 330 90 323 M60 332 Q70 336 80 334" stroke="#5f574f" stroke-width="1.2" fill="none"/>
+
+    <g transform="rotate(-4 100 322)">
+    <!-- waistcoat over the big belly, resting on the lap; buttons pulled tight -->
+    <path d="M80 250 Q106 240 130 250 L152 302 Q108 336 60 304 Z" fill="url(#pig_belly)"/>
+    <path d="M90 270 Q106 276 122 270 M84 292 Q106 300 128 292" stroke="#b8ae9a" stroke-width="1.6" fill="none"/>
+    <path d="M92 274 L90 269 M120 274 L122 269 M88 294 L86 290 M124 294 L126 290" stroke="#8f8571" stroke-width="1.2"/>
+    <circle cx="106" cy="272" r="2.8" fill="#d8d0c2" stroke-width="1.2"/>
+    <circle cx="106" cy="296" r="2.8" fill="#d8d0c2" stroke-width="1.2"/>
+    <!-- shirt front with pleats and gold studs -->
+    <path d="M94 232 L118 230 L120 258 L92 258 Z" fill="#efe6d4"/>
+    <path d="M101 234 L101 256 M112 233 L112 256" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+    <circle cx="106" cy="244" r="2" fill="#b08d57" stroke-width="1"/>
+    <circle cx="106" cy="252" r="2" fill="#b08d57" stroke-width="1"/>
+    <!-- wine red cummerbund, squashed into a curve by sitting -->
+    <path d="M64 304 Q106 322 150 300 L152 314 Q106 338 64 318 Z" fill="#6e2f35" stroke-width="2"/>
+    <path d="M78 312 Q106 324 136 310 M84 317 Q106 328 128 315" stroke="#8f4a4c" stroke-width="1.2" fill="none"/>
+    <!-- satin lapels: near wide, far foreshortened -->
+    <path d="M90 232 L66 240 L86 300 L94 260 Z" fill="#3a3430"/>
+    <path d="M122 229 L140 234 L124 298 L118 260 Z" fill="#2a2522"/>
+    <path d="M73 248 L86 290" stroke="#6b6259" stroke-width="1.5" fill="none"/>
+    <path d="M134 242 L124 286" stroke="#3a3430" stroke-width="1.5" fill="none"/>
+    <!-- white bow tie (white tie) -->
+    <path d="M106 238 L90 230 Q87 238 90 247 Z M106 238 L121 231 Q124 238 121 246 Z" fill="#f4eee0" stroke-width="2"/>
+    <path d="M93 234 L99 238 M118 234 L113 238" stroke="#b8ae9a" stroke-width="1.2"/>
+    <rect x="102" y="234" width="8" height="8" rx="2" fill="#efe6d4" stroke-width="1.5"/>
+
+    <!-- near arm: elbow out, forearm forward, paw resting on the thigh -->
+    <path d="M66 232 Q38 244 28 286 Q34 306 58 318 L70 306 Q50 294 44 284 Q48 264 58 252 Z" fill="#332c27"/>
+    <path d="M32 272 Q38 276 44 272 M36 258 Q42 260 46 256" stroke="#4a433e" stroke-width="1.5" fill="none"/>
+    <path d="M38 296 Q44 300 48 296" stroke="#4a433e" stroke-width="1.5" fill="none"/>
+    <path d="M54 318 L60 306 L74 310 L70 322 Z" fill="#e8dfcc" stroke-width="2"/>
+    <circle cx="64" cy="314" r="2" fill="#c9cdd2" stroke-width="1"/>
+    <path d="M68 318 Q70 309 81 309 Q92 311 92 320 Q90 328 79 328 Q68 327 68 318 Z" fill="#dcae98"/>
+    <path d="M86 322 L91 323 M84 326 L89 328 M80 328 L83 331" stroke="#a88270" stroke-width="1.5"/>
+
+    <!-- far arm: upper arm down to the elbow on the armrest, forearm up, glass raised -->
+    <path d="M138 230 Q166 238 174 270 L182 300 Q178 312 164 308 L152 264 Q148 250 138 246 Z" fill="#1c1815"/>
+    <path d="M168 262 Q164 266 160 264 M172 278 Q168 282 164 280" stroke="#2f2925" stroke-width="1.5" fill="none"/>
+    <path d="M164 308 Q180 314 183 300 L172 262 L154 268 Z" fill="#26201c"/>
+    <path d="M168 296 Q172 292 176 296" stroke="#3a322b" stroke-width="1.5" fill="none"/>
+    <!-- champagne flute -->
+    <path d="M152 192 L169 192 Q171 214 162 224 L159 224 Q150 214 152 192 Z" fill="#f0e3b4" fill-opacity="0.85" stroke="#7a6a48" stroke-width="2"/>
+    <path d="M156 200 Q160 198 165 200" stroke="#fbf3d6" stroke-width="1.2" fill="none" opacity="0.8"/>
+    <path d="M157 210 l1 -2 M163 206 l1 -2 M160 216 l1 -2" stroke="#fbf3d6" stroke-width="1.2"/>
+    <path d="M160.5 224 L160.5 250" stroke="#7a6a48" stroke-width="2.2" fill="none"/>
+    <!-- cuff and paw closing round the stem -->
+    <path d="M152 270 L172 262 L169 253 L150 260 Z" fill="#e8dfcc" stroke-width="2"/>
+    <circle cx="161" cy="261" r="2" fill="#a9adb2" stroke-width="1"/>
+    <path d="M150 250 Q150 238 161 237 Q172 238 172 248 Q170 257 160 258 Q150 257 150 250 Z" fill="#dcae98"/>
+    <path d="M152 242 L157 242 M151 247 L156 247" stroke="#a88270" stroke-width="1.5"/>
+
+    <!-- head group: lowered to the seated height, tilted back a little (jolly toast) -->
+    <g transform="translate(0 58) rotate(10 100 164)">
+    <!-- ears: near ear out to the side, far ear set in and smaller (3/4 turn) -->
+    <path d="M62 86 Q43 74 41 100 Q45 118 66 112 Z" fill="#c39480" stroke-width="2.5"/>
+    <path d="M138 86 Q153 77 155 98 Q152 113 135 110 Z" fill="#b08372" stroke-width="2.5"/>
+    <path d="M58 92 Q50 98 52 106" stroke="#a88270" stroke-width="1.3" fill="none"/>
+    <path d="M142 92 Q148 97 147 104" stroke="#8f6c5c" stroke-width="1.3" fill="none"/>
+
+    <!-- head: round, pink-beige, near cheek fuller, a few hairs on top -->
+    <path d="M59 118 Q59 70 101 66 Q140 70 140 118 Q140 146 125 156 Q102 170 77 156 Q59 146 59 118 Z" fill="url(#pig_skin)"/>
+    <path d="M65 126 Q67 144 79 152 Q71 142 69 124 Z" fill="#c9a08c" stroke="none" opacity="0.7"/>
+    <path d="M135 126 Q133 144 123 152 Q130 142 131 124 Z" fill="#b08372" stroke="none" opacity="0.7"/>
+    <path d="M94 70 Q98 62 102 70 M104 70 Q108 60 112 68 M86 74 Q90 68 94 74" stroke="#b38d78" stroke-width="1.6" fill="none"/>
+    <g transform="translate(6 0)">
+    <!-- round snout with nostrils -->
+    <ellipse cx="100" cy="134" rx="21" ry="16" fill="#e6b9a4" stroke-width="2.5"/>
+    <ellipse cx="100" cy="134" rx="21" ry="16" fill="none" stroke="#c39480" stroke-width="1" opacity="0.6"/>
+    <ellipse cx="93" cy="136" rx="3.2" ry="4.2" fill="#8f6c5c" stroke-width="1.2"/>
+    <ellipse cx="107" cy="136" rx="3" ry="4" fill="#8f6c5c" stroke-width="1.2"/>
+    <path d="M90 124 Q100 121 110 124" stroke="#c39480" stroke-width="1.2" fill="none"/>
+
+    <!-- face groups: exactly one is kept per exported file (tools/split_faces.py) -->
+    <g id="face_scared">
+      <circle cx="83" cy="108" r="6.2" fill="#f6efe0" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="114" cy="108" r="5.6" fill="#f6efe0" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="83" cy="109" r="1.6" fill="#1e1b18" stroke="none"/>
+      <circle cx="114" cy="109" r="1.5" fill="#1e1b18" stroke="none"/>
+      <path d="M76 94 Q83 88 90 94 M107 94 Q114 88 120 94" stroke="#7a5a4c" stroke-width="2" fill="none"/>
+      <ellipse cx="100" cy="158" rx="3.4" ry="4" fill="#4a2e2a" stroke-width="1.5"/>
+    </g>
+    </g>
+    </g>
+    </g>
+  </g>
+</svg>

@@ -17,6 +17,7 @@ for cid in sys.argv[1:]:
     sheet = Image.new("RGB", (400 + 4 * 300, 840), (200, 196, 188))
     sheet.paste(shot(cid), (0, 0))
     for i, f in enumerate(["", "_sad", "_scared", "_laughing"]):
-        head = shot(cid + f).crop((50, 0, 350, 420)).resize((300, 420))
+        top = 160 if cid.endswith("_sit") else 0   # seated heads sit lower
+        head = shot(cid + f).crop((50, top, 350, top + 420)).resize((300, 420))
         sheet.paste(head, (400 + i * 300, 210))
     p = os.path.join(SP, "char_%s.png" % cid); sheet.save(p); print(p)
