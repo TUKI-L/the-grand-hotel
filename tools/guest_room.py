@@ -73,6 +73,8 @@ r.floor_shadow(-3.9, -2.7, 2.0, 3.0)
 r.legs(-3.85, -2.75, 0.2, 2.05, 2.95, C["wood_dk"], t=0.07)
 r.box(-3.9, -2.7, 0.2, 0.55, 2.0, 3.0, accent if accent != C["linen"] else C["wine"])
 r.box(-3.9, -2.7, 0.55, 1.4, 2.0, 2.2, shade(accent if accent != C["linen"] else C["wine"], -0.1))
+r.front()   # the arms go over whoever sits in the chair
 r.box(-3.9, -3.7, 0.55, 0.85, 2.2, 3.0, shade(accent if accent != C["linen"] else C["wine"], 0.05))
 r.box(-2.9, -2.7, 0.55, 0.85, 2.2, 3.0, shade(accent if accent != C["linen"] else C["wine"], 0.05))
+r.back()
 finish(r, OUT)

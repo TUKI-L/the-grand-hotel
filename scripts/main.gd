@@ -23,6 +23,11 @@ var curtain: ColorRect
 var curtain_text: Label
 var title_box: VBoxContainer
 var has_art := false
+var art_path := ""      # the room svg in use (its _front.svg goes over the guests)
+var front_index := 0    # layer child index just after the last sprite
+const SHADOW_SQUASH := 0.3   # how flat the cast shadow lies on the floor
+const SHADOW_SKEW := 0.9      # radians; leans the shadow away from the light
+const SHADOW_ALPHA := 0.42
 var code_panel: PanelContainer
 var code_edit: LineEdit
 var code_pending: Dictionary = {}
@@ -354,9 +359,12 @@ func refresh() -> void:
 	stage_label.text = "Night %d" % GameState.stage
 
 	for c in layer.get_children():
+		layer.remove_child(c)   # remove now, so child indexes below count only the new nodes
 		c.queue_free()
+	front_index = 0
 	_draw_doors(r)
 	_draw_spots(r)
+	_draw_front_art()
 	if r.has("back"):
 		var back_id: String = r["back"]
 		var b := _make_button("▼  " + Rooms.get_room(back_id).get("name", back_id), Rect2(W / 2 - 130, 566, 260, 40), Color(0, 0, 0, 0.45))
@@ -375,8 +383,27 @@ func _room_art(id: String) -> Texture2D:
 	paths.append("res://art/rooms/%s.svg" % id)
 	for path in paths:
 		if ResourceLoader.exists(path):
+			art_path = path
 			return load(path)
+	art_path = ""
 	return null
+
+
+## Furniture that stands in front of the guests (tables, chair backs) lives in <art>_front.svg,
+## drawn after the sprites so guests sit IN chairs and BEHIND tables.
+func _draw_front_art() -> void:
+	var path := art_path.replace(".svg", "_front.svg")
+	if art_path == "" or not ResourceLoader.exists(path):
+		return
+	var t := TextureRect.new()
+	t.size = Vector2(W, H)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	t.texture = load(path)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.material = art.material
+	layer.add_child(t)
+	layer.move_child(t, front_index)
 
 
 func _draw_doors(r: Dictionary) -> void:
@@ -456,15 +483,28 @@ func _draw_sprite(id: String, rc: Array, face: String = "") -> void:
 		path = "res://art/characters/%s_%s.svg" % [id, face]
 	if not ResourceLoader.exists(path):
 		return
+	var tex: Texture2D = load(path)
+	# Cast shadow: the same silhouette, squashed flat onto the floor and leaning back-right
+	# (the room light comes from the front left). Pivot = the feet (canvas 100,405).
+	var sh := Sprite2D.new()
+	sh.texture = tex
+	sh.centered = false
+	sh.offset = Vector2(-tex.get_width() * 0.5, -tex.get_height() * 405.0 / 420.0)
+	sh.position = Vector2(rc[0] + rc[2] * 0.5, rc[1] + rc[3] * 405.0 / 420.0)
+	sh.scale = Vector2(rc[2] / float(tex.get_width()), rc[3] / float(tex.get_height()) * SHADOW_SQUASH)
+	sh.skew = SHADOW_SKEW
+	sh.modulate = Color(0.08, 0.06, 0.05, SHADOW_ALPHA)
+	layer.add_child(sh)
 	var t := TextureRect.new()
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE   # must come before size, or the texture's own size wins
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	t.texture = load(path)
+	t.texture = tex
 	t.position = Vector2(rc[0], rc[1])
 	t.size = Vector2(rc[2], rc[3])
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.material = art.material
 	layer.add_child(t)
+	front_index = layer.get_child_count()
 
 
 func _spot_visible(s: Dictionary) -> bool:

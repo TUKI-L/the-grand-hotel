@@ -1,3 +1,4 @@
+import os
 """roomkit: draw hotel rooms as SVG with a real one-point perspective.
 
 World units (roughly metres):
@@ -57,6 +58,18 @@ class Room:
         self.defs = []
         self.parts = []
         self.spots = {}
+        self.front_parts = []
+        self._back_parts = None
+
+    # ----- front layer: furniture drawn OVER the guests (saved as <room>_front.svg) -----
+    def front(self):
+        """Everything drawn after this goes on the front layer, until back()."""
+        if self._back_parts is None:
+            self._back_parts, self.parts = self.parts, self.front_parts
+
+    def back(self):
+        if self._back_parts is not None:
+            self.parts, self._back_parts = self._back_parts, None
 
     # ----- raw svg -----
     def raw(self, s):
@@ -133,6 +146,12 @@ class Room:
                "<defs>", *self.defs, "</defs>", *self.parts, "</svg>"]
         with open(path, "w", encoding="utf-8") as f:
             f.write("\n".join(svg))
+        fpath = path.replace(".svg", "_front.svg")
+        if self.front_parts:
+            with open(fpath, "w", encoding="utf-8") as f:
+                f.write("\n".join(svg[:2] + self.defs + ["</defs>"] + self.front_parts + ["</svg>"]))
+        elif os.path.exists(fpath):
+            os.remove(fpath)
         for k, v in self.spots.items():
             print("%-12s rect %s" % (k, v))
 
@@ -327,6 +346,7 @@ def glow(r, x, y, z, rx=300, ry=230, cold=False):
 def finish(r, path):
     """Vignette, then save. Also writes the click rects next to the svg as .rects.json."""
     import json
+    r.back()
     r.raw('<rect width="1280" height="720" fill="url(#vig)"/>')
     r.save(path)
     import os
