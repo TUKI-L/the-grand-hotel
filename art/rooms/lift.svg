@@ -146,12 +146,6 @@
 <polygon points="394.8,376.7 231.4,423.9 231.4,211.7 394.8,249.4" fill="#b08d57" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <polygon points="388.5,368.9 247.7,404.1 247.7,230.6 388.5,257.6" fill="#3c4a6a" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
 <line x1="367.6" y1="347.9" x2="323.6" y2="269.5" stroke="#e8dfcc" stroke-width="3.0" opacity="0.35" stroke-linecap="round"/>
-<polygon points="893.4,453.3 1045.5,541.8 1045.5,522.9 893.4,441.6" fill="#5c3031" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
-<polygon points="893.4,441.6 946.5,441.6 1130.4,522.9 1045.5,522.9" fill="#a77173" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
-<polygon points="1045.5,541.8 1130.4,541.8 1130.4,522.9 1045.5,522.9" fill="#8f4a4c" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
-<polygon points="1017.2,648.9 1035.2,665.2 1035.2,530.5 1017.2,520.3" fill="#725b38" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
-<polygon points="1017.2,520.3 1034.3,520.3 1053.1,530.5 1035.2,530.5" fill="#c1a67b" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
-<polygon points="1035.2,665.2 1053.1,665.2 1053.1,530.5 1035.2,530.5" fill="#b08d57" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
 <ellipse cx="640.0" cy="184.3" rx="46" ry="12" fill="#d9cfbc" stroke="#1e1b18" stroke-width="2"/>
 <ellipse cx="640.0" cy="340.3" rx="420" ry="300" fill="url(#glow)"/>
 <rect width="1280" height="720" fill="url(#vig)"/>

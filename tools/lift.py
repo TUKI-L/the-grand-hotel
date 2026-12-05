@@ -92,9 +92,6 @@ m = [(-HW, 1.25, 0.6), (-HW, 1.25, 2.2), (-HW, 2.6, 2.2), (-HW, 2.6, 0.6)]
 r.quad3(*m, C["brass"], sw=2.5)
 r.quad3((-HW, 1.35, 0.7), (-HW, 1.35, 2.1), (-HW, 2.5, 2.1), (-HW, 2.5, 0.7), C["navy_lt"], sw=1.5)
 r.line3((-HW, 1.6, 1.0), (-HW, 2.3, 1.5), C["paper"], sw=3, op=0.35)
-# a small fold-down seat on the right wall
-r.box(HW - 0.45, HW, 0.75, 0.85, 1.4, 2.6, C["wine_lt"])
-r.box(HW - 0.4, HW - 0.3, 0, 0.75, 2.4, 2.5, C["brass"], sw=1.5)
 # ceiling lamp, flush, and its light
 lx, ly = P(0, HH, 1.6)
 r.raw('<ellipse cx="%.1f" cy="%.1f" rx="46" ry="12" fill="%s" stroke="#1e1b18" stroke-width="2"/>' % (lx, ly + 4, C["linen"]))
