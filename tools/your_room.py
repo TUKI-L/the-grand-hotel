@@ -1,6 +1,6 @@
 """Your room (the fox's bedroom). Run: python tools/your_room.py"""
 import os
-from roomkit import Room, P, C, F, CAM_Z, shade
+from roomkit import Room, P, C, F, CAM_Z, shade, finish
 
 r = Room()
 OUT = os.path.join(os.path.dirname(__file__), "..", "art", "rooms", "your_room.svg")
@@ -141,7 +141,7 @@ r.wall_rect(-4.02, -3.68, 2.25, 2.6, C["shadow"], stroke=None)
 r.ellipse_on_wall(-3.2, 2.38, 0.3, 0.13, C["paper"], sw=1.5)                                # her: swan
 r.line3((-3.05, 2.45, 0), (-3.12, 2.8, 0), C["paper"], sw=7)
 r.ellipse_on_wall(-3.1, 2.82, 0.06, 0.06, C["paper"], sw=1.5)
-r.spot("photo", (fx0, fy0, 0), (fx1, fy1, 0))
+r.spot("Photo on the wall", (fx0, fy0, 0), (fx1, fy1, 0))
 
 # hook with hat
 r.ellipse_on_wall(-1.85, 2.75, 0.03, 0.03, C["brass"])
@@ -189,7 +189,7 @@ lb = P(-0.75, 0.84, 0.5)
 r.raw('<ellipse cx="%.1f" cy="%.1f" rx="20" ry="6" fill="%s" stroke="#1e1b18" stroke-width="2"/>' % (lb[0], lb[1], C["brass"]))
 r.raw('<rect x="%.1f" y="%.1f" width="6" height="58" fill="%s" stroke="#1e1b18" stroke-width="2"/>' % (lb[0] - 3, lb[1] - 58, C["brass"]))
 r.raw('<path d="M%.1f %.1f h56 l-11 -44 h-34 Z" fill="%s" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>' % (lb[0] - 28, lb[1] - 56, C["linen"]))
-r.spot("drawer", (dx0, 0.52, dz1), (dx1, 0.84, dz0))
+r.spot("Locked drawer", (dx0, 0.52, dz1), (dx1, 0.84, dz0))
 
 # bed: headboard on the wall, foot towards you
 bx0, bx1, bz0, bz1 = 2.15, 4.65, 0.0, 2.75
@@ -208,7 +208,7 @@ r.box(bx0, bx1, 0, 0.55, bz1 - 0.1, bz1, C["wood_dk"])                          
 r.wall_rect(bx0 + 0.18, bx1 - 0.18, 0.18, 0.45, shade(C["wood_dk"], 0.1), z=bz1 + 0.001, sw=1.5)
 r.box(bx0 - 0.05, bx0 + 0.08, 0, 0.68, bz1 - 0.12, bz1 + 0.01, C["wood"], sw=1.5)        # posts
 r.box(bx1 - 0.08, bx1 + 0.05, 0, 0.68, bz1 - 0.12, bz1 + 0.01, C["wood"], sw=1.5)
-r.spot("bed", (bx0, 0, bz1), (bx1, 0, bz1), (bx0, 1.35, 0), (bx1, 1.35, 0))
+r.spot("Bed", (bx0, 0, bz1), (bx1, 0, bz1), (bx0, 1.35, 0), (bx1, 1.35, 0))
 
 # slippers
 for (sx, sz, rot) in ((1.62, 2.95, 0), (1.86, 2.9, 0.08)):
@@ -223,6 +223,5 @@ for (sx, sz, rot) in ((1.62, 2.95, 0), (1.86, 2.9, 0.08)):
 # ---------------- light ----------------
 lg = P(-0.75, 1.4, 0.5)
 r.raw('<ellipse cx="%.1f" cy="%.1f" rx="300" ry="230" fill="url(#glow)"/>' % lg)
-r.raw('<rect width="1280" height="720" fill="url(#vig)"/>')
 
-r.save(OUT)
+finish(r, OUT)

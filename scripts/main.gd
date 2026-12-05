@@ -18,6 +18,8 @@ var layer: Control
 var msg: Label
 var inv_bar: HBoxContainer
 var stage_label: Label
+var hint: Label
+var has_art := false
 var code_panel: PanelContainer
 var code_edit: LineEdit
 var code_pending: Dictionary = {}
@@ -48,6 +50,9 @@ func _build_ui() -> void:
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://scripts/fade.gdshader")
+	art.material = mat
 	add_child(art)
 
 	title = Label.new()
@@ -71,6 +76,12 @@ func _build_ui() -> void:
 	layer.size = Vector2(W, H)
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(layer)
+	hint = Label.new()
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	hint.add_theme_constant_override("outline_size", 6)
+	hint.z_index = 10
+	add_child(hint)
 
 	msg = Label.new()
 	msg.position = Vector2(40, 612)
@@ -208,6 +219,29 @@ func _make_button(text: String, rect: Rect2, fill: Color) -> Button:
 	return b
 
 
+## An invisible click area on top of the art: glows softly and shows its name on hover.
+func _make_hotspot(text: String, rect: Rect2, dim := false) -> Button:
+	var b := Button.new()
+	b.position = rect.position
+	b.size = rect.size
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0, 0, 0, 0.55) if dim else Color(0, 0, 0, 0)
+		if state == "hover" or state == "pressed":
+			sb.bg_color = Color(0, 0, 0, 0.45) if dim else Color(1, 0.92, 0.75, 0.10)
+			sb.border_color = Color(1, 0.9, 0.7, 0.45)
+			sb.set_border_width_all(2)
+		sb.set_corner_radius_all(8)
+		b.add_theme_stylebox_override(state, sb)
+	b.mouse_entered.connect(func():
+		hint.text = text
+		var hw := hint.get_minimum_size().x
+		hint.position = Vector2(clampf(rect.position.x + rect.size.x / 2 - hw / 2, 10, W - hw - 10), maxf(rect.position.y - 30, 100)))
+	b.mouse_exited.connect(func(): hint.text = "")
+	layer.add_child(b)
+	return b
+
+
 # ---------- drawing the room ----------
 
 func refresh() -> void:
@@ -219,6 +253,11 @@ func refresh() -> void:
 	var fade := float(GameState.stage - 1) / 5.0
 	bg.color = base.lerp(Color(0.22, 0.22, 0.22), fade * 0.6).darkened(fade * 0.35)
 	art.texture = _room_art(id)
+	has_art = art.texture != null
+	# Art made for a specific night keeps its own colours; shared art drains with the nights.
+	var own := ResourceLoader.exists("res://art/rooms/%s_s%d.svg" % [id, GameState.stage])
+	(art.material as ShaderMaterial).set_shader_parameter("fade", 0.0 if own else fade)
+	hint.text = ""
 
 	title.text = r.get("name", id)
 	subtitle.text = Rooms.FLOORS.get(r.get("floor", ""), "")
@@ -230,7 +269,7 @@ func refresh() -> void:
 	_draw_spots(r)
 	if r.has("back"):
 		var back_id: String = r["back"]
-		var b := _make_button("▼  " + Rooms.get_room(back_id).get("name", back_id), Rect2(W / 2 - 160, 560, 320, 44), Color(0, 0, 0, 0.35))
+		var b := _make_button("▼  " + Rooms.get_room(back_id).get("name", back_id), Rect2(W / 2 - 130, 566, 260, 40), Color(0, 0, 0, 0.45))
 		b.pressed.connect(func(): go_to(back_id))
 	_draw_inventory()
 
@@ -243,7 +282,17 @@ func _room_art(id: String) -> Texture2D:
 
 
 func _draw_doors(r: Dictionary) -> void:
-	var doors: Array = r.get("doors", [])
+	var doors: Array = []
+	for d in r.get("doors", []):
+		var to: String = d if d is String else d["to"]
+		var rc := ArtRects.get_rect(GameState.room, to)
+		if has_art and not rc.is_empty():
+			var dd: Dictionary = {"to": to, "rect": rc}
+			if d is Dictionary and d.has("label"):
+				dd["label"] = d["label"]
+			_draw_art_door(dd)
+		else:
+			doors.append(d)
 	if doors.is_empty():
 		return
 	var gap := 16.0
@@ -265,12 +314,34 @@ func _draw_doors(r: Dictionary) -> void:
 		x += w + gap
 
 
+## A door drawn in the art: an invisible hotspot. Forgotten doors are darkened.
+func _draw_art_door(d: Dictionary) -> void:
+	var to: String = d["to"]
+	var label: String = d.get("label", Rooms.get_room(to).get("name", to))
+	var state := GameState.room_state(to)
+	if state == "locked":
+		label += " (locked)"
+	elif state == "forgotten":
+		label = "?"
+	var rc: Array = d["rect"]
+	var b := _make_hotspot(label, Rect2(rc[0], rc[1], rc[2], rc[3]), state == "forgotten")
+	b.pressed.connect(func(): try_door(to))
+
+
 func _draw_spots(r: Dictionary) -> void:
 	for s in r.get("spots", []):
 		if not _spot_visible(s):
 			continue
 		var rc: Array = s["rect"]
-		var b := _make_button(s.get("label", "?"), Rect2(rc[0], rc[1], rc[2], rc[3]), Color(0.3, 0.22, 0.12, 0.6))
+		var art_rc := ArtRects.get_rect(GameState.room, s.get("label", ""))
+		if has_art and not art_rc.is_empty():
+			rc = art_rc
+		var rect := Rect2(rc[0], rc[1], rc[2], rc[3])
+		var b: Button
+		if has_art:
+			b = _make_hotspot(s.get("label", "?"), rect)
+		else:
+			b = _make_button(s.get("label", "?"), rect, Color(0.3, 0.22, 0.12, 0.6))
 		b.pressed.connect(func(): run_spot(s))
 
 
