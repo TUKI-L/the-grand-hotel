@@ -122,7 +122,7 @@ func seq(order: Array) -> void:
 func walk(path: Array) -> void:
 	for to in path:
 		var r: Dictionary = Rooms.get_room(GameState.room)
-		var ok := r.get("back", "") == to
+		var ok: bool = r.get("back", "") == to
 		for d in r.get("doors", []):
 			if (d if d is String else d["to"]) == to:
 				ok = true
