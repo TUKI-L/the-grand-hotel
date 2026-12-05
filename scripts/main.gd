@@ -19,6 +19,9 @@ var msg: Label
 var inv_bar: HBoxContainer
 var stage_label: Label
 var hint: Label
+var curtain: ColorRect
+var curtain_text: Label
+var title_box: VBoxContainer
 var has_art := false
 var code_panel: PanelContainer
 var code_edit: LineEdit
@@ -33,9 +36,82 @@ var seq_picked: Array = []
 
 func _ready() -> void:
 	_build_ui()
+	_build_curtain()
 	GameState.changed.connect(refresh)
 	refresh()
-	say("You wake up. The hotel is warm and full of music.")
+	_show_title()
+
+
+# ---------- title screen and night transitions ----------
+
+func _build_curtain() -> void:
+	curtain = ColorRect.new()
+	curtain.color = Color(0.03, 0.025, 0.02, 1)
+	curtain.size = Vector2(W, H)
+	curtain.z_index = 50
+	add_child(curtain)
+	curtain_text = Label.new()
+	curtain_text.size = Vector2(W, 120)
+	curtain_text.position = Vector2(0, H / 2 - 120)
+	curtain_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	curtain_text.add_theme_font_size_override("font_size", 44)
+	curtain_text.modulate = Color(0.95, 0.88, 0.72)
+	curtain.add_child(curtain_text)
+	title_box = VBoxContainer.new()
+	title_box.position = Vector2(W / 2 - 120, H / 2 + 10)
+	title_box.size = Vector2(240, 120)
+	title_box.add_theme_constant_override("separation", 12)
+	curtain.add_child(title_box)
+
+
+func _show_title() -> void:
+	curtain.visible = true
+	curtain.modulate.a = 1.0
+	curtain_text.text = "The Grand Hotel"
+	for c in title_box.get_children():
+		c.queue_free()
+	if FileAccess.file_exists(GameState.SAVE_PATH):
+		_title_button("Continue  (Night %d)" % GameState.stage, func(): _start(false))
+	_title_button("New game", func(): _start(true))
+
+
+func _title_button(text: String, cb: Callable) -> void:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(240, 44)
+	b.pressed.connect(cb)
+	title_box.add_child(b)
+
+
+func _start(fresh: bool) -> void:
+	for c in title_box.get_children():
+		c.queue_free()
+	if fresh:
+		GameState.new_game()
+	refresh()
+	await _fade_from_black("Night %d" % GameState.stage)
+	if fresh or GameState.stage == 1:
+		say("You wake up. The hotel is warm and full of music.")
+
+
+func _fade_to_black(text: String) -> void:
+	curtain.visible = true
+	curtain_text.text = text
+	curtain.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_property(curtain, "modulate:a", 1.0, 1.6)
+	await t.finished
+
+
+func _fade_from_black(text: String) -> void:
+	curtain.visible = true
+	curtain_text.text = text
+	curtain.modulate.a = 1.0
+	await get_tree().create_timer(1.8).timeout
+	var t := create_tween()
+	t.tween_property(curtain, "modulate:a", 0.0, 1.6)
+	await t.finished
+	curtain.visible = false
 
 
 # ---------- UI building ----------
@@ -275,7 +351,15 @@ func refresh() -> void:
 
 
 func _room_art(id: String) -> Texture2D:
-	for path in ["res://art/rooms/%s_s%d.svg" % [id, GameState.stage], "res://art/rooms/%s.svg" % id]:
+	var paths: Array = []
+	# Puzzle progress can swap the art: "art_flags": ["pool_drained"] -> pool_room__pool_drained.svg
+	var flags: Array = Rooms.get_room(id).get("art_flags", [])
+	for i in range(flags.size() - 1, -1, -1):
+		if GameState.flag(flags[i]):
+			paths.append("res://art/rooms/%s__%s.svg" % [id, flags[i]])
+	paths.append("res://art/rooms/%s_s%d.svg" % [id, GameState.stage])
+	paths.append("res://art/rooms/%s.svg" % id)
+	for path in paths:
 		if ResourceLoader.exists(path):
 			return load(path)
 	return null
@@ -466,11 +550,14 @@ func _sleep() -> void:
 		if not GameState.flag(goal):
 			say("You aren't tired yet. Something in the hotel still needs you.")
 			return
+	await _fade_to_black("")
 	GameState.next_stage()
 	GameState.room = "your_room"
 	GameState.save_game()
 	refresh()
-	say("Night %d. Something in the hotel has changed." % GameState.stage)
+	say("")
+	await _fade_from_black("Night %d" % GameState.stage)
+	say("You wake up. Something in the hotel has changed.")
 
 
 # ---------- debug ----------

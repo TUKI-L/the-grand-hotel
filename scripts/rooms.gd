@@ -10,6 +10,7 @@ extends RefCounted
 ##   doors                   rooms you can walk to: "room_id" or {"to": id, "label": text}
 ##   back                    room the bottom arrow leads to
 ##   spots                   clickable things, see main.gd run_spot() for the fields
+##   art_flags               flags that swap the art: <room_id>__<flag>.svg is used once the flag is set
 ##
 ## Art: drop res://art/rooms/<room_id>.svg (or <room_id>_s<stage>.svg for a
 ## stage-specific version) and it replaces the grey box automatically.
@@ -189,7 +190,7 @@ const DATA := {
 		"doors": ["pool_room", "boiler_room", "wine_cellar", "laundry", "lift"],
 	},
 	"pool_room": {
-		"name": "Pool room", "floor": "basement", "color": "#2e5a66", "key": "key_pool_room", "lock_stage": 5,
+		"name": "Pool room", "floor": "basement", "color": "#2e5a66", "key": "key_pool_room", "lock_stage": 5, "art_flags": ["pool_drained"],
 		"doors": [{"to": "basement_hall", "label": "Service door"}], "back": "lounge",
 		"spots": [
 			{"label": "Mosaic on the floor", "rect": [80, 440, 260, 110],
