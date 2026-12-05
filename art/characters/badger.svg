@@ -98,20 +98,23 @@
     <!-- fur strokes on the white centre stripe and the forehead -->
     <path d="M100 76 L100 84 M96 80 L97 88 M104 80 L103 88 M99 96 L99 104 M101 112 L101 120" stroke="#c9bfab" stroke-width="1.3"/>
     <path d="M78 90 l2 6 M84 92 l1 6 M118 92 l-1 6 M122 90 l-2 6" stroke="#4a4038" stroke-width="1.2"/>
-    <!-- eyes: a light glint inside the dark stripes, small brows for expression -->
-    <circle cx="86" cy="116" r="5" fill="#e8dfcc" stroke="none"/>
-    <circle cx="114" cy="116" r="5" fill="#d8d0c2" stroke="none"/>
-    <circle cx="87" cy="117" r="3" fill="#1e1b18" stroke="none"/>
-    <circle cx="113" cy="117" r="3" fill="#1e1b18" stroke="none"/>
-    <circle cx="86" cy="115.5" r="1" fill="#ffffff" stroke="none"/>
-    <circle cx="112" cy="115.5" r="1" fill="#ffffff" stroke="none"/>
-    <path d="M80 106 Q86 103 92 106 M108 106 Q114 103 120 106" stroke="#6b6259" stroke-width="2" fill="none"/>
     <!-- snout, nose with a shine, mouth, whiskers -->
     <path d="M90 150 Q100 146 110 150 Q108 162 100 166 Q92 162 90 150 Z" fill="#d2c8b4" stroke="none"/>
     <path d="M91 158 Q91 152 100 152 Q109 152 109 158 Q107 166 100 167 Q93 166 91 158 Z" fill="#1e1b18" stroke-width="2"/>
     <ellipse cx="96" cy="156" rx="3" ry="1.8" fill="#6b6259" stroke="none"/>
-    <path d="M100 167 L100 170 M95 171 Q100 174 105 171" fill="none" stroke-width="2"/>
+    <path d="M100 167 L100 170" fill="none" stroke-width="2"/>
     <path d="M88 162 L70 158 M88 165 L69 166 M112 162 L130 158 M112 165 L131 166" stroke="#1e1b18" stroke-width="1" opacity="0.7"/>
+
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="86" cy="116" r="5" fill="#e8dfcc" stroke="none"/>
+      <circle cx="114" cy="116" r="5" fill="#d8d0c2" stroke="none"/>
+      <circle cx="86.5" cy="117" r="3" fill="#1e1b18" stroke="none"/>
+      <circle cx="113.5" cy="117" r="3" fill="#1e1b18" stroke="none"/>
+      <path d="M80 105 L92 105 M108 105 L120 105" stroke="#6b6259" stroke-width="2" fill="none"/>
+      <path d="M96 172 L104 172" fill="none" stroke-width="1.8"/>
+    </g>
 
     <!-- top hat: silk sheen, ribbon with a small bow, curled brim -->
     <path d="M72 72 L77 18 Q100 13 123 18 L128 72 Z" fill="url(#bg_hat)"/>

@@ -435,7 +435,7 @@ func _draw_spots(r: Dictionary) -> void:
 		if has_art and not art_rc.is_empty() and not s.has("sprite"):
 			rc = art_rc
 		if s.has("sprite"):
-			_draw_sprite(s["sprite"], rc)
+			_draw_sprite(s["sprite"], rc, s.get("face", ""))
 		var rect := Rect2(rc[0], rc[1], rc[2], rc[3])
 		var b: Button
 		if has_art:
@@ -447,8 +447,11 @@ func _draw_spots(r: Dictionary) -> void:
 
 ## A character (or other cut-out) standing in the room: art/characters/<id>.svg,
 ## drawn into the spot's rect and drained of colour like the room.
-func _draw_sprite(id: String, rc: Array) -> void:
+## face: "" (neutral), "sad", "scared" or "laughing" -> <id>_<face>.svg if it exists.
+func _draw_sprite(id: String, rc: Array, face: String = "") -> void:
 	var path := "res://art/characters/%s.svg" % id
+	if face != "" and ResourceLoader.exists("res://art/characters/%s_%s.svg" % [id, face]):
+		path = "res://art/characters/%s_%s.svg" % [id, face]
 	if not ResourceLoader.exists(path):
 		return
 	var t := TextureRect.new()

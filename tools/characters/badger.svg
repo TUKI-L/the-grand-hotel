@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Mr Badger, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       Light comes from the upper left: right sides are shaded. -->
+  <defs>
+    <linearGradient id="bg_coat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3d3530"/><stop offset="0.55" stop-color="#2a2420"/><stop offset="1" stop-color="#1c1815"/>
+    </linearGradient>
+    <linearGradient id="bg_hat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3a322b"/><stop offset="0.3" stop-color="#4a4038"/><stop offset="0.45" stop-color="#2a2420"/><stop offset="1" stop-color="#1a1613"/>
+    </linearGradient>
+    <linearGradient id="bg_face" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#efe6d4"/><stop offset="0.6" stop-color="#e2d8c4"/><stop offset="1" stop-color="#c9bfab"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- coat tails (behind) -->
+    <path d="M54 285 L40 352 L60 344 L74 330 Z" fill="#2a2420"/>
+    <path d="M146 285 L160 352 L140 344 L126 330 Z" fill="#1c1815"/>
+    <path d="M50 300 L46 342" stroke="#3d3530" stroke-width="1.5" fill="none"/>
+
+    <!-- legs: trousers with satin side stripe and a crease -->
+    <path d="M68 300 L96 300 L94 394 L66 394 Z" fill="#2a2420"/>
+    <path d="M104 300 L132 300 L134 394 L106 394 Z" fill="#1f1a17"/>
+    <path d="M70 304 L68 390" stroke="#4a4038" stroke-width="2.5" fill="none"/>
+    <path d="M130 304 L132 390" stroke="#3a322b" stroke-width="2.5" fill="none"/>
+    <path d="M82 310 L81 390 M119 310 L120 390" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+    <path d="M94 360 Q88 366 94 372 M106 352 Q112 358 106 364" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+    <!-- patent shoes with shine -->
+    <path d="M54 399 Q54 390 66 390 L94 391 Q100 395 98 402 L58 404 Q54 403 54 399 Z" fill="#1e1b18"/>
+    <path d="M102 402 Q100 395 106 391 L134 390 Q146 390 146 399 Q146 403 142 404 Z" fill="#1e1b18"/>
+    <path d="M62 395 Q70 392 78 393" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M118 393 Q126 392 132 394" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <!-- body: tailcoat with a round belly, lit from the left -->
+    <path d="M50 192 Q52 174 72 170 L128 170 Q148 174 150 192 L158 298 Q100 322 42 298 Z" fill="url(#bg_coat)"/>
+    <path d="M56 200 Q54 250 60 296" stroke="#4a4038" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M142 214 Q146 260 140 298" stroke="#141110" stroke-width="2" fill="none" opacity="0.8"/>
+    <!-- arms with fabric folds, shirt cuffs and silver cufflinks -->
+    <path d="M52 190 Q34 236 40 284 L58 286 Q60 242 66 206 Z" fill="#332c27"/>
+    <path d="M148 190 Q166 236 160 284 L142 286 Q140 242 134 206 Z" fill="#1c1815"/>
+    <path d="M44 232 Q50 236 56 232 M43 246 Q49 250 55 246" stroke="#4a4038" stroke-width="1.5" fill="none"/>
+    <path d="M156 232 Q150 236 144 232 M157 246 Q151 250 145 246" stroke="#2f2925" stroke-width="1.5" fill="none"/>
+    <rect x="39" y="280" width="20" height="8" rx="1" fill="#e8dfcc" stroke-width="2"/>
+    <rect x="141" y="280" width="20" height="8" rx="1" fill="#d2c8b4" stroke-width="2"/>
+    <circle cx="49" cy="284" r="2.2" fill="#c9cdd2" stroke-width="1"/>
+    <circle cx="151" cy="284" r="2.2" fill="#a9adb2" stroke-width="1"/>
+    <!-- paws: grey fur, little claws -->
+    <path d="M38 290 Q38 304 49 306 Q60 304 60 290 Q49 286 38 290 Z" fill="#6b6259"/>
+    <path d="M140 290 Q140 304 151 306 Q162 304 162 290 Q151 286 140 290 Z" fill="#564e47"/>
+    <path d="M44 304 L44 309 M49 306 L49 311 M54 304 L54 309 M146 304 L146 309 M151 306 L151 311 M156 304 L156 309" stroke="#d8d0c2" stroke-width="1.5"/>
+
+    <!-- white waistcoat with points and buttons -->
+    <path d="M86 206 L114 206 L118 282 L108 290 L100 280 L92 290 L82 282 Z" fill="#e0d6c2"/>
+    <path d="M108 210 L112 280" stroke="#b8ae9a" stroke-width="2" fill="none"/>
+    <circle cx="100" cy="236" r="2.6" fill="#d8d0c2" stroke-width="1.2"/>
+    <circle cx="100" cy="256" r="2.6" fill="#d8d0c2" stroke-width="1.2"/>
+    <!-- shirt front with pleats and gold studs -->
+    <path d="M86 170 L114 170 L112 210 L88 210 Z" fill="#efe6d4"/>
+    <path d="M94 174 L94 208 M106 174 L106 208" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+    <circle cx="100" cy="194" r="2.2" fill="#b08d57" stroke-width="1"/>
+    <!-- satin lapels with a sheen line and a buttonhole -->
+    <path d="M86 170 L68 178 L88 252 L90 206 Z" fill="#3a322b"/>
+    <path d="M114 170 L132 178 L112 252 L110 206 Z" fill="#241f1b"/>
+    <path d="M74 184 L86 238" stroke="#6b6259" stroke-width="1.5" fill="none"/>
+    <path d="M126 184 L114 238" stroke="#3a322b" stroke-width="1.5" fill="none"/>
+    <path d="M78 196 l6 -2" stroke="#1e1b18" stroke-width="1.5"/>
+    <!-- bow tie -->
+    <path d="M100 178 L83 170 Q80 178 83 187 Z M100 178 L117 170 Q120 178 117 187 Z" fill="#1e1b18" stroke-width="2"/>
+    <path d="M86 174 L92 178 M114 174 L108 178" stroke="#4a4038" stroke-width="1.2"/>
+    <rect x="96" y="174" width="8" height="8" rx="2" fill="#2a2420" stroke-width="1.5"/>
+    <!-- watch chain, red carnation, white pocket square -->
+    <path d="M84 262 Q92 276 104 268" fill="none" stroke="#b08d57" stroke-width="2.2"/>
+    <path d="M86 265 l2 1 M90 270 l2 1 M95 272 l2 0 M100 270 l2 -1" stroke="#d2b47a" stroke-width="1"/>
+    <circle cx="84" cy="262" r="2.8" fill="#b08d57" stroke-width="1.2"/>
+    <path d="M124 190 Q131 182 138 190 Q140 198 131 200 Q122 198 124 190 Z" fill="#8f4a4c" stroke-width="2"/>
+    <path d="M127 190 Q131 186 135 190 M126 195 Q131 192 136 195" stroke="#6e2f35" stroke-width="1.2" fill="none"/>
+    <path d="M131 200 L130 208" stroke="#3f4b40" stroke-width="2"/>
+    <path d="M60 214 L64 206 L68 213 L72 207 L74 216 Z" fill="#e8dfcc" stroke-width="1.5"/>
+    <path d="M58 216 L76 218" stroke="#1e1b18" stroke-width="2"/>
+
+    <!-- ears, with fur inside -->
+    <circle cx="68" cy="82" r="11" fill="#2a2420"/>
+    <circle cx="132" cy="82" r="11" fill="#1f1a17"/>
+    <circle cx="68" cy="83" r="5.5" fill="#d8d0c2" stroke-width="1.5"/>
+    <circle cx="132" cy="83" r="5.5" fill="#c4baa6" stroke-width="1.5"/>
+    <path d="M58 76 l-3 -3 M62 72 l-2 -4 M74 72 l2 -4 M126 72 l-2 -4 M138 72 l2 -4 M142 76 l3 -3" stroke-width="1.5"/>
+
+    <!-- head: white with grey cheeks and the two black badger stripes, ragged fur edges -->
+    <path d="M58 122 Q58 74 100 68 Q142 74 142 122 Q141 140 130 152 L134 156 L124 158 Q112 168 100 172 Q88 168 76 158 L66 156 L70 152 Q59 140 58 122 Z" fill="url(#bg_face)"/>
+    <path d="M60 112 Q61 136 72 150 L66 155 L76 156 Q84 164 90 166 Q76 146 70 118 Z" fill="#a39a8e" stroke="none"/>
+    <path d="M140 112 Q139 136 128 150 L134 155 L124 156 Q116 164 110 166 Q124 146 130 118 Z" fill="#8a8174" stroke="none"/>
+    <path d="M62 124 l-4 2 M63 134 l-4 3 M66 144 l-4 3 M138 124 l4 2 M137 134 l4 3 M134 144 l4 3" stroke-width="1.5"/>
+    <path d="M73 84 Q82 76 91 84 L92 98 L95 100 L93 112 L96 116 L94 130 L96 142 Q90 154 85 144 L84 136 L80 134 Q74 112 73 84 Z" fill="#2a2420" stroke-width="2"/>
+    <path d="M127 84 Q118 76 109 84 L108 98 L105 100 L107 112 L104 116 L106 130 L104 142 Q110 154 115 144 L116 136 L120 134 Q126 112 127 84 Z" fill="#1f1a17" stroke-width="2"/>
+    <!-- fur strokes on the white centre stripe and the forehead -->
+    <path d="M100 76 L100 84 M96 80 L97 88 M104 80 L103 88 M99 96 L99 104 M101 112 L101 120" stroke="#c9bfab" stroke-width="1.3"/>
+    <path d="M78 90 l2 6 M84 92 l1 6 M118 92 l-1 6 M122 90 l-2 6" stroke="#4a4038" stroke-width="1.2"/>
+    <!-- snout, nose with a shine, mouth, whiskers -->
+    <path d="M90 150 Q100 146 110 150 Q108 162 100 166 Q92 162 90 150 Z" fill="#d2c8b4" stroke="none"/>
+    <path d="M91 158 Q91 152 100 152 Q109 152 109 158 Q107 166 100 167 Q93 166 91 158 Z" fill="#1e1b18" stroke-width="2"/>
+    <ellipse cx="96" cy="156" rx="3" ry="1.8" fill="#6b6259" stroke="none"/>
+    <path d="M100 167 L100 170" fill="none" stroke-width="2"/>
+    <path d="M88 162 L70 158 M88 165 L69 166 M112 162 L130 158 M112 165 L131 166" stroke="#1e1b18" stroke-width="1" opacity="0.7"/>
+
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="86" cy="116" r="5" fill="#e8dfcc" stroke="none"/>
+      <circle cx="114" cy="116" r="5" fill="#d8d0c2" stroke="none"/>
+      <circle cx="86.5" cy="117" r="3" fill="#1e1b18" stroke="none"/>
+      <circle cx="113.5" cy="117" r="3" fill="#1e1b18" stroke="none"/>
+      <path d="M80 105 L92 105 M108 105 L120 105" stroke="#6b6259" stroke-width="2" fill="none"/>
+      <path d="M96 172 L104 172" fill="none" stroke-width="1.8"/>
+    </g>
+    <g id="face_sad">
+      <circle cx="86" cy="118" r="5" fill="#e8dfcc" stroke="none"/>
+      <circle cx="114" cy="118" r="5" fill="#d8d0c2" stroke="none"/>
+      <circle cx="86.5" cy="120" r="3" fill="#1e1b18" stroke="none"/>
+      <circle cx="113.5" cy="120" r="3" fill="#1e1b18" stroke="none"/>
+      <path d="M80.5 117 Q86 111 91.5 117 Z M108.5 117 Q114 111 119.5 117 Z" fill="#2a2420" stroke="none"/>
+      <path d="M80 107 L92 102 M108 102 L120 107" stroke="#6b6259" stroke-width="2" fill="none"/>
+      <path d="M95 175 Q100 171 105 175" fill="none" stroke-width="1.8"/>
+      <path d="M86 124 Q85 130 86 133" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="face_scared">
+      <circle cx="86" cy="115" r="6.8" fill="#efe6d4" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="114" cy="115" r="6.8" fill="#e2d8c4" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="86" cy="116" r="1.9" fill="#1e1b18" stroke="none"/>
+      <circle cx="114" cy="116" r="1.9" fill="#1e1b18" stroke="none"/>
+      <path d="M79 101 Q86 95 93 101 M107 101 Q114 95 121 101" stroke="#6b6259" stroke-width="2" fill="none"/>
+      <ellipse cx="100" cy="174" rx="3.5" ry="4" fill="#2a2420" stroke-width="1.5"/>
+    </g>
+    <g id="face_laughing">
+      <path d="M81 118 Q86 112 91 118 M109 118 Q114 112 119 118" stroke="#e8dfcc" stroke-width="2.5" fill="none"/>
+      <path d="M80 103 Q86 100 92 103 M108 103 Q114 100 120 103" stroke="#6b6259" stroke-width="2" fill="none"/>
+      <path d="M92 169 Q100 184 108 169 Z" fill="#2a2420" stroke-width="1.8"/>
+      <path d="M96 176 Q100 180 104 176" fill="#8f4a4c" stroke="none"/>
+    </g>
+
+    <!-- top hat: silk sheen, ribbon with a small bow, curled brim -->
+    <path d="M72 72 L77 18 Q100 13 123 18 L128 72 Z" fill="url(#bg_hat)"/>
+    <path d="M84 22 L81 56" stroke="#6b6259" stroke-width="2.5" fill="none" opacity="0.7"/>
+    <rect x="73" y="57" width="54" height="10" fill="#6e2f35" stroke-width="2"/>
+    <path d="M74 60 L126 60" stroke="#8f4a4c" stroke-width="1.5"/>
+    <path d="M116 57 L122 52 L124 60 Z" fill="#6e2f35" stroke-width="1.5"/>
+    <path d="M56 72 Q60 66 70 68 L130 68 Q140 66 144 72 Q140 80 100 80 Q60 80 56 72 Z" fill="#1e1b18"/>
+    <path d="M62 72 Q80 76 100 76" stroke="#4a4038" stroke-width="1.5" fill="none"/>
+    <ellipse cx="100" cy="17" rx="23" ry="4" fill="#3a322b" stroke-width="2"/>
+  </g>
+</svg>

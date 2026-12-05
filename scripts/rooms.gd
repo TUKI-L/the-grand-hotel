@@ -11,6 +11,7 @@ extends RefCounted
 ##   back                    room the bottom arrow leads to
 ##   spots                   clickable things, see main.gd run_spot() for the fields
 ##   (spot) sprite           character drawn in the spot rect: art/characters/<id>.svg
+##   (spot) face             optional: sad / scared / laughing (default neutral)
 ##   art_flags               flags that swap the art: <room_id>__<flag>.svg is used once the flag is set
 ##
 ## Art: drop res://art/rooms/<room_id>.svg (or <room_id>_s<stage>.svg for a
@@ -133,7 +134,7 @@ const DATA := {
 			{"label": "Note at reception", "rect": [940, 440, 240, 130], "stages": [2, 2],
 				"needs": "glasses", "fail": "A folded note. Too small to read without glasses.",
 				"do": [{"do": "say", "text": "'Room 23: new code. His cufflink, then the steps from the water, then his table.' The handwriting shakes."}]},
-			{"label": "Mr Badger", "sprite": "badger", "rect": [859, 378, 99, 207], "stages": [1, 1],
+			{"label": "Mr Badger", "sprite": "badger", "rect": [822, 228, 172, 362], "stages": [1, 1],
 				"do": [{"do": "say", "text": "Mr Badger tips his hat. 'Evening, old friend. Same table tonight? Just like always.'"}]},
 		],
 	},
