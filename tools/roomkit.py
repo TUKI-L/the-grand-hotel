@@ -84,7 +84,11 @@ class Room:
         self.quad3((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), fill, **kw)
 
     def floor_shadow(self, x0, x1, z0, z1, grow=0.15, op=0.35):
-        self.floor_rect(x0 - grow, x1 + grow, z0, z1 + grow * 1.5, C["ink"], y=0.001, stroke=None, op=op)
+        """Soft shadow right under an object: a faint wide halo + a darker core on its footprint,
+        so the object looks like it sits ON the floor (not lit from behind / hovering)."""
+        g = min(grow, 0.15)
+        self.floor_rect(x0 - g, x1 + g, z0 - g * 0.3, z1 + g, C["ink"], y=0.001, stroke=None, op=op * 0.45)
+        self.floor_rect(x0 + 0.02, x1 - 0.02, z0 + 0.02, z1 - 0.02, C["ink"], y=0.0015, stroke=None, op=op * 0.75)
 
     # ----- solids -----
     def box(self, x0, x1, y0, y1, z0, z1, color, sw=2.5, top=None, front=None, side=None):
@@ -103,6 +107,8 @@ class Room:
     def legs(self, x0, x1, y1, z0, z1, color, t=0.07):
         for lx in (x0, x1 - t):
             for lz in (z0, z1 - t):
+                # contact shadow where the foot touches the floor
+                self.floor_rect(lx - t * 0.6, lx + t * 1.6, lz - t * 0.3, lz + t * 1.6, C["ink"], y=0.002, stroke=None, op=0.55)
                 self.box(lx, lx + t, 0, y1, lz, lz + t, color, sw=1.5)
 
     def ellipse_on_wall(self, x, y, rx, ry, fill, z=0.0, stroke=C["ink"], sw=2.0, op=1.0):

@@ -173,12 +173,17 @@ r.box(-3.6, -3.05, th + 0.06, th + 0.13, 0.25, 0.6, C["navy_lt"], top=C["paper"]
 # writing desk with the locked drawer
 dx0, dx1, dz0, dz1 = -1.25, 1.25, 0.08, 1.15
 r.floor_shadow(dx0, dx1, dz0, dz1)
-r.legs(dx0 + 0.04, dx1 - 0.04, 0.52, dz0 + 0.04, dz1 - 0.04, C["wood_dk"], t=0.09)
-r.box(dx0 + 0.04, dx1 - 0.04, 0.52, 0.78, dz0 + 0.04, dz1 - 0.04, C["wood"])
-r.wall_rect(-1.05, 1.05, 0.56, 0.74, C["wood_dk"], z=dz1 - 0.03, sw=2)                   # drawer front
+# two drawer pedestals standing on the floor, the locked drawer between them
+for px0, px1 in ((dx0 + 0.04, dx0 + 0.62), (dx1 - 0.62, dx1 - 0.04)):
+    r.box(px0, px1, 0, 0.78, dz0 + 0.04, dz1 - 0.04, C["wood"])
+    for (y0, y1) in ((0.1, 0.3), (0.34, 0.52)):
+        r.wall_rect(px0 + 0.06, px1 - 0.06, y0, y1, shade(C["wood"], 0.1), z=dz1 - 0.03, sw=1.5)
+        r.ellipse_on_wall((px0 + px1) / 2, (y0 + y1) / 2, 0.03, 0.03, C["brass_lt"], z=dz1 - 0.02, sw=1)
+r.box(dx0 + 0.62, dx1 - 0.62, 0.52, 0.78, dz0 + 0.04, dz1 - 0.04, C["wood"])
+r.wall_rect(-0.55, 0.55, 0.56, 0.74, C["wood_dk"], z=dz1 - 0.03, sw=2)                   # drawer front
 r.wall_rect(-0.07, 0.07, 0.6, 0.7, C["brass"], z=dz1 - 0.02, sw=1.5)                     # lock plate
 r.wall_rect(-0.015, 0.015, 0.62, 0.67, C["ink"], z=dz1 - 0.01, stroke=None)              # keyhole
-for kx in (-0.65, 0.65):
+for kx in (-0.35, 0.35):
     r.ellipse_on_wall(kx, 0.65, 0.04, 0.04, C["brass_lt"], z=dz1 - 0.02, sw=1.5)
 r.box(dx0, dx1, 0.78, 0.84, dz0, dz1 + 0.04, C["wood_lt"])                                # desk top
 r.quad3((0.25, 0.841, 0.4), (0.85, 0.841, 0.35), (0.9, 0.841, 0.85), (0.3, 0.841, 0.9), C["paper"], sw=1.5)   # letter
@@ -189,7 +194,7 @@ lb = P(-0.75, 0.84, 0.5)
 r.raw('<ellipse cx="%.1f" cy="%.1f" rx="20" ry="6" fill="%s" stroke="#1e1b18" stroke-width="2"/>' % (lb[0], lb[1], C["brass"]))
 r.raw('<rect x="%.1f" y="%.1f" width="6" height="58" fill="%s" stroke="#1e1b18" stroke-width="2"/>' % (lb[0] - 3, lb[1] - 58, C["brass"]))
 r.raw('<path d="M%.1f %.1f h56 l-11 -44 h-34 Z" fill="%s" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>' % (lb[0] - 28, lb[1] - 56, C["linen"]))
-r.spot("Locked drawer", (dx0, 0.52, dz1), (dx1, 0.84, dz0))
+r.spot("Locked drawer", (-0.7, 0.52, dz1), (0.7, 0.84, dz0))
 
 # bed: headboard on the wall, foot towards you
 bx0, bx1, bz0, bz1 = 2.15, 4.65, 0.0, 2.75

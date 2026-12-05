@@ -110,6 +110,14 @@ const RECTS := {
 		"Wet footprints": [297, 470, 102, 60],
 		"Drain grate": [593, 463, 93, 60],
 	},
+	"pool_room__pool_drained": {
+		"basement_hall": [466, 271, 101, 198],
+		"Mosaic on the floor": [102, 520, 298, 105],
+		"Four valves": [829, 282, 137, 116],
+		"Bottom of the pool": [411, 579, 456, 65],
+		"Wet footprints": [297, 470, 102, 60],
+		"Drain grate": [593, 463, 93, 60],
+	},
 	"room_12": {
 	},
 	"room_14": {
@@ -138,7 +146,7 @@ const RECTS := {
 	},
 	"your_room": {
 		"Photo on the wall": [291, 216, 123, 86],
-		"Locked drawer": [522, 403, 235, 61],
+		"Locked drawer": [574, 403, 131, 61],
 		"Bed": [816, 359, 372, 240],
 	},
 }

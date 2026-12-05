@@ -182,13 +182,15 @@
 <line x1="415.8" y1="171.6" x2="410.9" y2="193.2" stroke="#937d55" stroke-width="5.0" opacity="1.00" stroke-linecap="round"/>
 <ellipse cx="416.9" cy="166.7" rx="6.4" ry="6.4" fill="#ddc69b" stroke="#1e1b18" stroke-width="1.5" opacity="1.00"/>
 <ellipse cx="416.9" cy="166.7" rx="2.5" ry="2.5" fill="#1e1b18" opacity="1.00"/>
-<polygon points="867.5,538.8 1029.2,538.8 1107.7,612.2 913.3,612.2" fill="#1e1b18" opacity="0.35" />
+<polygon points="866.1,536.6 1026.8,536.6 1102.0,606.9 910.0,606.9" fill="#1e1b18" opacity="0.16" />
+<polygon points="885.3,539.8 1013.1,539.8 1069.7,595.2 922.6,595.2" fill="#1e1b18" opacity="0.26" />
 <polygon points="882.6,538.9 921.1,596.7 921.1,514.7 882.6,468.2" fill="#473121" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <polygon points="882.6,468.2 1014.1,468.2 1073.4,514.7 921.1,514.7" fill="#9a7452" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <polygon points="921.1,596.7 1073.4,596.7 1073.4,514.7 921.1,514.7" fill="#6e4c34" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <line x1="921.1" y1="555.7" x2="1073.4" y2="555.7" stroke="#4a3426" stroke-width="2.0" opacity="1.00" stroke-linecap="round"/>
 <line x1="948.3" y1="468.2" x2="948.3" y2="538.9" stroke="#4a3426" stroke-width="2.0" opacity="1.00" stroke-linecap="round"/>
-<polygon points="405.2,519.9 539.4,519.9 527.3,561.3 377.0,561.3" fill="#1e1b18" opacity="0.35" />
+<polygon points="406.5,517.9 539.9,517.9 528.5,557.2 379.8,557.2" fill="#1e1b18" opacity="0.16" />
+<polygon points="420.9,520.8 522.8,520.8 513.5,548.0 403.7,548.0" fill="#1e1b18" opacity="0.26" />
 <polygon points="525.0,520.0 515.3,549.2 515.3,505.5 525.0,479.8" fill="#283029" stroke="#1e1b18" stroke-width="2.0" stroke-linejoin="round" />
 <polygon points="419.6,479.8 525.0,479.8 515.3,505.5 400.9,505.5" fill="#5d6b59" stroke="#1e1b18" stroke-width="2.0" stroke-linejoin="round" />
 <polygon points="400.9,549.2 515.3,549.2 515.3,505.5 400.9,505.5" fill="#3f4b40" stroke="#1e1b18" stroke-width="2.0" stroke-linejoin="round" />
