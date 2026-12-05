@@ -39,6 +39,20 @@ func _ready() -> void:
 	_build_curtain()
 	GameState.changed.connect(refresh)
 	refresh()
+	# Dev shortcut: godot -- --room=lobby [--night=2] [--flag=x] skips the title screen.
+	var dev := false
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--room="):
+			GameState.room = arg.substr(7)
+			dev = true
+		elif arg.begins_with("--night="):
+			GameState.stage = int(arg.substr(8))
+		elif arg.begins_with("--flag="):
+			GameState.set_flag(arg.substr(7))
+	if dev:
+		curtain.visible = false
+		refresh()
+		return
 	_show_title()
 
 

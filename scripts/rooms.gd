@@ -158,7 +158,7 @@ const DATA := {
 				"do": [{"do": "say", "text": "Mr Badger is already tucking a napkin under his chin. 'There you are!'"}]},
 		],
 	},
-	"kitchen": {"name": "Kitchen", "floor": "ground", "color": "#8d8676", "key": "key_kitchen", "back": "dining_room"},
+	"kitchen": {"name": "Kitchen", "floor": "ground", "color": "#8d8676", "key": "key_kitchen", "doors": ["dining_room"]},
 	"lounge": {
 		"name": "Lounge", "floor": "ground", "color": "#5e3a3a", "open": true, "lock_stage": 6,
 		"doors": [{"to": "pool_room", "label": "A narrow door"}], "back": "lobby",

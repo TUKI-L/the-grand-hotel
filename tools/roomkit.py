@@ -246,7 +246,7 @@ def shell(r, wall, wall_lt, wall_dk, floor, floor_lt=None, paper="damask",
             x = -rw
             while x < rw:
                 if floor_kind == "tiles" and (xi + zi) % 2 == 0:
-                    r.floor_rect(x, x + s, z, z + s, floor_lt, stroke=None)
+                    r.floor_rect(x, min(x + s, rw), z, z + s, floor_lt, stroke=None)
                 xi += 1
                 x += s
             z += s
