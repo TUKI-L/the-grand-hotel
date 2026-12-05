@@ -427,7 +427,7 @@ func _draw_art_door(d: Dictionary) -> void:
 
 
 func _draw_spots(r: Dictionary) -> void:
-	for s in r.get("spots", []):
+	for s in r.get("spots", []) + Guests.for_room(GameState.room):
 		if not _spot_visible(s):
 			continue
 		var rc: Array = s["rect"]
@@ -437,6 +437,8 @@ func _draw_spots(r: Dictionary) -> void:
 		if s.has("sprite"):
 			_draw_sprite(s["sprite"], rc, s.get("face", ""))
 		var rect := Rect2(rc[0], rc[1], rc[2], rc[3])
+		if s.has("sprite"):   # click only the body, not the empty canvas around it
+			rect = Rect2(rc[0] + rc[2] / 4, rc[1] + rc[3] / 20, rc[2] / 2, rc[3] * 9 / 10)
 		var b: Button
 		if has_art:
 			b = _make_hotspot(s.get("label", "?"), rect)

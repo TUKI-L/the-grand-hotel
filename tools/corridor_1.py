@@ -22,6 +22,7 @@ side_door(r, "barber_shop", 1, 0.6, 1.4, width=CW)
 side_door(r, "chapel", -1, 2.2, 3.2, width=CW, color=C["navy"])
 side_door(r, "writing_room", 1, 2.2, 3.2, width=CW)
 side_door(r, "kids_playroom", -1, 3.8, 4.6, width=CW, color=C["wood"])
+side_door(r, "guest_wing", 1, 3.8, 4.6, width=CW, color=C["wine"])
 
 wall_lamp(r, -1.9, 3.2)
 wall_lamp(r, 1.9, 3.2)

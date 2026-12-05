@@ -423,6 +423,11 @@
 <polygon points="204.2,514.2 150.2,556.2 150.2,424.8 204.2,397.3" fill="#7c5d48" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
 <polygon points="204.2,664.6 150.2,725.2 150.2,593.8 204.2,547.6" fill="#7c5d48" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
 <circle cx="147.6" cy="584.7" r="5" fill="#b08d57" stroke="#1e1b18" stroke-width="1.5"/>
+<polygon points="1056.2,674.4 1157.3,795.7 1157.3,378.5 1056.2,338.7" fill="#6e4c34" stroke="#1e1b18" stroke-width="2.0" stroke-linejoin="round" />
+<polygon points="1065.8,685.9 1143.2,778.8 1143.2,393.0 1065.8,359.5" fill="#6e2f35" stroke="#1e1b18" stroke-width="2.0" stroke-linejoin="round" />
+<polygon points="1075.8,514.2 1129.8,556.2 1129.8,424.8 1075.8,397.3" fill="#7c4349" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1075.8,664.6 1129.8,725.2 1129.8,593.8 1075.8,547.6" fill="#7c4349" stroke="#1e1b18" stroke-width="1.5" stroke-linejoin="round" />
+<circle cx="1132.4" cy="584.7" r="5" fill="#b08d57" stroke="#1e1b18" stroke-width="1.5"/>
 <polygon points="480.1,228.3 488.3,228.3 488.3,207.8 480.1,207.8" fill="#b08d57" stroke="#1e1b18" stroke-width="2.0" stroke-linejoin="round" />
 <path d="M472.2 207.8 h24 l-6 -22 h-12 Z" fill="#d9cfbc" stroke="#1e1b18" stroke-width="2" stroke-linejoin="round"/>
 <ellipse cx="484.2" cy="197.8" rx="130" ry="110" fill="url(#glow)"/>

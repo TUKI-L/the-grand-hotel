@@ -97,7 +97,7 @@ const DATA := {
 	# ---------- 1st floor ----------
 	"corridor_1": {
 		"name": "1st floor corridor", "floor": "first", "color": "#5c4b3e", "open": true,
-		"doors": ["games_room", "kids_playroom", "barber_shop", "writing_room", "chapel", "lift",
+		"doors": ["games_room", "kids_playroom", "barber_shop", "writing_room", "chapel", "guest_wing", "lift",
 			{"to": "grand_staircase", "label": "Stairs down"}, {"to": "corridor_2", "label": "Stairs up"}],
 		"spots": [
 			{"label": "Something on the carpet", "rect": [500, 420, 280, 110], "stages": [2, 2], "hide_flag": "got_cufflink",
@@ -105,6 +105,14 @@ const DATA := {
 					{"do": "say", "text": "A silver cufflink with a tiny '7'. Mr Badger's. He never loses anything."}]},
 		],
 	},
+	"guest_wing": {
+		"name": "Guest wing", "floor": "first", "color": "#3c4a6a", "open": true, "back": "corridor_1",
+		"doors": ["room_9", "room_12", "room_14", "room_16"],
+	},
+	"room_9": {"name": "Room 9", "floor": "first", "color": "#6e4c34", "open": true, "back": "guest_wing"},
+	"room_12": {"name": "Room 12", "floor": "first", "color": "#8a9580", "open": true, "back": "guest_wing"},
+	"room_14": {"name": "Room 14", "floor": "first", "color": "#b9908a", "open": true, "back": "guest_wing"},
+	"room_16": {"name": "Room 16", "floor": "first", "color": "#6b6259", "open": true, "back": "guest_wing"},
 	"games_room": {"name": "Games room", "floor": "first", "color": "#2f5a43", "key": "key_games", "lock_stage": 4, "back": "corridor_1"},
 	"kids_playroom": {"name": "Kids' playroom", "floor": "first", "color": "#a3725e", "key": "key_playroom", "lock_stage": 3, "back": "corridor_1"},
 	"barber_shop": {"name": "Barber shop", "floor": "first", "color": "#7d6a5a", "key": "key_barber", "lock_stage": 3, "back": "corridor_1"},
@@ -134,8 +142,6 @@ const DATA := {
 			{"label": "Note at reception", "rect": [940, 440, 240, 130], "stages": [2, 2],
 				"needs": "glasses", "fail": "A folded note. Too small to read without glasses.",
 				"do": [{"do": "say", "text": "'Room 23: new code. His cufflink, then the steps from the water, then his table.' The handwriting shakes."}]},
-			{"label": "Mr Badger", "sprite": "badger", "rect": [822, 228, 172, 362], "stages": [1, 1],
-				"do": [{"do": "say", "text": "Mr Badger tips his hat. 'Evening, old friend. Same table tonight? Just like always.'"}]},
 		],
 	},
 	"dining_room": {

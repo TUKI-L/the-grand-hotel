@@ -29,6 +29,7 @@ const RECTS := {
 		"chapel": [250, 300, 69, 341],
 		"writing_room": [959, 300, 69, 341],
 		"kids_playroom": [122, 338, 101, 306],
+		"guest_wing": [1056, 338, 101, 306],
 		"Something on the carpet": [622, 559, 60, 60],
 	},
 	"corridor_2": {
@@ -54,6 +55,12 @@ const RECTS := {
 	},
 	"grand_staircase": {
 		"corridor_1": [508, 244, 262, 225],
+	},
+	"guest_wing": {
+		"room_9": [332, 277, 60, 252],
+		"room_12": [887, 277, 60, 252],
+		"room_14": [250, 300, 69, 341],
+		"room_16": [959, 300, 69, 341],
 	},
 	"kids_playroom": {
 	},
@@ -103,12 +110,20 @@ const RECTS := {
 		"Wet footprints": [297, 470, 102, 60],
 		"Drain grate": [593, 463, 93, 60],
 	},
+	"room_12": {
+	},
+	"room_14": {
+	},
+	"room_16": {
+	},
 	"room_21": {
 	},
 	"room_23": {
 		"The rug": [148, 534, 372, 110],
 		"Nightstand": [768, 369, 72, 127],
 		"Under the pillow": [568, 396, 90, 60],
+	},
+	"room_9": {
 	},
 	"sun_terrace": {
 	},
