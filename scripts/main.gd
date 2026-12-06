@@ -23,6 +23,7 @@ var curtain: ColorRect
 var curtain_text: Label
 var title_box: VBoxContainer
 var has_art := false
+var busy := false       # a flashback or the ending is playing
 var art_path := ""      # the room svg in use (its _front.svg goes over the guests)
 var front_index := 0    # layer child index just after the last sprite
 const SHADOW_SQUASH := 0.3   # how flat the cast shadow lies on the floor
@@ -42,6 +43,7 @@ var seq_picked: Array = []
 func _ready() -> void:
 	_build_ui()
 	_build_curtain()
+	add_child(preload("res://scripts/sound.gd").new())
 	GameState.changed.connect(refresh)
 	refresh()
 	# Dev shortcut: godot -- --room=lobby [--night=2] [--flag=x] skips the title screen.
@@ -329,7 +331,7 @@ func _make_hotspot(text: String, rect: Rect2, dim := false) -> Button:
 		sb.set_corner_radius_all(8)
 		b.add_theme_stylebox_override(state, sb)
 	b.mouse_entered.connect(func():
-		hint.text = text
+		hint.text = fade_text(text)
 		var hw := hint.get_minimum_size().x
 		hint.position = Vector2(clampf(rect.position.x + rect.size.x / 2 - hw / 2, 10, W - hw - 10), maxf(rect.position.y - 30, 100)))
 	b.mouse_exited.connect(func(): hint.text = "")
@@ -354,7 +356,7 @@ func refresh() -> void:
 	(art.material as ShaderMaterial).set_shader_parameter("fade", 0.0 if own else fade)
 	hint.text = ""
 
-	title.text = r.get("name", id)
+	title.text = fade_text(r.get("name", id))
 	subtitle.text = Rooms.FLOORS.get(r.get("floor", ""), "")
 	stage_label.text = "Night %d" % GameState.stage
 
@@ -462,7 +464,8 @@ func _draw_spots(r: Dictionary) -> void:
 		if has_art and not art_rc.is_empty() and not s.has("sprite"):
 			rc = art_rc
 		if s.has("sprite"):
-			_draw_sprite(s["sprite"], rc, s.get("face", ""))
+			# From night 4 the faces are gone: blank masks.
+			_draw_sprite(s["sprite"], rc, "blank" if GameState.stage >= 4 else s.get("face", ""), s.get("occ", ""))
 		var rect := Rect2(rc[0], rc[1], rc[2], rc[3])
 		if s.has("sprite"):   # click only the body, not the empty canvas around it
 			rect = Rect2(rc[0] + rc[2] / 4, rc[1] + rc[3] / 20, rc[2] / 2, rc[3] * 9 / 10)
@@ -477,7 +480,7 @@ func _draw_spots(r: Dictionary) -> void:
 ## A character (or other cut-out) standing in the room: art/characters/<id>.svg,
 ## drawn into the spot's rect and drained of colour like the room.
 ## face: "" (neutral), "sad", "scared" or "laughing" -> <id>_<face>.svg if it exists.
-func _draw_sprite(id: String, rc: Array, face: String = "") -> void:
+func _draw_sprite(id: String, rc: Array, face: String = "", occ: String = "") -> void:
 	var path := "res://art/characters/%s.svg" % id
 	if face != "" and ResourceLoader.exists("res://art/characters/%s_%s.svg" % [id, face]):
 		path = "res://art/characters/%s_%s.svg" % [id, face]
@@ -504,6 +507,15 @@ func _draw_sprite(id: String, rc: Array, face: String = "") -> void:
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.material = art.material
 	layer.add_child(t)
+	# Furniture nearer than this guest (made by tools/guests.py), so they stand/sit BEHIND it.
+	if occ != "" and ResourceLoader.exists(occ):
+		var o := TextureRect.new()
+		o.size = Vector2(W, H)
+		o.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		o.texture = load(occ)
+		o.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		o.material = art.material
+		layer.add_child(o)
 	front_index = layer.get_child_count()
 
 
@@ -545,6 +557,49 @@ func _select_item(item: String) -> void:
 
 # ---------- actions ----------
 
+func _door_ids(r: Dictionary) -> Array:
+	var out: Array = []
+	for d in r.get("doors", []):
+		out.append(d if d is String else d["to"])
+	if r.has("back"):
+		out.append(r["back"])
+	return out
+
+
+## Labels fade as the memory goes: night 3 loses letters, night 5 has none left.
+func fade_text(t: String) -> String:
+	var keep: float = [1.0, 1.0, 1.0, 0.6, 0.3, 0.0, 0.0][GameState.stage]
+	if keep >= 1.0:
+		return t
+	var out := ""
+	for i in t.length():
+		var c := t[i]
+		out += c if c == " " or float((i * 7919 + t.length() * 31) % 100) / 100.0 < keep else "_"
+	return out
+
+
+## A memory flashback: the room fades away, the memory is told, the room comes back.
+func _memory(text: String) -> void:
+	busy = true
+	await _fade_to_black(text)
+	await get_tree().create_timer(2.5 + text.length() * 0.035).timeout
+	await _fade_from_black(text)
+	busy = false
+
+
+func _ending() -> void:
+	busy = true
+	await _fade_to_black("You sit down at your table. Two cups of tea.")
+	await get_tree().create_timer(4.0).timeout
+	curtain_text.text = "One of them stays untouched."
+	await get_tree().create_timer(5.0).timeout
+	curtain_text.text = "The Grand Hotel"
+	await get_tree().create_timer(4.0).timeout
+	GameState.new_game()
+	busy = false
+	_show_title()
+
+
 func say(text: String) -> void:
 	msg.text = text
 
@@ -556,6 +611,25 @@ func go_to(id: String) -> void:
 
 
 func try_door(id: String) -> void:
+	# Night 3: some corridors loop back on themselves the first few times.
+	var loops: Dictionary = Rooms.LOOPS.get(GameState.stage, {})
+	if loops.has(id):
+		var k := "loop_%d_%s" % [GameState.stage, id]
+		var n: int = int(GameState.flags.get(k, 0))
+		if n < int(loops[id]):
+			GameState.flags[k] = n + 1
+			say(Rooms.LOOP_TEXT[n % Rooms.LOOP_TEXT.size()])
+			return
+	# Night 4: doors don't always lead where they used to.
+	if GameState.stage == 4 and GameState.room_state(id) == "open" and randf() < 0.45:
+		var opts: Array = []
+		for d in _door_ids(Rooms.get_room(GameState.room)):
+			if d != id and GameState.room_state(d) == "open":
+				opts.append(d)
+		if not opts.is_empty():
+			go_to(opts.pick_random())
+			say("This isn't where that door used to go.")
+			return
 	match GameState.room_state(id):
 		"open":
 			go_to(id)
@@ -596,8 +670,20 @@ func run_actions(actions: Array) -> void:
 				GameState.unlock(a["room"])
 			"go":
 				GameState.room = a["room"]
+				# From night 3 the old lift sometimes stops at the wrong floor.
+				if GameState.stage >= 3 and randf() < 0.3:
+					GameState.room = ["basement_hall", "lobby", "corridor_1", "corridor_2"].pick_random()
+					say("The lift shudders and stops. This isn't the floor you pressed.")
 			"sleep":
 				_sleep()
+				return
+			"memory":
+				GameState.save_game()
+				refresh()
+				_memory(a["text"])
+				return
+			"ending":
+				_ending()
 				return
 			"sequence":
 				_open_sequence(a)
@@ -635,7 +721,7 @@ func _sleep() -> void:
 	refresh()
 	say("")
 	await _fade_from_black("Night %d" % GameState.stage)
-	say("You wake up. Something in the hotel has changed.")
+	say(Rooms.WAKE_TEXT.get(GameState.stage, "You wake up. Something in the hotel has changed."))
 
 
 # ---------- debug ----------

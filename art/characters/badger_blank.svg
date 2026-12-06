@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Mr Badger, v2 pose: 3/4 turn to the viewer's right, weight on his near (viewer-left) leg,
+       left paw in the trouser pocket, right paw holding his pocket watch, head tilted toward it.
+       Body front centre line at x 106. Light from the upper left: right sides are shaded. -->
+  <defs>
+    <linearGradient id="bg_coat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3d3530"/><stop offset="0.55" stop-color="#2a2420"/><stop offset="1" stop-color="#1c1815"/>
+    </linearGradient>
+    <linearGradient id="bg_hat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3a322b"/><stop offset="0.3" stop-color="#4a4038"/><stop offset="0.45" stop-color="#2a2420"/><stop offset="1" stop-color="#1a1613"/>
+    </linearGradient>
+    <linearGradient id="bg_face" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#efe6d4"/><stop offset="0.6" stop-color="#e2d8c4"/><stop offset="1" stop-color="#c9bfab"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, under the feet only -->
+    <ellipse cx="114" cy="403" rx="54" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- coat tails (behind): near tail swings out a little, far tail mostly hidden -->
+    <path d="M52 286 L38 350 L58 343 L72 326 Z" fill="#2a2420"/>
+    <path d="M146 290 L158 346 L142 340 L132 326 Z" fill="#1c1815"/>
+    <path d="M48 300 L43 340" stroke="#3d3530" stroke-width="1.5" fill="none"/>
+
+    <!-- far leg (free leg): knee bent forward and in, foot turned out -->
+    <path d="M102 302 L136 300 Q138 326 132 348 L146 396 L122 398 L108 352 Q103 330 102 302 Z" fill="#1f1a17"/>
+    <path d="M134 306 Q135 328 130 348 L143 392" stroke="#3a322b" stroke-width="2.5" fill="none"/>
+    <path d="M119 312 Q121 332 120 350 L132 392" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+    <path d="M110 344 Q117 348 113 356 M130 342 Q124 348 129 356" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+    <!-- near leg (standing leg): straight, carries the weight, foot under the body -->
+    <path d="M64 294 L100 300 Q100 350 100 394 L76 394 Q70 346 64 294 Z" fill="#2a2420"/>
+    <path d="M67 300 Q72 346 78 390" stroke="#4a4038" stroke-width="2.5" fill="none"/>
+    <path d="M85 306 Q87 350 88 390" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+    <path d="M98 360 Q92 366 98 372" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+
+    <!-- patent shoes in 3/4: toes point to the viewer's right; free foot a little forward (lower) -->
+    <path d="M70 397 Q70 388 81 388 L100 389 Q111 392 112 399 Q112 404 106 404 L75 404 Q70 403 70 397 Z" fill="#1e1b18"/>
+    <path d="M118 401 Q118 392 129 392 L145 392 Q157 395 159 402 Q159 407 153 407 L123 407 Q118 406 118 401 Z" fill="#1e1b18"/>
+    <path d="M77 394 Q86 391 96 392" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M128 397 Q137 395 146 396" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <!-- body: tailcoat, near side wider, round belly; near hip higher, shoulders tilt the other way -->
+    <path d="M48 198 Q48 180 70 175 L126 168 Q146 168 150 184 L156 298 Q104 318 52 294 Q58 268 51 240 Q44 220 48 198 Z" fill="url(#bg_coat)"/>
+    <path d="M58 214 Q57 250 62 286" stroke="#4a4038" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M146 210 Q150 256 144 298" stroke="#141110" stroke-width="2" fill="none" opacity="0.8"/>
+
+    <!-- white waistcoat with points and buttons (front centre x 106) -->
+    <path d="M92 206 L120 206 L124 282 L115 291 L106 281 L97 291 L88 282 Z" fill="#e0d6c2"/>
+    <path d="M115 210 L119 280" stroke="#b8ae9a" stroke-width="2" fill="none"/>
+    <path d="M96 268 Q104 272 112 268" stroke="#b8ae9a" stroke-width="1.2" fill="none"/>
+    <circle cx="106" cy="234" r="2.6" fill="#d8d0c2" stroke-width="1.2"/>
+    <!-- shirt front with pleats and gold studs -->
+    <path d="M93 172 L119 170 L118 210 L94 210 Z" fill="#efe6d4"/>
+    <path d="M100 174 L100 208 M112 173 L112 208" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+    <circle cx="106" cy="194" r="2.2" fill="#b08d57" stroke-width="1"/>
+    <!-- satin lapels: near one wide, far one foreshortened -->
+    <path d="M93 172 L70 181 L94 254 L96 206 Z" fill="#3a322b"/>
+    <path d="M119 170 L135 176 L118 250 L116 206 Z" fill="#241f1b"/>
+    <path d="M76 188 L91 240" stroke="#6b6259" stroke-width="1.5" fill="none"/>
+    <path d="M130 184 L119 236" stroke="#3a322b" stroke-width="1.5" fill="none"/>
+    <path d="M80 198 l6 -2" stroke="#1e1b18" stroke-width="1.5"/>
+    <!-- bow tie -->
+    <path d="M106 178 L90 170 Q87 178 90 187 Z M106 178 L121 171 Q124 178 121 186 Z" fill="#1e1b18" stroke-width="2"/>
+    <path d="M93 174 L99 178 M118 174 L113 178" stroke="#4a4038" stroke-width="1.2"/>
+    <rect x="102" y="174" width="8" height="8" rx="2" fill="#2a2420" stroke-width="1.5"/>
+    <!-- red carnation on the far lapel, white pocket square on the near breast -->
+    <path d="M124 190 Q130 183 136 190 Q138 197 130 199 Q122 197 124 190 Z" fill="#8f4a4c" stroke-width="2"/>
+    <path d="M127 190 Q130 187 134 190 M126 194 Q130 192 135 194" stroke="#6e2f35" stroke-width="1.2" fill="none"/>
+    <path d="M130 199 L129 206" stroke="#3f4b40" stroke-width="2"/>
+    <path d="M56 216 L60 208 L64 215 L68 209 L71 218 Z" fill="#e8dfcc" stroke-width="1.5"/>
+    <path d="M54 218 L73 220" stroke="#1e1b18" stroke-width="2"/>
+
+    <!-- near arm: elbow out, forearm angled in, paw pushed into the trouser pocket -->
+    <path d="M64 182 Q30 194 14 246 Q22 274 50 302 L66 294 Q40 272 31 250 Q36 230 52 210 Z" fill="#332c27"/>
+    <path d="M20 234 Q26 240 32 236 M18 248 Q24 252 30 248" stroke="#4a4038" stroke-width="1.5" fill="none"/>
+    <path d="M30 274 Q36 274 40 268 M28 214 Q34 212 38 206" stroke="#4a4038" stroke-width="1.5" fill="none"/>
+    <path d="M47 300 L54 290 L69 297 L63 307 Z" fill="#e8dfcc" stroke-width="2"/>
+    <circle cx="58" cy="298" r="2" fill="#c9cdd2" stroke-width="1"/>
+    <!-- trouser pocket over the paw: the opening bulges where the paw sits -->
+    <path d="M50 306 Q64 298 84 306 L82 320 Q66 322 54 316 Z" fill="#2a2420" stroke="none"/>
+    <path d="M50 306 Q64 298 84 306" stroke="#1e1b18" stroke-width="2.2" fill="none"/>
+    <path d="M60 312 Q70 315 78 311" stroke="#3d3530" stroke-width="1.2" fill="none"/>
+
+    <!-- watch chain from the waistcoat pocket to the watch -->
+    <path d="M90 266 Q100 280 114 266" fill="none" stroke="#b08d57" stroke-width="2.2"/>
+    <path d="M93 270 l2 1 M98 274 l2 0 M104 274 l2 -1 M109 271 l2 -1" stroke="#d2b47a" stroke-width="1"/>
+    <circle cx="90" cy="266" r="2.8" fill="#b08d57" stroke-width="1.2"/>
+    <!-- far arm: upper arm hangs, elbow bent, forearm comes across the belly -->
+    <path d="M144 186 Q162 204 164 242 Q160 258 140 268 L128 254 Q146 244 148 236 Q144 214 134 198 Z" fill="#1c1815"/>
+    <path d="M160 226 Q154 230 150 228 M162 240 Q156 242 152 238" stroke="#2f2925" stroke-width="1.5" fill="none"/>
+    <path d="M130 252 L142 266 L135 271 L123 257 Z" fill="#d2c8b4" stroke-width="2"/>
+    <circle cx="132" cy="262" r="2" fill="#a9adb2" stroke-width="1"/>
+    <!-- gold pocket watch, then the paw closing round it -->
+    <circle cx="114" cy="260" r="8" fill="#b08d57" stroke-width="2"/>
+    <circle cx="114" cy="260" r="5.4" fill="#efe6d4" stroke="#7a6a48" stroke-width="1"/>
+    <path d="M114 260 L114 256.5 M114 260 L116.5 261" stroke="#1e1b18" stroke-width="1"/>
+    <path d="M114 252 L114 249" stroke="#b08d57" stroke-width="2.5"/>
+    <path d="M117 253 Q127 246 132 253 Q136 263 129 270 Q121 272 118 267 Q123 262 117 253 Z" fill="#5f574f"/>
+    <path d="M119 258 l-3 -1 M119 263 l-3 1" stroke="#d8d0c2" stroke-width="1.4"/>
+
+    <!-- head group: tilted toward the watch -->
+    <g transform="rotate(5 106 172)">
+    <!-- ears: near ear out to the side, far ear set in (3/4 turn) -->
+    <circle cx="69" cy="84" r="11.5" fill="#2a2420"/>
+    <circle cx="135" cy="80" r="10" fill="#1f1a17"/>
+    <circle cx="69" cy="85" r="5.8" fill="#d8d0c2" stroke-width="1.5"/>
+    <circle cx="135" cy="81" r="4.8" fill="#c4baa6" stroke-width="1.5"/>
+    <path d="M59 78 l-3 -3 M63 74 l-2 -4 M75 74 l2 -4 M130 71 l-2 -4 M141 74 l3 -3" stroke-width="1.5"/>
+
+    <!-- head: near (left) cheek fuller, white with grey cheeks and the two stripes, ragged fur edges -->
+    <path d="M57 122 Q57 73 103 68 Q142 73 142 122 Q141 140 132 152 L136 156 L126 158 Q115 168 106 172 Q92 168 78 158 L67 156 L71 152 Q57 140 57 122 Z" fill="url(#bg_face)"/>
+    <path d="M59 112 Q60 136 72 150 L67 155 L77 156 Q86 164 93 166 Q78 146 71 118 Z" fill="#a39a8e" stroke="none"/>
+    <path d="M141 112 Q140 136 130 150 L135 155 L126 156 Q120 163 116 165 Q128 146 133 120 Z" fill="#8a8174" stroke="none"/>
+    <path d="M61 124 l-4 2 M62 134 l-4 3 M66 144 l-4 3 M139 124 l4 2 M138 134 l4 3 M135 144 l4 3" stroke-width="1.5"/>
+    <g transform="translate(6 0)">
+    <path d="M71 84 Q80 76 90 84 L91 98 L94 100 L92 112 L95 116 L93 130 L95 142 Q89 154 84 144 L83 136 L79 134 Q72 112 71 84 Z" fill="#2a2420" stroke-width="2"/>
+    <path d="M124 84 Q116 77 108 84 L107 98 L104 100 L106 112 L103 116 L105 130 L103 142 Q109 152 113 144 L114 136 L117 134 Q123 112 124 84 Z" fill="#1f1a17" stroke-width="2"/>
+    <!-- fur strokes on the white centre stripe and the forehead -->
+    <path d="M99 76 L99 84 M95 80 L96 88 M103 80 L102 88 M98 96 L98 104 M100 112 L100 120" stroke="#c9bfab" stroke-width="1.3"/>
+    <path d="M76 90 l2 6 M82 92 l1 6 M116 92 l-1 6 M120 90 l-2 6" stroke="#4a4038" stroke-width="1.2"/>
+    <!-- snout, nose with a shine, mouth, whiskers -->
+    <path d="M89 150 Q99 146 109 150 Q107 162 99 166 Q91 162 89 150 Z" fill="#d2c8b4" stroke="none"/>
+    <path d="M90 158 Q90 152 99 152 Q108 152 108 158 Q106 166 99 167 Q92 166 90 158 Z" fill="#1e1b18" stroke-width="2"/>
+    <ellipse cx="95" cy="156" rx="3" ry="1.8" fill="#6b6259" stroke="none"/>
+    <path d="M99 167 L99 170" fill="none" stroke-width="2"/>
+    <path d="M87 162 L67 158 M87 165 L66 166 M111 162 L127 159 M111 165 L128 166" stroke="#1e1b18" stroke-width="1" opacity="0.7"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    </g>
+
+    <!-- top hat: silk sheen, ribbon with a small bow, curled brim (follows the head tilt) -->
+    <path d="M75 72 L80 18 Q103 13 126 18 L131 72 Z" fill="url(#bg_hat)"/>
+    <path d="M87 22 L84 56" stroke="#6b6259" stroke-width="2.5" fill="none" opacity="0.7"/>
+    <rect x="76" y="57" width="54" height="10" fill="#6e2f35" stroke-width="2"/>
+    <path d="M77 60 L129 60" stroke="#8f4a4c" stroke-width="1.5"/>
+    <path d="M119 57 L125 52 L127 60 Z" fill="#6e2f35" stroke-width="1.5"/>
+    <path d="M59 72 Q63 66 73 68 L133 68 Q143 66 147 72 Q143 80 103 80 Q63 80 59 72 Z" fill="#1e1b18"/>
+    <path d="M65 72 Q83 76 103 76" stroke="#4a4038" stroke-width="1.5" fill="none"/>
+    <ellipse cx="103" cy="17" rx="23" ry="4" fill="#3a322b" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

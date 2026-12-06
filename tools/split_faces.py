@@ -17,4 +17,5 @@ for cid in srcs:
         keep = pat.sub(lambda m: m.group(0) if m.group(1) == face else "", s)
         name = cid if face == "neutral" else "%s_%s" % (cid, face)
         open(os.path.join(out_dir, name + ".svg"), "w", encoding="utf-8").write(keep)
+    open(os.path.join(out_dir, cid + "_blank.svg"), "w", encoding="utf-8").write(pat.sub("", s))   # night 4+: no face
     print(cid, "ok")

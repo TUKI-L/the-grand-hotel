@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
-  <!-- Stoat, neutral. Canvas 200x420, feet at the bottom centre. Light from the upper left.
-       Cream winter coat, black tail tip, rose satin gown, cream gloves, fur-trimmed wrap. -->
+  <!-- Stoat, v2 pose: 3/4 turn to the viewer's right, weight on the near leg (free knee pushes the gown),
+       near gloved hand touches the fur wrap at her collarbone, far hand holds a small clutch at the hip, head tilted. -->
   <defs>
     <linearGradient id="stoat_gown" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#d69aa1"/><stop offset="0.45" stop-color="#b8737c"/><stop offset="1" stop-color="#7a4248"/>
@@ -16,78 +16,70 @@
     </linearGradient>
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <!-- shadow on the floor, falling to the right -->
-    <ellipse cx="112" cy="405" rx="58" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="116" cy="403" rx="52" ry="7" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
-    <!-- tail, behind the gown, out from under the hem; black tip -->
-    <path d="M142 352 Q172 352 180 378 Q186 392 192 400 Q182 406 176 396 Q170 382 142 384 Z" fill="#e4dac6" stroke-width="2"/>
-    <path d="M186 392 Q191 399 193 402 Q188 407 183 402 Q179 396 180 388 Z" fill="#1e1b18" stroke-width="1.5"/>
-    <path d="M160 366 Q172 370 176 384" stroke="#c7bca8" stroke-width="1.2" fill="none"/>
+    <!-- tail, curling out behind the hem; black tip -->
+    <path d="M142 350 Q174 348 184 376 Q190 392 196 402 Q186 408 180 398 Q174 384 142 384 Z" fill="#e4dac6" stroke-width="2"/>
+    <path d="M190 394 Q195 401 197 404 Q192 409 187 404 Q183 398 184 390 Z" fill="#1e1b18" stroke-width="1.5"/>
+    <path d="M162 364 Q175 368 180 384" stroke="#c7bca8" stroke-width="1.2" fill="none"/>
 
-    <!-- slim satin shoes peeking under the hem -->
-    <path d="M74 386 Q76 382 90 383 L96 392 Q96 402 86 403 L72 402 Q70 394 74 386 Z" fill="#2e1a1f" stroke-width="2"/>
-    <path d="M126 386 Q124 382 110 383 L104 392 Q104 402 114 403 L128 402 Q130 394 126 386 Z" fill="#2e1a1f" stroke-width="2"/>
-    <path d="M76 390 Q82 388 88 389" stroke="#8f7f88" stroke-width="1.5" fill="none"/>
-    <path d="M124 390 Q118 388 112 389" stroke="#8f7f88" stroke-width="1.5" fill="none"/>
+    <!-- satin shoes in 3/4, toes to the right; free foot a little forward and turned out -->
+    <path d="M110 394 Q112 388 126 388 L138 390 Q147 396 146 405 L116 406 Q108 403 110 394 Z" fill="#2e1a1f" stroke-width="2"/>
+    <path d="M70 392 Q72 386 86 386 L98 388 Q105 394 104 402 L76 402 Q68 400 70 392 Z" fill="#2e1a1f" stroke-width="2"/>
+    <path d="M76 391 Q84 389 94 391" stroke="#8f7f88" stroke-width="1.5" fill="none"/>
+    <path d="M118 393 Q126 391 138 394" stroke="#8f7f88" stroke-width="1.5" fill="none"/>
 
-    <!-- slinky satin gown, cut close to the body, flaring at the hem -->
-    <path d="M76 182 Q88 176 100 180 Q112 176 124 182 L130 214 Q134 256 140 300 Q146 350 150 392 Q100 398 50 392 Q54 350 60 300 Q66 256 70 214 Z" fill="url(#stoat_gown)"/>
-    <path d="M84 226 Q80 290 84 380 M116 226 Q120 290 116 380" stroke="#8a4c54" stroke-width="1.4" fill="none" opacity="0.7"/>
-    <path d="M96 240 Q92 300 96 384" stroke="#a45f68" stroke-width="1.2" fill="none" opacity="0.6"/>
-    <path d="M108 260 Q106 320 112 372" stroke="#8a4c54" stroke-width="1" fill="none" opacity="0.5"/>
-    <path d="M76 240 Q72 300 70 360" stroke="#f3d9da" stroke-width="2.5" fill="none" opacity="0.5"/>
-    <path d="M62 384 Q100 392 140 384" stroke="#e4b9bd" stroke-width="1.2" fill="none" opacity="0.6"/>
-
-    <!-- long cream gloves (arms down) -->
-    <path d="M76 190 Q60 220 56 260 L50 296 Q52 304 62 302 Q68 300 68 292 L72 262 Q78 230 86 206 Z" fill="url(#stoat_glove)"/>
-    <path d="M124 190 Q140 220 144 260 L150 296 Q148 304 138 302 Q132 300 132 292 L128 262 Q122 230 114 206 Z" fill="url(#stoat_glove)"/>
-    <path d="M51 290 Q60 296 68 292 M149 290 Q140 296 132 292" stroke="#8f8270" stroke-width="1.5" fill="none"/>
-    <path d="M62 236 Q60 262 58 280 M138 236 Q140 262 142 280" stroke="#a89b84" stroke-width="1.2" fill="none"/>
+    <!-- slinky satin gown; near hip higher, the free knee bulges the cloth forward -->
+    <path d="M80 184 Q92 178 106 182 Q118 178 128 184 L134 216 Q136 256 144 298 Q148 316 152 340 Q156 366 156 392 Q104 399 54 392 Q58 350 62 300 Q68 256 74 216 Z" fill="url(#stoat_gown)"/>
+    <path d="M86 230 Q82 292 84 380 M120 230 Q124 290 122 378" stroke="#8a4c54" stroke-width="1.4" fill="none" opacity="0.7"/>
+    <path d="M100 246 Q96 300 98 386" stroke="#a45f68" stroke-width="1.2" fill="none" opacity="0.6"/>
+    <path d="M110 320 Q130 332 134 360 Q136 372 132 384" stroke="#8a4c54" stroke-width="1.4" fill="none" opacity="0.7"/>
+    <path d="M114 316 Q126 326 130 340" stroke="#f3d9da" stroke-width="2" fill="none" opacity="0.45"/>
+    <path d="M78 240 Q74 300 72 360" stroke="#f3d9da" stroke-width="2.5" fill="none" opacity="0.5"/>
+    <path d="M62 386 Q106 394 154 386" stroke="#e4b9bd" stroke-width="1.2" fill="none" opacity="0.6"/>
 
     <!-- neck -->
-    <path d="M92 150 L92 178 Q100 184 108 178 L108 150 Z" fill="url(#stoat_head)" stroke-width="2"/>
+    <path d="M96 150 L96 180 Q106 186 114 180 L114 150 Z" fill="url(#stoat_head)" stroke-width="2"/>
 
-    <!-- ears -->
-    <circle cx="72" cy="82" r="9" fill="#e4dac6"/>
-    <circle cx="72" cy="83" r="4.5" fill="#8a6f62" stroke-width="1.2"/>
-    <circle cx="128" cy="82" r="9" fill="#d6ccb6"/>
-    <circle cx="128" cy="83" r="4.5" fill="#7a5f52" stroke-width="1.2"/>
+    <!-- head group: tilted, features slid toward the turn -->
+    <g transform="rotate(-4 106 170)">
+    <circle cx="68" cy="84" r="10" fill="#e4dac6"/>
+    <circle cx="68" cy="85" r="5" fill="#8a6f62" stroke-width="1.2"/>
+    <circle cx="130" cy="82" r="8" fill="#d6ccb6"/>
+    <circle cx="130" cy="83" r="4" fill="#7a5f52" stroke-width="1.2"/>
 
-    <!-- head: narrow cream face with a brown crown and a pointed snout -->
-    <path d="M70 110 Q68 74 100 68 Q132 74 130 110 Q130 138 116 152 L106 166 Q100 172 94 166 L84 152 Q70 138 70 110 Z" fill="url(#stoat_head)"/>
-    <path d="M70 110 Q68 74 100 68 Q132 74 130 110 Q120 90 100 90 Q80 90 70 110 Z" fill="#6b5346" stroke-width="2"/>
-    <path d="M124 100 Q128 130 116 152 L106 166 Q112 150 116 130 Q120 112 124 100 Z" fill="#b9ad98" stroke="none"/>
-    <path d="M80 128 l-3 3 M84 140 l-3 3 M120 128 l3 3 M116 140 l3 3" stroke="#a39a8e" stroke-width="1.3" fill="none"/>
-
-    <!-- pale muzzle and nose (outside the faces) -->
+    <path d="M68 110 Q66 74 100 68 Q134 74 132 110 Q132 138 118 152 L108 166 Q102 172 96 166 L84 152 Q68 138 68 110 Z" fill="url(#stoat_head)"/>
+    <path d="M68 110 Q66 74 100 68 Q134 74 132 110 Q122 90 100 90 Q80 90 68 110 Z" fill="#6b5346" stroke-width="2"/>
+    <path d="M126 100 Q130 130 118 152 L108 166 Q114 150 118 130 Q122 112 126 100 Z" fill="#b9ad98" stroke="none"/>
+    <path d="M76 128 l-3 3 M82 140 l-3 3 M124 128 l3 3 M120 140 l3 3" stroke="#a39a8e" stroke-width="1.3" fill="none"/>
+    <g transform="translate(6 0)">
     <path d="M92 150 Q100 146 108 150 Q106 164 100 170 Q94 164 92 150 Z" fill="#efe6d4" stroke="none"/>
     <path d="M96 148 Q100 144 104 148 Q103 152 100 152 Q97 152 96 148 Z" fill="#1e1b18" stroke-width="1.5"/>
     <path d="M100 152 L100 156" stroke-width="1.2" fill="none"/>
 
-    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
     <g id="face_neutral">
-      <circle cx="86" cy="112" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
-      <circle cx="114" cy="112" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
-      <circle cx="86" cy="112.5" r="2.2" fill="#1e1b18" stroke="none"/>
-      <circle cx="114" cy="112.5" r="2.2" fill="#1e1b18" stroke="none"/>
+      <circle cx="86" cy="112" r="4.2" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="114" cy="112" r="3.8" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="87" cy="112.5" r="2.2" fill="#1e1b18" stroke="none"/>
+      <circle cx="115" cy="112.5" r="2" fill="#1e1b18" stroke="none"/>
       <path d="M80 103 L92 103 M108 103 L120 103" stroke="#6b5346" stroke-width="1.8" fill="none"/>
       <path d="M96 160 L104 160" stroke-width="1.4" fill="none"/>
     </g>
     <g id="face_sad">
-      <circle cx="86" cy="113" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
-      <circle cx="114" cy="113" r="4" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
-      <circle cx="86" cy="114" r="2.2" fill="#1e1b18" stroke="none"/>
-      <circle cx="114" cy="114" r="2.2" fill="#1e1b18" stroke="none"/>
-      <path d="M81.5 111 Q86 107 90.5 111 Z M109.5 111 Q114 107 118.5 111 Z" fill="#6b5346" stroke="none"/>
+      <circle cx="86" cy="113" r="4.2" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="114" cy="113" r="3.8" fill="#f7f1e3" stroke="#6b5346" stroke-width="1"/>
+      <circle cx="87" cy="114" r="2.2" fill="#1e1b18" stroke="none"/>
+      <circle cx="115" cy="114" r="2" fill="#1e1b18" stroke="none"/>
+      <path d="M81.5 111 Q86 107 90.5 111 Z M110 111 Q114 107 118 111 Z" fill="#6b5346" stroke="none"/>
       <path d="M80 106 L92 100 M108 100 L120 106" stroke="#6b5346" stroke-width="1.8" fill="none"/>
       <path d="M96 163 Q100 159 104 163" stroke-width="1.4" fill="none"/>
       <path d="M86 118 Q85 124 86 127" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
     </g>
     <g id="face_scared">
-      <circle cx="86" cy="112" r="6" fill="#f7f1e3" stroke="#1e1b18" stroke-width="1"/>
-      <circle cx="114" cy="112" r="6" fill="#f7f1e3" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="86" cy="112" r="6.2" fill="#f7f1e3" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="114" cy="112" r="5.6" fill="#f7f1e3" stroke="#1e1b18" stroke-width="1"/>
       <circle cx="86" cy="112" r="1.8" fill="#1e1b18" stroke="none"/>
-      <circle cx="114" cy="112" r="1.8" fill="#1e1b18" stroke="none"/>
+      <circle cx="114" cy="112" r="1.7" fill="#1e1b18" stroke="none"/>
       <path d="M79 100 Q86 93 93 100 M107 100 Q114 93 121 100" stroke="#6b5346" stroke-width="1.8" fill="none"/>
       <ellipse cx="100" cy="161" rx="3" ry="3.6" fill="#2a1c1f" stroke-width="1.4"/>
     </g>
@@ -97,18 +89,39 @@
       <path d="M93 157 Q100 170 107 157 Z" fill="#2a1c1f" stroke-width="1.6"/>
       <path d="M97 164 Q100 168 103 164" fill="#8f4a4c" stroke="none"/>
     </g>
+    </g>
+    </g>
 
     <!-- gown neckline brooch (rose) -->
-    <circle cx="100" cy="196" r="5" fill="#8f4a4c" stroke-width="1.5"/>
-    <path d="M97 195 Q100 192 103 195 M97 198 Q100 201 103 198" stroke="#6e2f35" stroke-width="1" fill="none"/>
+    <circle cx="106" cy="198" r="5" fill="#8f4a4c" stroke-width="1.5"/>
+    <path d="M103 197 Q106 194 109 197 M103 200 Q106 203 109 200" stroke="#6e2f35" stroke-width="1" fill="none"/>
 
-    <!-- fur-trimmed wrap: dark velvet panels with cream fur edges -->
-    <path d="M82 182 Q92 188 96 210 L100 300 Q90 304 84 296 Q80 260 80 216 Q80 196 82 182 Z" fill="url(#stoat_wrap)"/>
-    <path d="M118 182 Q108 188 104 210 L100 300 Q110 304 116 296 Q120 260 120 216 Q120 196 118 182 Z" fill="url(#stoat_wrap)"/>
-    <path d="M80 182 Q90 188 96 210" stroke="#e8dfcc" stroke-width="6" fill="none"/>
-    <path d="M120 182 Q110 188 104 210" stroke="#e8dfcc" stroke-width="6" fill="none"/>
-    <path d="M82 296 Q92 304 100 300" stroke="#e8dfcc" stroke-width="7" fill="none"/>
-    <path d="M118 296 Q108 304 100 300" stroke="#e8dfcc" stroke-width="7" fill="none"/>
-    <path d="M80 204 l-4 4 M80 214 l-4 4 M80 224 l-4 4 M82 236 l-4 4 M88 298 l-2 6 M94 303 l-1 6 M100 303 l0 6 M120 204 l4 4 M120 214 l4 4 M120 224 l4 4 M118 236 l4 4 M112 298 l2 6 M106 303 l1 6" stroke="#cfc4ae" stroke-width="1.3" fill="none"/>
+    <!-- fur-trimmed wrap: dark velvet panels with cream fur edges (front centre x 106) -->
+    <path d="M86 184 Q96 190 102 212 L106 300 Q96 304 90 296 Q86 260 86 218 Q86 198 86 184 Z" fill="url(#stoat_wrap)"/>
+    <path d="M124 184 Q114 190 110 212 L106 300 Q116 304 122 296 Q126 260 126 218 Q126 198 124 184 Z" fill="url(#stoat_wrap)"/>
+    <path d="M84 184 Q96 190 102 212" stroke="#e8dfcc" stroke-width="6" fill="none"/>
+    <path d="M126 184 Q116 190 110 212" stroke="#e8dfcc" stroke-width="6" fill="none"/>
+    <path d="M88 296 Q98 304 106 300" stroke="#e8dfcc" stroke-width="7" fill="none"/>
+    <path d="M124 296 Q114 304 106 300" stroke="#e8dfcc" stroke-width="7" fill="none"/>
+    <path d="M84 206 l-4 4 M84 216 l-4 4 M86 228 l-4 4 M126 206 l4 4 M126 216 l4 4 M124 228 l4 4 M94 298 l-2 6 M100 303 l-1 6 M106 303 l0 6 M118 298 l2 6 M112 303 l1 6" stroke="#cfc4ae" stroke-width="1.3" fill="none"/>
+
+    <!-- far arm: upper arm out, elbow bent, glove holds the clutch at the hip -->
+    <path d="M126 188 Q154 210 156 252 Q154 270 138 278 L124 264 Q138 256 140 246 Q138 224 120 206 Z" fill="url(#stoat_glove)"/>
+    <path d="M148 232 Q150 244 148 252" stroke="#a89b84" stroke-width="1.2" fill="none"/>
+    <path d="M98 282 L128 274 L132 294 L102 302 Z" fill="#c9b98f" stroke-width="2.2"/>
+    <path d="M100 284 L127 277" stroke="#efe6d4" stroke-width="1.2" fill="none"/>
+    <circle cx="116" cy="278" r="2.4" fill="#b08d57" stroke-width="1"/>
+    <path d="M118 276 Q118 266 128 266 Q140 268 140 278 Q138 288 128 288 Q118 286 118 276 Z" fill="url(#stoat_glove)"/>
+    <path d="M122 272 L128 273 M122 277 L128 278 M123 282 L128 283" stroke="#8f8270" stroke-width="1.2"/>
+    <path d="M130 266 Q138 262 146 266" stroke="#8f8270" stroke-width="1.2" fill="none"/>
+
+    <!-- near arm: elbow out, forearm up, gloved hand at the collarbone -->
+    <path d="M78 190 Q46 206 38 252 L58 264 Q60 230 82 210 Z" fill="url(#stoat_glove)"/>
+    <path d="M44 232 Q50 238 56 234 M42 246 Q48 250 54 246" stroke="#a89b84" stroke-width="1.2" fill="none"/>
+    <path d="M38 252 Q40 274 58 272 L92 230 L76 212 Z" fill="url(#stoat_glove)"/>
+    <path d="M52 260 Q58 264 64 260 M62 250 Q68 252 72 248" stroke="#a89b84" stroke-width="1.2" fill="none"/>
+    <path d="M80 212 Q80 198 94 198 Q108 200 106 214 Q102 226 90 226 Q80 224 80 212 Z" fill="url(#stoat_glove)"/>
+    <path d="M96 202 L100 208 M91 202 L95 209 M86 204 L90 210" stroke="#8f8270" stroke-width="1.2" fill="none"/>
+    <path d="M82 222 Q90 228 98 224" stroke="#8f8270" stroke-width="1.5" fill="none"/>
   </g>
 </svg>

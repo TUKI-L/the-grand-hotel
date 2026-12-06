@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
-  <!-- Sheep in a beaded dusty-blue evening dress, neutral. Canvas 200x420, feet at the bottom centre (100, 400).
-       Cream wool head with a scalloped outline, dark face, long cream gloves, clutch bag. Light from the upper left. -->
+  <!-- Sheep in a beaded dusty-blue evening dress, v2 standing: 3/4 turn to the viewer's right, weight on the near foot,
+       near arm bent holding the clutch at the waist, far glove raised to the collar, head tilted. Front centre x 106. -->
   <defs>
     <linearGradient id="sheep_wool" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#f1e9d8"/><stop offset="0.6" stop-color="#ddd3bd"/><stop offset="1" stop-color="#c4b9a2"/>
@@ -16,20 +16,20 @@
     </linearGradient>
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <!-- shadow on the floor, falling to the right -->
-    <ellipse cx="110" cy="405" rx="62" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="114" cy="403" rx="54" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
-    <!-- shoes under the hem -->
-    <path d="M68 390 Q68 384 82 384 L96 386 Q100 392 98 400 L70 401 Q68 397 68 390 Z" fill="#232c3a"/>
-    <path d="M132 390 Q132 384 118 384 L104 386 Q100 392 102 400 L130 401 Q132 397 132 390 Z" fill="#1a222d"/>
-    <path d="M74 391 Q82 389 90 390" stroke="#7d8a9a" stroke-width="1.6" fill="none"/>
-    <path d="M120 390 Q126 389 128 391" stroke="#56606d" stroke-width="1.6" fill="none"/>
+    <!-- shoes under the hem: near foot flat, far foot turned out and a little forward -->
+    <path d="M70 390 Q70 384 82 384 L98 386 Q106 392 104 401 L72 402 Q70 398 70 390 Z" fill="#232c3a"/>
+    <path d="M118 392 Q118 386 130 386 L144 388 Q156 394 158 405 Q158 408 152 408 L122 407 Q118 404 118 392 Z" fill="#1a222d"/>
+    <path d="M76 391 Q84 389 94 390" stroke="#7d8a9a" stroke-width="1.6" fill="none"/>
+    <path d="M128 393 Q136 391 146 394" stroke="#56606d" stroke-width="1.6" fill="none"/>
 
-    <!-- evening dress: dusty blue, fitted bodice, flared skirt -->
-    <path d="M74 166 Q100 158 126 166 L132 188 Q134 220 124 248 Q132 300 146 388 Q120 396 100 396 Q80 396 54 388 Q68 300 76 248 Q66 220 68 188 Z" fill="url(#sheep_dress)"/>
-    <path d="M84 262 Q80 320 72 384 M116 262 Q120 320 128 384 M100 286 Q98 330 100 392" stroke="#4a5d70" stroke-width="1.4" fill="none"/>
-    <path d="M74 244 Q100 252 126 244 L128 254 Q100 262 72 254 Z" fill="#3f5566" stroke-width="2"/>
-    <path d="M100 254 L100 262" stroke="#9fb3c4" stroke-width="1.5"/>
+    <!-- evening dress: near hip higher, skirt swings a little toward the far foot -->
+    <path d="M76 170 Q104 160 130 168 L136 190 Q138 222 128 248 Q138 300 154 390 Q128 400 106 396 Q82 394 56 386 Q70 300 78 248 Q68 222 70 192 Z" fill="url(#sheep_dress)"/>
+    <path d="M86 262 Q82 320 74 382 M122 262 Q126 320 134 384 M106 286 Q104 330 106 394" stroke="#4a5d70" stroke-width="1.4" fill="none"/>
+    <path d="M78 246 Q106 256 130 246 L132 256 Q106 266 76 256 Z" fill="#3f5566" stroke-width="2"/>
+    <path d="M106 256 L106 264" stroke="#9fb3c4" stroke-width="1.5"/>
+    <g transform="translate(5 0)">
     <g stroke="none">
     <circle cx="84" cy="180" r="1.7" fill="#eef4f8" stroke="#3f5566" stroke-width="0.6"/>
     <circle cx="92" cy="180" r="1.7" fill="#eef4f8" stroke="#3f5566" stroke-width="0.6"/>
@@ -81,33 +81,42 @@
     <circle cx="139" cy="380" r="1.8" fill="#eef4f8" stroke="#3f5566" stroke-width="0.6"/>
     </g>
     <path d="M56 378 Q100 388 144 378" stroke="#3f5566" stroke-width="1.5" fill="none"/>
+    </g>
 
-    <!-- arms in long cream gloves, cuffs at the top -->
-    <path d="M68 180 Q52 222 52 268 L50 292 Q50 304 62 304 Q72 302 72 290 L76 240 Q80 206 86 184 Z" fill="url(#sheep_glove)"/>
-    <path d="M56 214 Q68 220 82 212" stroke="#a89d86" stroke-width="1.5" fill="none"/>
-    <path d="M56 256 Q64 260 72 256 M54 276 Q62 280 70 276" stroke="#a89d86" stroke-width="1.2" fill="none"/>
-    <path d="M132 180 Q148 222 150 266 L152 292 Q152 304 140 304 Q130 302 130 290 L124 240 Q120 206 114 184 Z" fill="url(#sheep_glove)"/>
-    <path d="M144 214 Q132 220 118 212" stroke="#a89d86" stroke-width="1.5" fill="none"/>
-    <path d="M144 256 Q136 260 128 256 M146 276 Q138 280 130 276" stroke="#a89d86" stroke-width="1.2" fill="none"/>
-    <!-- clutch bag held in the right hand -->
-    <path d="M124 292 L168 292 L166 320 L126 320 Z" fill="#6b4f63" stroke-width="2"/>
-    <path d="M126 294 L166 294" stroke="#8a6b80" stroke-width="1.5"/>
-    <circle cx="146" cy="296" r="2.8" fill="#b08d57" stroke-width="1.2"/>
+    <!-- near arm: bent, forearm across the waist, glove holding the clutch -->
+    <path d="M72 184 Q44 220 44 258 Q48 282 84 292 L96 276 Q70 268 68 254 Q72 222 88 190 Z" fill="url(#sheep_glove)"/>
+    <path d="M52 214 Q66 222 84 214" stroke="#a89d86" stroke-width="1.5" fill="none"/>
+    <path d="M50 250 Q58 256 68 250 M54 270 Q62 276 72 270" stroke="#a89d86" stroke-width="1.2" fill="none"/>
+    <path d="M92 282 L136 270 L140 298 L96 308 Z" fill="#6b4f63" stroke-width="2"/>
+    <path d="M94 286 L136 274" stroke="#8a6b80" stroke-width="1.5"/>
+    <circle cx="116" cy="284" r="2.8" fill="#b08d57" stroke-width="1.2"/>
+    <path d="M80 282 Q80 270 92 270 Q104 272 102 284 Q100 296 88 296 Q78 294 80 282 Z" fill="url(#sheep_glove)"/>
+    <path d="M96 276 L102 280 M96 282 L102 286" stroke="#a89d86" stroke-width="1.2"/>
 
     <!-- neck, dark -->
+    <g transform="translate(4 0)">
     <path d="M86 98 Q90 96 110 96 Q114 96 116 102 L118 170 L82 170 L84 102 Z" fill="#3a322e"/>
     <!-- wool ruff at the neck -->
     <path d="M72 158 Q100 146 128 158 Q132 172 114 178 Q100 172 86 178 Q68 172 72 158 Z" fill="url(#sheep_wool)" stroke-width="2"/>
     <path d="M84 166 q3 -2 5 1 M104 170 q3 -2 5 1 M96 168 q2 -2 4 0" stroke="#b5aa93" stroke-width="1.2" fill="none"/>
+    </g>
 
+    <!-- far arm: elbow out, forearm up, glove at the collar -->
+    <path d="M132 186 Q164 206 162 252 Q154 264 144 254 Q138 234 122 218 L128 202 Q142 216 146 232 Q146 214 126 194 Z" fill="url(#sheep_glove)"/>
+    <path d="M150 214 Q142 218 134 214 M154 238 Q148 242 142 238" stroke="#a89d86" stroke-width="1.3" fill="none"/>
+    <path d="M114 214 Q112 202 122 198 Q134 198 134 210 Q132 220 122 222 Q114 222 114 214 Z" fill="#ece5d2"/>
+    <path d="M116 204 L122 208 M118 212 L124 213" stroke="#a89d86" stroke-width="1.2"/>
+
+    <!-- head group: tilted, turned to the viewer's right -->
+    <g transform="rotate(5 104 108)">
     <!-- ears, dark, poking out from the wool -->
     <path d="M66 66 Q48 58 50 74 Q52 84 68 82 Z" fill="#3a322e" stroke-width="2.2"/>
-    <path d="M134 66 Q152 58 150 74 Q148 84 132 82 Z" fill="#2e2824" stroke-width="2.2"/>
-
+    <path d="M130 68 Q146 62 145 76 Q143 84 130 82 Z" fill="#2e2824" stroke-width="2.2"/>
     <!-- head: cream wool with a scalloped outline -->
     <path d="M100.0 30.0 A9 9 0 0 1 115.3 32.9 A9 9 0 0 1 128.3 41.1 A9 9 0 0 1 137.0 53.5 A9 9 0 0 1 140.0 68.0 A9 9 0 0 1 137.0 82.5 A9 9 0 0 1 128.3 94.9 A9 9 0 0 1 115.3 103.1 A9 9 0 0 1 100.0 106.0 A9 9 0 0 1 84.7 103.1 A9 9 0 0 1 71.7 94.9 A9 9 0 0 1 63.0 82.5 A9 9 0 0 1 60.0 68.0 A9 9 0 0 1 63.0 53.5 A9 9 0 0 1 71.7 41.1 A9 9 0 0 1 84.7 32.9 A9 9 0 0 1 100.0 30.0 Z" fill="url(#sheep_wool)" stroke-width="2.5"/>
     <path d="M74 44 q4 -4 8 0 M90 36 q4 -4 8 0 M106 36 q4 -4 8 0 M122 44 q4 -4 8 0 M66 60 q4 -4 8 0 M130 60 q4 -4 8 0 M70 84 q4 -4 8 0 M122 84 q4 -4 8 0" stroke="#b5aa93" stroke-width="1.4" fill="none"/>
     <path d="M82 96 q4 -3 8 0 M110 96 q4 -3 8 0" stroke="#b5aa93" stroke-width="1.3" fill="none"/>
+    <g transform="translate(6 0)">
     <!-- dark face -->
     <ellipse cx="100" cy="80" rx="22" ry="25" fill="url(#sheep_face)" stroke-width="2"/>
     <path d="M86 58 q4 -2 8 0 M106 58 q4 -2 8 0" stroke="#5e5249" stroke-width="1.2" fill="none"/>
@@ -125,6 +134,8 @@
       <path d="M82 70 L94 66 M106 66 L118 70" stroke="#2a2420" stroke-width="1.8" fill="none"/>
       <path d="M95 103 Q100 99 105 103" stroke="#e6e0c8" stroke-width="1.6" fill="none"/>
       <path d="M92 80 Q91 84 92 87" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+    </g>
     </g>
   </g>
 </svg>

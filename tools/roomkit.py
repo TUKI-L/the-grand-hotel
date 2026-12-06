@@ -60,33 +60,41 @@ class Room:
         self.spots = {}
         self.front_parts = []
         self._back_parts = None
+        self.tag = None    # depth given to raw svg parts (inherits the last solid drawn)
+        self.ztags = []    # parallel to parts: depth per part
 
     # ----- front layer: furniture drawn OVER the guests (saved as <room>_front.svg) -----
     def front(self):
         """Everything drawn after this goes on the front layer, until back()."""
-        if self._back_parts is None:
-            self._back_parts, self.parts = self.parts, self.front_parts
+        pass   # replaced by per-guest occluders (tools/layers + guests.py); kept so old scripts still run
 
     def back(self):
-        if self._back_parts is not None:
-            self.parts, self._back_parts = self._back_parts, None
+        pass
 
     # ----- raw svg -----
-    def raw(self, s):
+    def raw(self, s, z="inherit"):
         self.parts.append(s)
+        self.ztags.append(self.tag if z == "inherit" else z)
 
-    def poly(self, points, fill, stroke=C["ink"], sw=2.0, op=1.0, extra=""):
+    def poly(self, points, fill, stroke=C["ink"], sw=2.0, op=1.0, extra="", z="inherit"):
         o = ' opacity="%.2f"' % op if op < 1 else ""
         st = ' stroke="%s" stroke-width="%.1f" stroke-linejoin="round"' % (stroke, sw) if stroke else ""
-        self.parts.append('<polygon points="%s" fill="%s"%s%s %s/>' % (pts(points), fill, st, o, extra))
+        self.raw('<polygon points="%s" fill="%s"%s%s %s/>' % (pts(points), fill, st, o, extra), z)
 
     def quad3(self, a, b, c, d, fill, **kw):
-        self.poly([P(*a), P(*b), P(*c), P(*d)], fill, **kw)
+        q = (a, b, c, d)
+        xs = [p[0] for p in q]; ys = [p[1] for p in q]
+        if max(ys) < 0.01 or min(ys) > 4.4 or (max(xs) - min(xs) < 0.001 and abs(xs[0]) >= 2.9):
+            z = None      # floor, ceiling, side walls: never in front of a guest
+        else:
+            z = sum(p[2] for p in q) / 4
+            self.tag = z
+        self.poly([P(*a), P(*b), P(*c), P(*d)], fill, z=z, **kw)
 
     def line3(self, a, b, color=C["ink"], sw=2.0, op=1.0):
         (x1, y1), (x2, y2) = P(*a), P(*b)
-        self.parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" opacity="%.2f" stroke-linecap="round"/>'
-                          % (x1, y1, x2, y2, color, sw, op))
+        self.raw('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" opacity="%.2f" stroke-linecap="round"/>'
+                          % (x1, y1, x2, y2, color, sw, op), (a[2] + b[2]) / 2 if max(a[1], b[1]) > 0.01 else None)
 
     # ----- planes -----
     def wall_rect(self, x0, x1, y0, y1, fill, z=0.0, **kw):
@@ -128,8 +136,8 @@ class Room:
         (sx, sy) = P(x, y, z)
         k = F / (CAM_Z - z)
         st = ' stroke="%s" stroke-width="%.1f"' % (stroke, sw) if stroke else ""
-        self.parts.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"%s opacity="%.2f"/>'
-                          % (sx, sy, rx * k, ry * k, fill, st, op))
+        self.raw('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"%s opacity="%.2f"/>'
+                          % (sx, sy, rx * k, ry * k, fill, st, op), z if z > 0.01 else None)
 
     # ----- click areas -----
     def spot(self, name, *world_points):
@@ -340,6 +348,7 @@ def wall_lamp(r, x, y, z=0.0):
 
 def glow(r, x, y, z, rx=300, ry=230, cold=False):
     sx, sy = P(x, y, z)
+    r.tag = None
     r.raw('<ellipse cx="%.1f" cy="%.1f" rx="%d" ry="%d" fill="url(#%s)"/>' % (sx, sy, rx, ry, "coldglow" if cold else "glow"))
 
 
@@ -347,9 +356,12 @@ def finish(r, path):
     """Vignette, then save. Also writes the click rects next to the svg as .rects.json."""
     import json
     r.back()
-    r.raw('<rect width="1280" height="720" fill="url(#vig)"/>')
+    r.raw('<rect width="1280" height="720" fill="url(#vig)"/>', None)
     r.save(path)
-    import os
+    lay = os.path.join(os.path.dirname(os.path.abspath(__file__)), "layers")
+    os.makedirs(lay, exist_ok=True)
+    with open(os.path.join(lay, os.path.basename(path).replace(".svg", ".json")), "w", encoding="utf-8") as f:
+        json.dump({"defs": r.defs, "parts": [[z, p] for z, p in zip(r.ztags, r.parts) if z is not None]}, f)
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rects")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, os.path.basename(path).replace(".svg", ".json")), "w", encoding="utf-8") as f:

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Basset hound, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
+       White tie and tails. Light comes from the upper left. Accent: brass. -->
+  <defs>
+    <linearGradient id="hound_coat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3a353a"/><stop offset="0.5" stop-color="#26222a"/><stop offset="1" stop-color="#151314"/>
+    </linearGradient>
+    <linearGradient id="hound_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#c49c68"/><stop offset="0.5" stop-color="#a67f52"/><stop offset="1" stop-color="#7a5a3a"/>
+    </linearGradient>
+    <linearGradient id="hound_muzzle" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#e9d9b8"/><stop offset="0.6" stop-color="#d4bd96"/><stop offset="1" stop-color="#b59a72"/>
+    </linearGradient>
+    <linearGradient id="hound_ear" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#5a4130"/><stop offset="1" stop-color="#34251a"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shadow on the floor, falling to the right -->
+    <ellipse cx="114" cy="403" rx="62" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- tailcoat tails (behind) -->
+    <path d="M52 286 L38 350 L58 343 L72 326 Z" fill="#26222a"/>
+    <path d="M146 290 L158 346 L142 340 L132 326 Z" fill="#151314"/>
+    <path d="M48 300 L43 340" stroke="#3a353a" stroke-width="1.5" fill="none"/>
+
+    <!-- free leg (far): knee bent forward and in, foot turned out -->
+    <path d="M102 302 L136 300 Q138 326 132 348 L146 396 L122 398 L108 352 Q103 330 102 302 Z" fill="#18151a"/>
+    <path d="M134 306 Q135 328 130 348 L143 392" stroke="#4a424b" stroke-width="2.5" fill="none"/>
+    <path d="M119 312 Q121 332 120 350 L132 392" stroke="#3a353a" stroke-width="1.2" fill="none"/>
+    <path d="M110 344 Q117 348 113 356 M130 342 Q124 348 129 356" stroke="#3a353a" stroke-width="1.2" fill="none"/>
+    <!-- standing leg (near): straight, foot under the body -->
+    <path d="M64 294 L100 300 Q100 350 100 394 L76 394 Q70 346 64 294 Z" fill="#1f1b1f"/>
+    <path d="M67 300 Q72 346 78 390" stroke="#6a5f68" stroke-width="2.5" fill="none"/>
+    <path d="M85 306 Q87 350 88 390" stroke="#3a353a" stroke-width="1.2" fill="none"/>
+    <path d="M98 360 Q92 366 98 372" stroke="#3a353a" stroke-width="1.2" fill="none"/>
+    <!-- patent shoes in 3/4, toes to the right -->
+    <path d="M70 397 Q70 388 81 388 L100 389 Q111 392 112 399 Q112 404 106 404 L75 404 Q70 403 70 397 Z" fill="#1e1b18"/>
+    <path d="M118 401 Q118 392 129 392 L145 392 Q157 395 159 402 Q159 407 153 407 L123 407 Q118 406 118 401 Z" fill="#1e1b18"/>
+    <path d="M77 394 Q86 391 96 392" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M128 397 Q137 395 146 396" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <!-- body: black tailcoat, 3/4 turn, near side wider, near hip higher -->
+    <path d="M48 198 Q48 180 70 175 L126 168 Q146 168 150 184 L156 298 Q104 318 52 294 Q58 268 51 240 Q44 220 48 198 Z" fill="url(#hound_coat)"/>
+    <path d="M58 214 Q57 250 62 286" stroke="#4a424b" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M146 210 Q150 256 144 298" stroke="#0e0c0d" stroke-width="2" fill="none" opacity="0.8"/>
+
+    <!-- white waistcoat with points and brass buttons (front centre x 106) -->
+    <path d="M92 206 L120 206 L124 282 L115 291 L106 281 L97 291 L88 282 Z" fill="#ece4d2"/>
+    <path d="M115 210 L119 280" stroke="#c4b9a2" stroke-width="2" fill="none"/>
+    <circle cx="106" cy="234" r="2.4" fill="#b08d57" stroke-width="1.2"/>
+    <circle cx="106" cy="254" r="2.4" fill="#b08d57" stroke-width="1.2"/>
+    <!-- shirt front -->
+    <path d="M93 172 L119 170 L118 210 L94 210 Z" fill="#f4ede0"/>
+    <path d="M100 174 L100 208 M112 173 L112 208" stroke="#d6cbb4" stroke-width="1.2" fill="none"/>
+    <circle cx="106" cy="194" r="2.2" fill="#c99a5c" stroke-width="1"/>
+    <!-- satin lapels: near wide, far foreshortened -->
+    <path d="M93 172 L70 181 L94 254 L96 206 Z" fill="#3a353a"/>
+    <path d="M119 170 L135 176 L118 250 L116 206 Z" fill="#26222a"/>
+    <path d="M76 188 L91 240" stroke="#6a6068" stroke-width="1.5" fill="none"/>
+    <path d="M130 184 L119 236" stroke="#4a424b" stroke-width="1.5" fill="none"/>
+    <path d="M80 198 l6 -2" stroke="#0e0c0d" stroke-width="1.5"/>
+    <!-- white bow tie -->
+    <path d="M106 178 L90 170 Q87 178 90 187 Z M106 178 L121 171 Q124 178 121 186 Z" fill="#f4ede0" stroke-width="2"/>
+    <path d="M93 174 L99 178 M118 174 L113 178" stroke="#c4b9a2" stroke-width="1.2"/>
+    <rect x="102" y="174" width="8" height="8" rx="2" fill="#f4ede0" stroke-width="1.5"/>
+    <!-- cream pocket square on the far lapel -->
+    <path d="M124 190 Q130 183 136 190 Q138 197 130 199 Q122 197 124 190 Z" fill="#ece4d2" stroke-width="2"/>
+    <path d="M127 190 Q130 187 134 190 M126 194 Q130 192 135 194" stroke="#c4b9a2" stroke-width="1.2" fill="none"/>
+    <!-- brass watch chain and fob -->
+    <path d="M92 232 Q100 246 114 234" fill="none" stroke="#b08d57" stroke-width="2.2"/>
+    <path d="M95 236 l2 1 M100 241 l2 1 M105 242 l2 0 M110 238 l2 -1" stroke="#d2b47a" stroke-width="1"/>
+    <circle cx="92" cy="232" r="2.8" fill="#b08d57" stroke-width="1.2"/>
+
+    <!-- far arm: elbow pushed out, paw in the trouser pocket -->
+    <path d="M140 184 Q176 196 186 248 Q178 276 150 302 L136 292 Q160 270 168 250 Q164 226 132 202 Z" fill="#1c181c"/>
+    <path d="M170 232 Q164 236 160 232 M174 248 Q168 252 164 248" stroke="#2a2428" stroke-width="1.5" fill="none"/>
+    <path d="M132 292 L142 284 L156 298 L146 307 Z" fill="#e4dac6" stroke-width="2"/>
+    <circle cx="144" cy="296" r="2" fill="#b08d57" stroke-width="1"/>
+    <path d="M122 312 Q138 302 160 308 L158 324 Q140 328 124 322 Z" fill="#18151a" stroke="none"/>
+    <path d="M122 312 Q138 302 160 308" stroke="#1e1b18" stroke-width="2.2" fill="none"/>
+    <path d="M132 318 Q142 321 152 317" stroke="#3a353a" stroke-width="1.2" fill="none"/>
+    <!-- near arm: folded across the belly, big paw gripping the far side -->
+    <path d="M66 182 Q30 202 32 258 Q38 288 66 288 L114 282 L110 262 L76 262 Q64 258 64 246 Q66 224 86 208 Z" fill="#2e292e"/>
+    <path d="M38 232 Q44 236 50 232 M36 246 Q42 250 48 246" stroke="#4a424b" stroke-width="1.5" fill="none"/>
+    <path d="M70 276 Q86 280 102 276" stroke="#4a424b" stroke-width="1.5" fill="none"/>
+    <path d="M104 260 L118 260 L120 284 L108 286 Z" fill="#f4ede0" stroke-width="2"/>
+    <circle cx="112" cy="272" r="2.2" fill="#c99a5c" stroke-width="1"/>
+    <path d="M118 262 Q138 256 146 270 Q146 290 126 290 Q116 282 118 262 Z" fill="#a67f52"/>
+    <path d="M140 278 L147 281 M138 284 L144 288 M132 289 L136 294" stroke="#e8dcc4" stroke-width="1.6"/>
+
+    <g transform="rotate(-5 106 170)">
+    <!-- long drooping ears (behind the head): far ear set in -->
+    <path d="M72 80 Q52 84 50 124 Q48 170 62 186 Q74 190 78 170 Q80 130 84 96 Z" fill="url(#hound_ear)"/>
+    <path d="M126 80 Q142 84 143 124 Q144 168 134 184 Q124 188 121 170 Q119 130 116 96 Z" fill="url(#hound_ear)"/>
+    <path d="M66 100 Q62 130 64 160" stroke="#7a5a3a" stroke-width="1.4" fill="none"/>
+    <path d="M130 100 Q134 130 132 158" stroke="#2a1d14" stroke-width="1.4" fill="none"/>
+
+    <!-- head: broad skull with heavy folds -->
+    <path d="M62 100 Q60 66 100 64 Q140 66 138 100 Q136 126 120 136 L112 150 Q100 156 88 150 L80 136 Q64 126 62 100 Z" fill="url(#hound_fur)"/>
+    <!-- jowls hanging down either side of the muzzle -->
+    <path d="M86 150 Q70 158 74 178 Q84 188 96 176 Z" fill="#8a6a46" stroke-width="2.5"/>
+    <path d="M114 150 Q130 158 126 178 Q116 188 104 176 Z" fill="#7a5a3a" stroke-width="2.5"/>
+    <g transform="translate(6 0)">
+    <!-- forehead folds and fur strokes -->
+    <path d="M78 84 Q100 78 122 84 M80 92 Q100 86 120 92" stroke="#6b4e32" stroke-width="1.6" fill="none"/>
+    <path d="M100 70 L100 80 M96 74 L97 82 M104 74 L103 82" stroke="#d8bc92" stroke-width="1.2"/>
+    <!-- long muzzle, lighter -->
+    <path d="M84 124 Q100 116 116 124 L114 160 Q100 172 86 160 Z" fill="url(#hound_muzzle)"/>
+    <path d="M100 124 L100 160" stroke="#b59a72" stroke-width="1" fill="none" opacity="0.6"/>
+    <!-- large black nose -->
+    <path d="M88 150 Q100 140 112 150 Q110 162 100 163 Q90 162 88 150 Z" fill="#1e1b18" stroke-width="2"/>
+    <ellipse cx="96" cy="150" rx="3" ry="1.6" fill="#5a5049" stroke="none"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    </g>
+    </g>
+  </g>
+</svg>

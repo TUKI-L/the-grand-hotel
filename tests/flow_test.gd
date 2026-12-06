@@ -84,7 +84,7 @@ func _ready() -> void:
 			var to: String = d if d is String else d["to"]
 			check(not ArtRects.get_rect(id, to).is_empty(), "door rect %s -> %s" % [id, to])
 		for s in Rooms.DATA[id].get("spots", []):
-			check(not ArtRects.get_rect(id, s["label"]).is_empty(), "spot rect %s: %s" % [id, s["label"]])
+			check(not ArtRects.get_rect(id, s["label"]).is_empty() or s.has("rect"), "spot rect %s: %s" % [id, s["label"]])
 
 	print("RESULT: %s (%d failures)" % ["PASS" if fails == 0 else "FAIL", fails])
 	if had_save:

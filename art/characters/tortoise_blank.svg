@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Old tortoise (Mrs Kowalska), v2 pose: 3/4 turn to the viewer's right, hunched forward over her cane,
+       far paw on the cane handle, near paw gathering the shawl hem at the waist, head forward and tilted. -->
+  <defs>
+    <linearGradient id="tortoise_shell" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7a7440"/><stop offset="0.5" stop-color="#5e5830"/><stop offset="1" stop-color="#3f3b22"/>
+    </linearGradient>
+    <linearGradient id="tortoise_dress" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3b3442"/><stop offset="0.55" stop-color="#2b2530"/><stop offset="1" stop-color="#1c1820"/>
+    </linearGradient>
+    <linearGradient id="tortoise_shawl" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#aac0a4"/><stop offset="0.5" stop-color="#8aa388"/><stop offset="1" stop-color="#5e7660"/>
+    </linearGradient>
+    <linearGradient id="tortoise_skin" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#a3ad93"/><stop offset="0.6" stop-color="#858f77"/><stop offset="1" stop-color="#5f6a54"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="116" cy="403" rx="56" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- shell, behind the body, humped higher because she stoops -->
+    <path d="M22 206 Q14 120 88 106 Q160 120 156 204 Q150 238 90 242 Q30 240 22 206 Z" fill="url(#tortoise_shell)"/>
+    <path d="M40 170 Q88 146 142 170" stroke="#2f2b18" stroke-width="1.6" fill="none"/>
+    <path d="M32 206 Q90 190 148 206" stroke="#2f2b18" stroke-width="1.6" fill="none"/>
+    <path d="M88 114 L80 156 L88 198 L98 156 Z" stroke="#2f2b18" stroke-width="1.4" fill="none"/>
+    <path d="M58 128 L46 166 M118 128 L132 166 M52 218 L64 232 M126 216 L114 232" stroke="#2f2b18" stroke-width="1.4" fill="none"/>
+    <path d="M48 124 Q68 112 84 116" stroke="#9a9260" stroke-width="1.2" fill="none" opacity="0.7"/>
+
+    <!-- dress: long, dark, creased; hem a little higher at the near side -->
+    <path d="M84 152 L124 152 Q138 160 142 186 L152 300 Q156 352 148 390 L56 390 Q50 352 56 300 L68 186 Q72 160 84 152 Z" fill="url(#tortoise_dress)"/>
+    <path d="M86 226 Q82 300 76 384 M112 236 Q118 310 122 384 M98 270 Q96 330 100 386" stroke="#3f3848" stroke-width="1.4" fill="none"/>
+    <path d="M60 300 Q58 340 62 384 M146 300 Q148 340 144 384" stroke="#141118" stroke-width="1.4" fill="none" opacity="0.7"/>
+    <path d="M56 384 Q102 392 148 384" stroke="#5a5560" stroke-width="2" fill="none"/>
+    <path d="M62 388 l3 -3 M70 390 l3 -3 M78 391 l3 -3 M126 391 l3 -3 M134 390 l3 -3 M142 388 l3 -3" stroke="#7a7480" stroke-width="1.2" fill="none"/>
+
+    <!-- shoes under the hem, both toes to the right; the far foot a little forward -->
+    <path d="M64 390 Q64 382 76 382 L96 384 Q104 388 104 396 Q104 402 98 402 L68 402 Q64 399 64 390 Z" fill="#1e1b18"/>
+    <path d="M112 394 Q112 386 124 386 L140 388 Q150 392 150 400 Q150 406 144 406 L116 406 Q112 402 112 394 Z" fill="#17140f"/>
+    <path d="M70 390 Q80 387 92 389" stroke="#a39a8e" stroke-width="1.6" fill="none"/>
+    <path d="M120 393 Q130 391 142 394" stroke="#6b6259" stroke-width="1.6" fill="none"/>
+
+    <!-- cane: planted out in front, crook handle -->
+    <path d="M158 300 L158 288 Q158 280 150 281" fill="none" stroke="#5b3f2a" stroke-width="5"/>
+    <path d="M158 300 L170 404" fill="none" stroke="#5b3f2a" stroke-width="4.5"/>
+    <path d="M159 322 L165 320 M163 352 L169 349" stroke="#7a5a3c" stroke-width="1.2"/>
+    <circle cx="170" cy="404" r="2.8" fill="#2a2420" stroke-width="1.2"/>
+
+    <!-- far arm: upper arm out, elbow bent, paw on the cane handle -->
+    <path d="M136 198 Q160 226 160 268 Q158 286 148 292 L136 282 Q144 264 140 244 Q138 224 124 212 Z" fill="#6f7a63"/>
+    <path d="M150 236 Q154 240 158 236 M150 256 Q154 260 158 256" stroke="#4a5441" stroke-width="1.2" fill="none"/>
+    <path d="M140 292 Q140 308 150 310 Q162 308 160 294 L154 286 Z" fill="#7d8770"/>
+    <path d="M146 298 l3 5 M151 299 l3 5 M155 297 l2 5" stroke="#4a5441" stroke-width="1.2" fill="none"/>
+
+    <!-- neck, stretched forward, creased -->
+    <path d="M88 100 Q82 130 82 156 L118 156 Q122 128 118 100 Z" fill="url(#tortoise_skin)"/>
+    <path d="M90 118 Q102 123 116 118 M88 130 Q102 135 118 130 M88 142 Q102 146 118 142" stroke="#4f5a46" stroke-width="1.2" fill="none"/>
+
+    <!-- head group: pushed forward and tilted down -->
+    <g transform="translate(6 20) rotate(8 100 104)">
+    <path d="M76 62 Q76 36 100 34 Q124 36 124 62 Q126 84 116 96 Q108 104 100 104 Q92 104 84 96 Q74 84 76 62 Z" fill="url(#tortoise_skin)"/>
+    <path d="M86 40 Q100 45 114 40 M84 46 Q100 51 116 46" stroke="#4f5a46" stroke-width="1.2" fill="none" opacity="0.8"/>
+    <path d="M80 70 q4 3 2 8 M120 70 q-4 3 -2 8 M82 84 q5 3 8 0 M118 84 q-5 3 -8 0" stroke="#4f5a46" stroke-width="1.3" fill="none"/>
+    <g transform="translate(4 0)">
+    <path d="M100 66 q-2 4 1 7" stroke="#4f5a46" stroke-width="1.2" fill="none"/>
+    <path d="M84 76 Q100 71 116 76 Q118 86 110 92 Q104 98 100 94 Q96 96 90 92 Q82 86 84 76 Z" fill="#8f9a80" stroke="#3f4a38" stroke-width="2"/>
+    <path d="M89 80 Q100 78 111 80" stroke="#5e6b55" stroke-width="1.3" fill="none"/>
+
+    </g>
+    </g>
+
+    <!-- sage knitted shawl over the shoulders, pulled forward by the hunch, fringe -->
+    <g transform="translate(4 0)">
+    <path d="M60 178 Q74 150 100 150 Q126 150 140 178 Q152 226 138 258 Q120 272 104 264 L100 250 L96 264 Q80 272 62 258 Q48 226 60 178 Z" fill="url(#tortoise_shawl)"/>
+    <path d="M70 186 l4 6 M80 186 l4 6 M90 186 l4 6 M110 186 l4 6 M120 186 l4 6 M130 186 l4 6" stroke="#5e7660" stroke-width="1.2" fill="none"/>
+    <path d="M68 204 l4 6 M78 204 l4 6 M88 204 l4 6 M112 204 l4 6 M122 204 l4 6 M132 204 l4 6" stroke="#5e7660" stroke-width="1.2" fill="none"/>
+    <path d="M64 224 l4 6 M74 224 l4 6 M84 224 l4 6 M116 224 l4 6 M126 224 l4 6 M136 224 l4 6" stroke="#5e7660" stroke-width="1.2" fill="none"/>
+    <path d="M60 242 l4 6 M70 242 l4 6 M80 242 l4 6 M120 242 l4 6 M130 242 l4 6" stroke="#5e7660" stroke-width="1.2" fill="none"/>
+    <path d="M100 150 L100 252" stroke="#5e7660" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M70 262 l-2 8 M76 264 l-2 8 M82 266 l-1 8 M118 266 l1 8 M124 264 l2 8 M130 262 l2 8" stroke="#6f8a70" stroke-width="1.4" fill="none"/>
+    </g>
+    <!-- brooch -->
+    <circle cx="108" cy="194" r="3" fill="#b08d57" stroke-width="1.2"/>
+
+    <!-- near arm: elbow out, forearm across the waist, paw gathering the shawl hem -->
+    <path d="M68 196 Q40 222 34 262 L52 272 Q54 240 78 214 Z" fill="url(#tortoise_skin)"/>
+    <path d="M44 238 Q50 242 54 238 M42 252 Q48 256 52 252" stroke="#4f5a46" stroke-width="1.2" fill="none"/>
+    <path d="M34 262 Q38 286 58 284 L92 274 L90 254 L58 254 Z" fill="url(#tortoise_skin)"/>
+    <path d="M46 272 Q54 276 62 272 M62 262 Q70 264 76 260" stroke="#4f5a46" stroke-width="1.2" fill="none"/>
+    <path d="M86 254 Q86 246 98 246 Q110 250 108 264 Q104 274 94 274 Q86 270 86 254 Z" fill="#8a9479"/>
+    <path d="M96 250 l3 5 M101 251 l3 5 M104 256 l2 5" stroke="#4f5a46" stroke-width="1.2" fill="none"/>
+  </g>
+</svg>

@@ -16,16 +16,16 @@
     <!-- shadow on the floor, falling to the right -->
     <ellipse cx="110" cy="405" rx="58" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
-    <!-- long thin neck (behind the bodice) -->
-    <path d="M94 204 Q90 150 96 118 Q102 84 94 64 L108 64 Q100 84 106 118 Q112 150 106 204 Z" fill="url(#heron_neck)" stroke-width="2.5"/>
-    <path d="M100 96 L100 104 M99 124 L100 132 M101 150 L102 158 M98 176 L98 184" stroke="#56646f" stroke-width="1.2" fill="none"/>
+    <!-- long thin neck, a gentle S-curve leaning right -->
+    <path d="M94 204 Q88 150 94 118 Q104 84 100 64 L116 62 Q108 86 108 118 Q112 150 106 204 Z" fill="url(#heron_neck)" stroke-width="2.5"/>
+    <path d="M100 96 L102 104 M99 124 L100 132 M101 150 L102 158 M98 176 L98 184" stroke="#56646f" stroke-width="1.2" fill="none"/>
 
-    <!-- long stilt legs, yellow-grey, with a knee bend -->
-    <path d="M89 330 L97 330 L93 362 L95 398 L87 398 L85 362 Z" fill="#b3ab84" stroke-width="2.5"/>
-    <path d="M111 330 L119 330 L115 362 L117 398 L109 398 L107 362 Z" fill="#9c9470" stroke-width="2.5"/>
-    <!-- splayed bird feet -->
-    <path d="M96 396 Q88 398 76 404 Q72 408 80 408 L100 404 Z" fill="#b3ab84" stroke-width="2"/>
-    <path d="M104 396 Q112 398 124 404 Q128 408 120 408 L100 404 Z" fill="#9c9470" stroke-width="2"/>
+    <!-- stilt legs: near leg carries the weight, far leg knee bent forward and out, bird feet turned right -->
+    <path d="M110 330 L120 330 L124 360 Q128 380 128 398 L120 398 Q118 378 112 362 Z" fill="#9c9470" stroke-width="2.5"/>
+    <path d="M122 396 Q132 396 144 402 Q150 408 142 409 L120 406 Z" fill="#9c9470" stroke-width="2"/>
+    <path d="M86 330 L96 330 L94 362 L96 398 L88 398 L86 362 Z" fill="#b3ab84" stroke-width="2.5"/>
+    <path d="M92 396 Q104 396 116 402 Q122 406 114 407 L90 404 Z" fill="#b3ab84" stroke-width="2"/>
+    <path d="M89 372 L93 372 M89 384 L93 384" stroke="#8c8460" stroke-width="1" fill="none"/>
 
     <!-- skirt: fringed 1920s evening dress, pleats and bead rows -->
     <path d="M72 252 L128 252 L148 334 Q100 344 52 334 Z" fill="url(#heron_dress)"/>
@@ -48,14 +48,18 @@
     <path d="M74 204 Q100 184 126 204 Q122 216 100 218 Q78 216 74 204 Z" fill="url(#heron_feather)" stroke-width="2"/>
     <path d="M80 207 l4 6 M88 209 l3 7 M100 211 l0 7 M112 209 l-3 7 M120 207 l-4 6" stroke="#4a5866" stroke-width="1.5" fill="none"/>
 
-    <!-- long arms with feathered sleeves and cream gloves -->
-    <path d="M76 204 L60 262 L68 264 L84 210 Z" fill="url(#heron_feather)" stroke-width="2"/>
-    <path d="M124 204 L140 262 L132 264 L116 210 Z" fill="#5d6d7d" stroke-width="2"/>
-    <path d="M62 240 L56 268 L70 270 L74 242 Z" fill="#e8dfcc" stroke-width="2"/>
-    <path d="M138 240 L144 268 L130 270 L126 242 Z" fill="#cfc5b1" stroke-width="2"/>
-    <path d="M64 248 L72 250 M59 256 L69 258 M140 248 L132 250 M141 256 L131 258" stroke="#b8ae9a" stroke-width="1.2" fill="none"/>
-    <path d="M56 268 Q62 276 70 270 M144 268 Q138 276 130 270" stroke="#b8ae9a" stroke-width="1.5" fill="none"/>
+    <!-- far arm: elbow out, forearm back to the hip, glove resting there -->
+    <path d="M122 206 Q150 226 156 266 L138 302 L122 292 L138 264 Q136 240 116 214 Z" fill="#5d6d7d" stroke-width="2"/>
+    <path d="M146 240 L140 246 M150 254 L143 258" stroke="#4a5866" stroke-width="1.4" fill="none"/>
+    <path d="M120 290 L138 298 Q143 308 132 311 Q119 307 120 290 Z" fill="#cfc5b1" stroke-width="2"/>
+    <path d="M126 304 L127 309 M131 306 L132 310" stroke="#b8ae9a" stroke-width="1.2"/>
+    <!-- near arm: elbow out, forearm raised, gloved fingertips at the feather collar -->
+    <path d="M78 206 Q52 230 48 264 Q50 271 58 270 L94 248 L90 232 L66 250 Q66 232 86 214 Z" fill="url(#heron_feather)" stroke-width="2"/>
+    <path d="M54 246 L62 250 M52 258 L60 260 M70 262 L78 254" stroke="#4a5866" stroke-width="1.4" fill="none"/>
+    <path d="M82 244 L92 252 L98 238 Q104 230 98 226 L90 226 Z" fill="#e8dfcc" stroke-width="2"/>
+    <path d="M94 232 L100 234 M92 238 L99 240" stroke="#b8ae9a" stroke-width="1.2"/>
 
+    <g transform="translate(8 0) rotate(6 100 64)">
     <!-- head: small, grey-blue feathers, long yellow-grey beak -->
     <!-- crest plumes behind the head -->
     <path d="M92 46 Q82 26 86 10 Q94 26 96 44 Z" fill="#5d6d7d" stroke-width="2"/>
@@ -81,6 +85,7 @@
       <circle cx="106.5" cy="54.5" r="1.9" fill="#1e1b18" stroke="none"/>
       <path d="M87 46 L97 46 M103 46 L113 46" stroke="#4a5866" stroke-width="1.6" fill="none"/>
       <path d="M112 58 Q128 59 146 62" stroke="#5a4f3a" stroke-width="1.4" fill="none"/>
+    </g>
     </g>
   </g>
 </svg>

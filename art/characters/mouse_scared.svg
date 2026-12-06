@@ -14,7 +14,7 @@
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <!-- shadow on the floor, falling to the right -->
-    <ellipse cx="108" cy="405" rx="72" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="112" cy="404" rx="68" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
     <!-- long thin tail, behind the gown, curling out to the right -->
     <path d="M160 372 Q194 378 190 346 Q186 322 200 316" fill="none" stroke="#1e1b18" stroke-width="6.5"/>
@@ -22,9 +22,11 @@
 
     <!-- ball gown: big skirt, rose silk with folds and a ruffled hem -->
     <path d="M72 236 Q100 244 128 236 Q164 300 178 396 Q100 408 22 396 Q36 300 72 236 Z" fill="url(#mouse_gown)"/>
+    <g transform="translate(5 0)">
     <path d="M86 256 Q80 320 62 388" stroke="#5a2a35" stroke-width="1.5" fill="none"/>
     <path d="M114 256 Q120 320 138 388" stroke="#7a404d" stroke-width="1.5" fill="none"/>
     <path d="M100 262 Q96 330 100 398" stroke="#b07784" stroke-width="1.5" fill="none" opacity="0.8"/>
+    </g>
     <path d="M40 372 Q60 382 80 372 M96 380 Q118 388 140 380 M156 368 Q166 380 176 376" stroke="#5a2a35" stroke-width="1.5" fill="none"/>
 
     <!-- neck -->
@@ -36,15 +38,6 @@
     <path d="M74 256 Q100 268 126 256 L128 266 Q100 278 72 266 Z" fill="#6e3340" stroke-width="2"/>
     <path d="M122 258 L134 248 L136 262 Z M122 264 L134 274 L136 262 Z" fill="#8f4a58" stroke-width="1.5"/>
 
-    <!-- small arms, grey fur, holding the skirt -->
-    <path d="M76 224 Q60 244 60 276 L70 280 Q76 252 86 236 Z" fill="#8c8a90"/>
-    <path d="M124 224 Q140 244 140 276 L130 280 Q124 252 114 236 Z" fill="#6a6870"/>
-    <!-- hands: pink-grey, with small fingers -->
-    <ellipse cx="64" cy="284" rx="7" ry="6" fill="#c4adb4" stroke-width="2"/>
-    <ellipse cx="136" cy="284" rx="7" ry="6" fill="#a8939a" stroke-width="2"/>
-    <path d="M60 288 L60 292 M64 289 L64 293 M68 288 L68 291" stroke="#d8c6cc" stroke-width="1.2"/>
-    <path d="M132 288 L132 292 M136 289 L136 293 M140 288 L140 291" stroke="#8a7480" stroke-width="1.2"/>
-
     <!-- pearl necklace -->
     <path d="M80 206 Q100 222 120 206" fill="none" stroke="#b8ae9a" stroke-width="1" />
     <circle cx="82" cy="208" r="2.4" fill="#efe6d4" stroke-width="1"/>
@@ -55,22 +48,38 @@
     <circle cx="112" cy="214" r="2.4" fill="#efe6d4" stroke-width="1"/>
     <circle cx="118" cy="208" r="2.4" fill="#efe6d4" stroke-width="1"/>
 
-    <!-- shoes peeking out under the hem -->
-    <ellipse cx="84" cy="400" rx="9" ry="4.5" fill="#1e1b18" stroke-width="1.5"/>
-    <ellipse cx="116" cy="400" rx="9" ry="4.5" fill="#1e1b18" stroke-width="1.5"/>
-    <path d="M78 398 Q84 396 90 398" stroke="#9a9288" stroke-width="1.5" fill="none"/>
-    <path d="M110 398 Q116 396 122 398" stroke="#9a9288" stroke-width="1.5" fill="none"/>
+    <!-- shoes peeking out under the hem: near foot under the body, far foot turned out and forward -->
+    <path d="M70 400 Q70 394 80 394 L96 395 Q103 399 99 405 L74 405 Q70 404 70 400 Z" fill="#1e1b18" stroke-width="1.8"/>
+    <path d="M112 404 Q112 397 122 397 L138 398 Q147 403 143 409 L116 409 Q112 408 112 404 Z" fill="#1e1b18" stroke-width="1.8"/>
+    <path d="M76 399 Q84 397 94 399" stroke="#9a9288" stroke-width="1.5" fill="none"/>
+    <path d="M118 402 Q127 400 138 402" stroke="#9a9288" stroke-width="1.5" fill="none"/>
 
-    <!-- big round ears, pink inside -->
+    <!-- lifted skirt fold at the near hip -->
+    <path d="M42 302 Q58 290 74 296 L72 306 Q56 312 42 308 Z" fill="#b07784" stroke-width="2"/>
+    <path d="M50 300 Q58 304 66 300" stroke="#7a404d" stroke-width="1.2" fill="none"/>
+    <!-- far arm: elbow out, forearm raised, fingertips at the pearls -->
+    <path d="M124 224 Q148 236 150 262 Q148 268 142 266 L108 244 L110 230 L130 250 Q132 236 118 230 Z" fill="#6a6870"/>
+    <path d="M142 246 L138 250 M146 256 L141 259" stroke="#4e4c54" stroke-width="1.2" fill="none"/>
+    <ellipse cx="104" cy="237" rx="8.5" ry="6" transform="rotate(-30 104 237)" fill="#a8939a" stroke-width="2"/>
+    <path d="M97 230 L95 226 M101 228 L100 224 M106 227 L106 223" stroke="#8a7480" stroke-width="1.4"/>
+    <!-- near arm: elbow out, hand gathering the skirt -->
+    <path d="M76 222 Q52 238 52 264 Q54 284 62 292 L72 286 Q66 276 68 266 Q70 250 88 236 Z" fill="#8c8a90"/>
+    <path d="M56 252 Q62 256 66 252" stroke="#6a6870" stroke-width="1.2" fill="none"/>
+    <ellipse cx="64" cy="296" rx="8" ry="6.5" fill="#c4adb4" stroke-width="2"/>
+    <path d="M58 300 L56 304 M63 302 L62 306 M68 301 L69 305" stroke="#d8c6cc" stroke-width="1.3"/>
+
+    <g transform="rotate(5 104 196)">
+    <!-- big round ears, pink inside (far ear smaller and set in) -->
     <circle cx="64" cy="128" r="24" fill="#8c8a90"/>
-    <circle cx="136" cy="128" r="24" fill="#6e6c74"/>
+    <circle cx="130" cy="128" r="20" fill="#6e6c74"/>
     <circle cx="64" cy="130" r="15" fill="#d9a0a6" stroke-width="1.5"/>
-    <circle cx="136" cy="130" r="15" fill="#b98089" stroke-width="1.5"/>
+    <circle cx="130" cy="130" r="12" fill="#b98089" stroke-width="1.5"/>
     <path d="M52 116 l-2 -4 M58 110 l-1 -4 M72 110 l1 -4" stroke="#5e5c64" stroke-width="1.3" fill="none"/>
 
     <!-- head: small rounded skull, pointed muzzle -->
     <path d="M62 150 Q62 118 100 118 Q138 118 138 150 Q140 180 118 196 Q100 204 82 196 Q60 180 62 150 Z" fill="url(#mouse_fur)"/>
     <path d="M70 130 l-3 4 M76 124 l-2 4 M124 124 l2 4 M130 130 l3 4" stroke="#5e5c64" stroke-width="1.3" fill="none"/>
+    <g transform="translate(5 0)">
     <!-- muzzle -->
     <ellipse cx="100" cy="182" rx="18" ry="11" fill="#d2ccd2" stroke-width="2"/>
     <path d="M86 180 Q90 190 98 193" stroke="#a8a2aa" stroke-width="1.2" fill="none"/>
@@ -86,6 +95,8 @@
       <circle cx="118" cy="156" r="1.8" fill="#1e1b18" stroke="none"/>
       <path d="M74 142 Q82 134 90 142 M110 142 Q118 134 126 142" stroke="#4a4850" stroke-width="2" fill="none"/>
       <ellipse cx="100" cy="190" rx="3.5" ry="4.5" fill="#2a2420" stroke-width="1.5"/>
+    </g>
+    </g>
     </g>
   </g>
 </svg>

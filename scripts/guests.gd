@@ -4,52 +4,52 @@ extends RefCounted
 
 const SPOTS := {
 	"dining_room": [
-		{"label": "Mrs Siobhan Gallagher", "sprite": "crow", "rect": [869, 291, 97, 204], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Gallagher doesn't lift her veil. 'I always dine in black. One gets used to it.'"}]},
-		{"label": "Herr Otto Brandt", "sprite": "pig_sit", "rect": [363, 296, 101, 213], "stages": [1, 2], "do": [{"do": "say", "text": "Herr Brandt raises his glass. 'Prost! The soup tonight, mein Freund. You must try the soup.'"}], "face": "laughing"},
-		{"label": "Mrs Halina Kowalska", "sprite": "tortoise", "rect": [435, 296, 101, 213], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Kowalska takes a long time to look up. 'Ah. You. You were younger yesterday.'"}]},
-		{"label": "Mrs Ingrid Halvorsen", "sprite": "sheep", "rect": [779, 296, 101, 213], "stages": [1, 2], "do": [{"do": "say", "text": "'From Bergen,' says Mrs Halvorsen. 'The fjords are cold, but the people are colder. Here it is warm. Too warm.'"}]},
-		{"label": "Mrs Leyla Demir", "sprite": "hedgehog", "rect": [992, 320, 121, 255], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Demir clutches her bag. 'Istanbul. I sat at the wrong table. All the tables look the same.'"}]},
+		{"label": "Mrs Siobhan Gallagher", "sprite": "crow", "rect": [877, 320, 83, 173], "stages": [1, 3], "do": [{"do": "say", "text": "Mrs Gallagher doesn't lift her veil. 'I always dine in black. One gets used to it.'"}], "occ": "res://art/rooms/occ/dining_room__crow.svg"},
+		{"label": "Herr Otto Brandt", "sprite": "pig_sit", "rect": [368, 316, 91, 192], "stages": [1, 4], "do": [{"do": "say", "text": "Herr Brandt raises his glass. 'Prost! The soup tonight, mein Freund. You must try the soup.'"}], "face": "laughing", "occ": "res://art/rooms/occ/dining_room__pig.svg"},
+		{"label": "Mrs Halina Kowalska", "sprite": "tortoise", "rect": [446, 337, 81, 170], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Kowalska takes a long time to look up. 'Ah. You. You were younger yesterday.'"}], "occ": "res://art/rooms/occ/dining_room__tortoise.svg"},
+		{"label": "Mrs Ingrid Halvorsen", "sprite": "sheep", "rect": [786, 320, 89, 187], "stages": [1, 4], "do": [{"do": "say", "text": "'From Bergen,' says Mrs Halvorsen. 'The fjords are cold, but the people are colder. Here it is warm. Too warm.'"}], "occ": "res://art/rooms/occ/dining_room__sheep.svg"},
+		{"label": "Mrs Leyla Demir", "sprite": "hedgehog", "rect": [1016, 418, 73, 153], "stages": [1, 4], "do": [{"do": "say", "text": "Mrs Demir clutches her bag. 'Istanbul. I sat at the wrong table. All the tables look the same.'"}], "occ": "res://art/rooms/occ/dining_room__hedgehog.svg"},
 	],
 	"music_room": [
-		{"label": "Miss Hare", "sprite": "hare", "rect": [696, 291, 97, 204], "stages": [1, 2], "do": [{"do": "say", "text": "Miss Hare taps her foot. 'Put a record on, darling. Something we can dance to.'"}]},
-		{"label": "Mrs Anjali Mehra", "sprite": "peacock", "rect": [293, 298, 103, 217], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Mehra opens her fan halfway. 'Bombay is lovely in December. Why did I come here in December?'"}]},
-		{"label": "Monsieur Lucien Fabre", "sprite": "cat", "rect": [899, 301, 106, 222], "stages": [1, 2], "do": [{"do": "say", "text": "Monsieur Fabre doesn't break character. He bows, and mimes a tear rolling down his cheek."}]},
+		{"label": "Miss Hare", "sprite": "hare", "rect": [703, 320, 83, 173], "stages": [1, 5], "do": [{"do": "say", "text": "Miss Hare taps her foot. 'Put a record on, darling. Something we can dance to.'"}], "occ": "res://art/rooms/occ/music_room__hare.svg"},
+		{"label": "Mrs Anjali Mehra", "sprite": "peacock", "rect": [298, 319, 93, 195], "stages": [1, 4], "do": [{"do": "say", "text": "Mrs Mehra opens her fan halfway. 'Bombay is lovely in December. Why did I come here in December?'"}], "occ": "res://art/rooms/occ/music_room__peacock.svg"},
+		{"label": "Monsieur Lucien Fabre", "sprite": "cat", "rect": [907, 333, 90, 189], "stages": [1, 5], "do": [{"do": "say", "text": "Monsieur Fabre doesn't break character. He bows, and mimes a tear rolling down his cheek."}], "occ": "res://art/rooms/occ/music_room__cat.svg"},
 	],
 	"lounge": [
-		{"label": "Madame Elena Popescu", "sprite": "stoat", "rect": [731, 292, 98, 206], "stages": [1, 2], "do": [{"do": "say", "text": "Madame Popescu smooths her wrap. 'In Bucharest we say: the clock in an old house runs backwards. Yours too, I think.'"}]},
-		{"label": "Count Aurelio Moretti", "sprite": "stag", "rect": [197, 324, 125, 263], "stages": [1, 2], "do": [{"do": "say", "text": "Count Moretti bows a little too low. 'Buonasera. Your lady, she is not with you tonight?'"}]},
-		{"label": "Mr László Horváth", "sprite": "wolf", "rect": [1037, 329, 129, 271], "stages": [1, 2], "do": [{"do": "say", "text": "Mr Horváth doesn't take his eyes off the door. 'Budapest. Business. Don't ask which business.'"}]},
-		{"label": "Mr Angus MacLeod", "sprite": "squirrel", "rect": [682, 339, 138, 289], "stages": [1, 2], "do": [{"do": "say", "text": "Mr MacLeod checks his watch twice. 'Inverness. I'm late for something. Can't for the life of me remember what.'"}]},
+		{"label": "Madame Elena Popescu", "sprite": "stoat", "rect": [746, 352, 69, 145], "stages": [1, 4], "do": [{"do": "say", "text": "Madame Popescu smooths her wrap. 'In Bucharest we say: the clock in an old house runs backwards. Yours too, I think.'"}], "occ": "res://art/rooms/occ/lounge__stoat.svg"},
+		{"label": "Count Aurelio Moretti", "sprite": "stag", "rect": [193, 309, 133, 279], "stages": [1, 4], "do": [{"do": "say", "text": "Count Moretti bows a little too low. 'Buonasera. Your lady, she is not with you tonight?'"}], "occ": "res://art/rooms/occ/lounge__stag.svg"},
+		{"label": "Mr László Horváth", "sprite": "wolf", "rect": [1037, 329, 129, 271], "stages": [1, 4], "do": [{"do": "say", "text": "Mr Horváth doesn't take his eyes off the door. 'Budapest. Business. Don't ask which business.'"}], "occ": "res://art/rooms/occ/lounge__wolf.svg"},
+		{"label": "Mr Angus MacLeod", "sprite": "squirrel", "rect": [705, 434, 91, 191], "stages": [1, 4], "do": [{"do": "say", "text": "Mr MacLeod checks his watch twice. 'Inverness. I'm late for something. Can't for the life of me remember what.'"}], "occ": "res://art/rooms/occ/lounge__squirrel.svg"},
 	],
 	"guest_wing": [
-		{"label": "Mr Archibald Pemberton", "sprite": "hound", "rect": [525, 297, 102, 214], "stages": [1, 2], "do": [{"do": "say", "text": "Mr Pemberton sighs through his jowls. 'Forty years I've checked in on this date. The porter still can't say my name.'"}]},
-		{"label": "Mr Tomáš Novák", "sprite": "raccoon", "rect": [634, 308, 112, 234], "stages": [1, 2], "do": [{"do": "say", "text": "Mr Novák juggles nothing at all. 'Prague! The circus left without me. Now I stay here. Room 18. Or 19.'"}]},
+		{"label": "Mr Archibald Pemberton", "sprite": "hound", "rect": [528, 307, 97, 203], "stages": [1, 4], "do": [{"do": "say", "text": "Mr Pemberton sighs through his jowls. 'Forty years I've checked in on this date. The porter still can't say my name.'"}], "occ": "res://art/rooms/occ/guest_wing__hound.svg"},
+		{"label": "Mr Tomáš Novák", "sprite": "raccoon", "rect": [645, 353, 89, 187], "stages": [1, 4], "do": [{"do": "say", "text": "Mr Novák juggles nothing at all. 'Prague! The circus left without me. Now I stay here. Room 18. Or 19.'"}], "occ": "res://art/rooms/occ/guest_wing__raccoon.svg"},
 	],
 	"grand_staircase": [
-		{"label": "Mr Wim de Vries", "sprite": "frog", "rect": [884, 298, 103, 217], "stages": [1, 2], "do": [{"do": "say", "text": "'De Vries, from Amsterdam!' He taps his boater. 'Is it summer? I packed for summer.'"}]},
-		{"label": "Señor Rafael Castillo", "sprite": "goat", "rect": [284, 301, 106, 222], "stages": [1, 2], "do": [{"do": "say", "text": "Señor Castillo lowers his mask. 'Sevilla. There is a masked ball tonight, no? There is always a ball.'"}]},
+		{"label": "Mr Wim de Vries", "sprite": "frog", "rect": [899, 361, 72, 152], "stages": [1, 4], "do": [{"do": "say", "text": "'De Vries, from Amsterdam!' He taps his boater. 'Is it summer? I packed for summer.'"}], "occ": "res://art/rooms/occ/grand_staircase__frog.svg"},
+		{"label": "Señor Rafael Castillo", "sprite": "goat", "rect": [287, 312, 101, 211], "stages": [1, 4], "do": [{"do": "say", "text": "Señor Castillo lowers his mask. 'Sevilla. There is a masked ball tonight, no? There is always a ball.'"}], "occ": "res://art/rooms/occ/grand_staircase__goat.svg"},
 	],
 	"basement_hall": [
-		{"label": "Mr Cornelius Whitlock", "sprite": "horse", "rect": [341, 301, 106, 222], "stages": [1, 2], "do": [{"do": "say", "text": "'Whitlock. Boston.' He doesn't offer a hoof. 'They told me the band starts at nine. It's always nine here, isn't it?'"}]},
-		{"label": "Mr Dmitri Volkov", "sprite": "bear", "rect": [833, 301, 106, 222], "stages": [1, 2], "do": [{"do": "say", "text": "Mr Volkov fills the whole hall. 'Leningrad. I came down for the pool. Or the wine. Is very quiet down here, da?'"}]},
+		{"label": "Mr Cornelius Whitlock", "sprite": "horse", "rect": [335, 275, 119, 249], "stages": [1, 4], "do": [{"do": "say", "text": "'Whitlock. Boston.' He doesn't offer a hoof. 'They told me the band starts at nine. It's always nine here, isn't it?'"}], "occ": "res://art/rooms/occ/basement_hall__horse.svg"},
+		{"label": "Mr Dmitri Volkov", "sprite": "bear", "rect": [827, 275, 119, 249], "stages": [1, 3], "do": [{"do": "say", "text": "Mr Volkov fills the whole hall. 'Leningrad. I came down for the pool. Or the wine. Is very quiet down here, da?'"}], "occ": "res://art/rooms/occ/basement_hall__bear.svg"},
 	],
 	"room_12": [
-		{"label": "Mrs Heron", "sprite": "heron", "rect": [477, 306, 110, 231], "stages": [1, 2], "do": [{"do": "say", "text": "Mrs Heron fixes her headband in the window's reflection. 'Knock next time, dear. A lady needs a moment.'"}]},
+		{"label": "Mrs Heron", "sprite": "heron", "rect": [477, 306, 110, 231], "stages": [1, 3], "do": [{"do": "say", "text": "Mrs Heron fixes her headband in the window's reflection. 'Knock next time, dear. A lady needs a moment.'"}], "occ": "res://art/rooms/occ/room_12__heron.svg"},
 	],
 	"room_14": [
-		{"label": "Miss Hanako Mori", "sprite": "mouse", "rect": [470, 312, 115, 241], "stages": [1, 2], "do": [{"do": "say", "text": "Miss Mori bows. 'From Kyoto. I came to see the hotel my mother wrote about. It is smaller than in her letters.'"}]},
+		{"label": "Miss Hanako Mori", "sprite": "mouse", "rect": [496, 416, 63, 132], "stages": [1, 5], "do": [{"do": "say", "text": "Miss Mori bows. 'From Kyoto. I came to see the hotel my mother wrote about. It is smaller than in her letters.'"}], "occ": "res://art/rooms/occ/room_14__mouse.svg"},
 	],
 	"lobby": [
-		{"label": "Mr Badger", "sprite": "badger", "rect": [873, 317, 119, 250], "stages": [1, 1], "do": [{"do": "say", "text": "Mr Badger tips his hat. 'Evening, old friend. Same table tonight? Just like always.'"}]},
+		{"label": "Mr Badger", "sprite": "badger", "rect": [881, 350, 102, 215], "stages": [1, 1], "do": [{"do": "say", "text": "Mr Badger tips his hat. 'Evening, old friend. Same table tonight? Just like always.'"}], "occ": "res://art/rooms/occ/lobby__badger.svg"},
 	],
 	"pool_room": [
-		{"label": "Captain Erik Lindqvist", "sprite": "otter", "rect": [167, 320, 121, 255], "stages": [1, 2], "do": [{"do": "say", "text": "Captain Lindqvist stares at the water. 'Stockholm. I sailed for thirty years. I never liked water I couldn't see the bottom of.'"}]},
+		{"label": "Captain Erik Lindqvist", "sprite": "otter", "rect": [176, 357, 103, 217], "stages": [1, 2], "do": [{"do": "say", "text": "Captain Lindqvist stares at the water. 'Stockholm. I sailed for thirty years. I never liked water I couldn't see the bottom of.'"}], "occ": "res://art/rooms/occ/pool_room__otter.svg"},
 	],
 	"room_9": [
-		{"label": "Old Owl", "sprite": "owl", "rect": [157, 342, 140, 294], "stages": [1, 2], "do": [{"do": "say", "text": "Old Owl blinks slowly. 'Come in, come in. I don't sleep much any more. Neither do you, I think.'"}]},
+		{"label": "Old Owl", "sprite": "owl_sit", "rect": [171, 399, 112, 235], "stages": [1, 5], "do": [{"do": "say", "text": "Old Owl blinks slowly. 'Come in, come in. I don't sleep much any more. Neither do you, I think.'"}], "occ": "res://art/rooms/occ/room_9__owl.svg"},
 	],
 	"room_16": [
-		{"label": "Professor Aristides Pappas", "sprite": "mole", "rect": [157, 342, 140, 294], "stages": [1, 2], "do": [{"do": "say", "text": "Professor Pappas peers at you through thick lenses. 'Athens. I study memory. Fascinating. Have we met?'"}]},
+		{"label": "Professor Aristides Pappas", "sprite": "mole_sit", "rect": [184, 450, 87, 182], "stages": [1, 4], "do": [{"do": "say", "text": "Professor Pappas peers at you through thick lenses. 'Athens. I study memory. Fascinating. Have we met?'"}], "occ": "res://art/rooms/occ/room_16__mole.svg"},
 	],
 }
 

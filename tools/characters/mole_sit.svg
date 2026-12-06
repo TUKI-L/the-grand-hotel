@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Mole professor, SITTING on an invisible armchair, seat at y 322. 3/4 turn to the viewer's right, leaning back;
+       near paw holds a small closed book on his lap, far paw rests on the armrest. Light from the upper left. Accent: plum. -->
+  <defs>
+    <linearGradient id="mole_jacket" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#6e4a64"/><stop offset="0.5" stop-color="#55364d"/><stop offset="1" stop-color="#3a2536"/>
+    </linearGradient>
+    <linearGradient id="mole_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#4a4249"/><stop offset="0.5" stop-color="#302a31"/><stop offset="1" stop-color="#1d191e"/>
+    </linearGradient>
+    <linearGradient id="mole_lens" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e6eeee"/><stop offset="1" stop-color="#a9bfc4"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- small shadows under the shoes -->
+    <ellipse cx="78" cy="404" rx="22" ry="3.5" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="140" cy="406" rx="22" ry="3.5" fill="#1e1b18" opacity="0.35" stroke="none"/>
+
+    <!-- jacket skirts hanging over the seat edge: between the legs and beside the near thigh -->
+    <path d="M88 320 L122 318 L118 372 L105 364 L94 374 Z" fill="#31202e"/>
+    <path d="M98 330 L99 364" stroke="#4a2c40" stroke-width="1.5" fill="none"/>
+    <path d="M46 314 L36 360 L50 354 L58 330 Z" fill="#4e3146"/>
+
+    <!-- shins: full length, far one first -->
+    <path d="M114 344 L120 396 L146 396 L146 344 Z" fill="#211d27"/>
+    <path d="M145 346 L143 390" stroke="#332e3a" stroke-width="2.5" fill="none"/>
+    <path d="M130 348 L132 390" stroke="#3d3644" stroke-width="1.2" fill="none"/>
+    <path d="M58 346 L61 394 L87 394 L88 346 Z" fill="#2a2530"/>
+    <path d="M59 346 L62 390" stroke="#3d3644" stroke-width="2.5" fill="none"/>
+    <path d="M74 348 L75 390" stroke="#3d3644" stroke-width="1.2" fill="none"/>
+    <path d="M86 380 Q81 384 86 388" stroke="#3d3644" stroke-width="1.2" fill="none"/>
+    <!-- knee shadows -->
+    <path d="M58 350 Q73 364 88 350 L88 358 Q73 371 58 358 Z M114 348 Q130 362 146 348 L146 356 Q130 369 114 356 Z" fill="#141110" opacity="0.6" stroke="none"/>
+    <!-- shoes in 3/4, toes to the right; far foot turned out -->
+    <path d="M54 397 Q54 388 65 388 L84 389 Q96 392 97 399 Q97 404 91 404 L59 404 Q54 403 54 397 Z" fill="#1e1b18"/>
+    <path d="M116 401 Q116 392 127 392 L144 392 Q157 395 159 402 Q159 407 153 407 L121 407 Q116 406 116 401 Z" fill="#1e1b18"/>
+    <path d="M61 394 Q70 391 80 392" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M126 397 Q135 395 145 396" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <g transform="rotate(-4 100 322)">
+    <!-- jacket torso: round, sits down onto the seat -->
+    <path d="M50 244 Q48 218 76 214 L128 212 Q152 214 150 238 Q174 280 168 322 Q104 336 34 326 Q30 288 50 244 Z" fill="url(#mole_jacket)"/>
+    <path d="M62 236 L80 316 M76 224 L96 322 M134 224 L118 322 M146 240 L130 316" stroke="#2e1d2b" stroke-width="1.1" fill="none" opacity="0.7"/>
+    <path d="M56 252 Q46 286 50 316" stroke="#7d5a72" stroke-width="1.5" fill="none" opacity="0.7"/>
+    <path d="M152 262 Q164 290 158 318" stroke="#2e1d2b" stroke-width="2" fill="none" opacity="0.8"/>
+    </g>
+
+    <!-- thighs: foreshortened, lit top plane, darker knee front -->
+    <path d="M104 312 Q98 334 108 348 Q130 359 150 346 Q162 330 158 310 Z" fill="#211d27"/>
+    <path d="M108 316 Q104 330 112 338 Q130 344 150 336 Q158 326 156 314 Z" fill="#3d3644" stroke="none"/>
+    <path d="M114 341 Q130 347 148 339" stroke="#4d4455" stroke-width="1.5" fill="none"/>
+    <path d="M112 324 Q130 330 152 322" stroke="#4d4455" stroke-width="1.2" fill="none"/>
+    <path d="M42 312 Q36 336 50 350 Q70 361 94 350 Q102 334 98 312 Z" fill="#2a2530"/>
+    <path d="M46 316 Q44 330 52 338 Q72 344 94 338 Q98 326 96 316 Z" fill="#4d4455" stroke="none"/>
+    <path d="M45 318 Q41 334 52 344" stroke="#4d4455" stroke-width="2.5" fill="none"/>
+    <path d="M56 343 Q72 349 90 343" stroke="#6b6259" stroke-width="1.5" fill="none"/>
+    <path d="M52 324 Q70 330 90 323 M60 332 Q70 336 80 334" stroke="#5d5463" stroke-width="1.2" fill="none"/>
+
+    <g transform="rotate(-4 100 322)">
+    <!-- cord belt squashed into a curve by sitting, jacket front over the lap -->
+    <path d="M56 292 Q104 312 150 290" fill="none" stroke="#8a6a4a" stroke-width="3.2"/>
+    <g transform="translate(6 28)">
+    <!-- shawl lapels -->
+    <path d="M88 186 L66 194 L76 236 L98 262 L98 210 Z" fill="#4a2c40" stroke-width="2.5"/>
+    <path d="M112 186 L130 192 L122 236 L102 262 L102 210 Z" fill="#31202e" stroke-width="2.5"/>
+    <path d="M76 202 L88 240" stroke="#8a6a84" stroke-width="1.4" fill="none"/>
+    <path d="M122 202 L112 240" stroke="#4a2c40" stroke-width="1.4" fill="none"/>
+    <!-- cream ascot -->
+    <path d="M88 186 L112 186 L100 230 Z" fill="#e6dccb" stroke-width="2"/>
+    <path d="M92 192 Q100 200 108 192 L110 214 L100 228 L90 214 Z" fill="#d8cbb0" stroke-width="1.8"/>
+    <circle cx="98" cy="204" r="1.4" fill="#6e4a64" stroke="none"/>
+    <circle cx="103" cy="212" r="1.4" fill="#6e4a64" stroke="none"/>
+    <circle cx="97" cy="218" r="1.4" fill="#6e4a64" stroke="none"/>
+    <!-- belt knot and ends hanging into the lap -->
+    <path d="M100 280 Q96 292 92 302 M104 280 Q108 292 112 302" fill="none" stroke="#8a6a4a" stroke-width="2.6"/>
+    <circle cx="102" cy="279" r="3.4" fill="#8a6a4a" stroke-width="1.5"/>
+    </g>
+
+    <!-- near arm: elbow out, forearm forward, paw holding a small book on the lap -->
+    <path d="M66 220 Q38 232 28 276 Q34 296 58 306 L70 296 Q50 284 44 274 Q48 254 58 240 Z" fill="#4e3146"/>
+    <path d="M32 262 Q38 266 44 262 M36 248 Q42 250 46 246" stroke="#7d5a72" stroke-width="1.3" fill="none"/>
+    <path d="M54 308 L62 294 L76 300 L70 312 Z" fill="#4a2c40" stroke-width="2"/>
+    <g transform="rotate(-8 92 318)">
+    <rect x="72" y="304" width="42" height="28" rx="2" fill="#6b4a36" stroke-width="2.5"/>
+    <path d="M74 307 L74 329" stroke="#3a281c" stroke-width="3"/>
+    <rect x="80" y="310" width="26" height="9" rx="1" fill="#b08d57" stroke-width="1" opacity="0.85"/>
+    <path d="M76 331 L113 331" stroke="#e8dfcc" stroke-width="2"/>
+    </g>
+    <path d="M66 304 Q70 296 84 298 Q96 302 94 314 Q90 324 78 324 Q66 320 66 304 Z" fill="#e3a2aa" stroke-width="2.5"/>
+    <path d="M76 312 Q84 316 92 312" stroke="#b8707c" stroke-width="1.3" fill="none"/>
+    <path d="M90 316 L96 318 M86 322 L91 325 M82 324 L85 328" stroke="#f0e4d8" stroke-width="2.2"/>
+
+    <!-- far arm: elbow out on the armrest, paw lying relaxed on its end -->
+    <path d="M136 222 Q166 232 176 266 L186 292 Q182 304 166 300 L154 262 Q150 248 138 240 Z" fill="#3a2536"/>
+    <path d="M166 258 Q162 262 158 260 M170 274 Q166 278 162 276" stroke="#7d5a72" stroke-width="1.3" fill="none"/>
+    <path d="M166 294 Q174 284 188 290 Q196 302 186 312 Q172 312 166 294 Z" fill="#cf8c96" stroke-width="2.5"/>
+    <path d="M172 306 L170 312 M179 309 L179 315 M186 307 L188 312" stroke="#e6d6c8" stroke-width="2.2"/>
+
+    <!-- head: lowered to the seated height, a gentle tilt toward the book -->
+    <g transform="translate(0 30) rotate(6 104 196)">
+    <g transform="rotate(-4 104 196)">
+    <!-- ears: small and close to the head (far ear smaller) -->
+    <circle cx="68" cy="152" r="5.5" fill="#231f24" stroke-width="2"/>
+    <circle cx="128" cy="152" r="4.2" fill="#1d191e" stroke-width="2"/>
+
+    <!-- head: short velvety dark fur, round -->
+    <path d="M66 170 Q66 128 100 128 Q134 128 134 170 Q134 192 116 196 Q100 200 84 196 Q66 192 66 170 Z" fill="url(#mole_fur)"/>
+    <!-- soft fur strokes on the crown -->
+    <path d="M88 136 Q92 132 96 136 M104 134 Q108 130 112 134 M96 142 Q100 139 104 142" stroke="#5a525b" stroke-width="1.2" fill="none"/>
+    <path d="M72 160 l-3 2 M128 160 l3 2 M74 176 l-3 2 M126 176 l3 2" stroke="#4a4249" stroke-width="1.2"/>
+    <g transform="translate(5 0)">
+    <!-- pink snout and nose, drawn over the head -->
+    <path d="M89 172 Q100 163 111 172 Q112 183 100 184 Q88 183 89 172 Z" fill="#e3a2aa" stroke-width="2"/>
+    <path d="M92 176 Q100 171 108 176" stroke="#b8707c" stroke-width="1" fill="none"/>
+    <!-- nostrils over the pink nose -->
+    <circle cx="96" cy="178" r="1.2" fill="#8a4f5c" stroke="none"/>
+    <circle cx="104" cy="178" r="1.2" fill="#8a4f5c" stroke="none"/>
+
+    <!-- spectacle lenses (fixed, drawn under the face) -->
+    <circle cx="84" cy="158" r="14" fill="url(#mole_lens)" stroke="none" opacity="0.45"/>
+    <circle cx="116" cy="158" r="14" fill="url(#mole_lens)" stroke="none" opacity="0.45"/>
+
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    <g id="face_neutral">
+      <circle cx="84" cy="159" r="2.3" fill="#1e1b18" stroke="none"/>
+      <circle cx="116" cy="159" r="2.3" fill="#1e1b18" stroke="none"/>
+      <path d="M76 146 L92 146 M108 146 L124 146" stroke="#2a2530" stroke-width="2" fill="none"/>
+      <path d="M96 188 L104 188" fill="none" stroke-width="1.8"/>
+    </g>
+    <g id="face_sad">
+      <circle cx="84" cy="161" r="2.3" fill="#1e1b18" stroke="none"/>
+      <circle cx="116" cy="161" r="2.3" fill="#1e1b18" stroke="none"/>
+      <path d="M74 158 Q84 154 94 158 L94 160 Q84 157 74 160 Z M106 158 Q116 154 126 158 L126 160 Q116 157 106 160 Z" fill="#2a2530" stroke="none"/>
+      <path d="M76 142 L92 137 M108 137 L124 142" stroke="#2a2530" stroke-width="2" fill="none"/>
+      <path d="M95 192 Q100 188 105 192" fill="none" stroke-width="1.8"/>
+      <path d="M80 166 Q78 172 80 176" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="face_scared">
+      <circle cx="84" cy="158" r="5.8" fill="#efe6d4" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="116" cy="158" r="5.8" fill="#e2d8c4" stroke="#1e1b18" stroke-width="1"/>
+      <circle cx="84" cy="158" r="1.5" fill="#1e1b18" stroke="none"/>
+      <circle cx="116" cy="158" r="1.5" fill="#1e1b18" stroke="none"/>
+      <path d="M76 140 Q84 134 92 140 M108 140 Q116 134 124 140" stroke="#2a2530" stroke-width="2" fill="none"/>
+      <ellipse cx="100" cy="189" rx="3.2" ry="3.6" fill="#2a2420" stroke-width="1.5"/>
+    </g>
+    <g id="face_laughing">
+      <path d="M78 161 Q84 154 90 161 M110 161 Q116 154 122 161" stroke="#2a2530" stroke-width="2.5" fill="none"/>
+      <path d="M76 142 Q84 137 92 142 M108 142 Q116 137 124 142" stroke="#2a2530" stroke-width="2" fill="none"/>
+      <path d="M92 186 Q100 199 108 186 Z" fill="#2a2420" stroke-width="1.8"/>
+      <path d="M96 192 Q100 196 104 192" fill="#8f4a4c" stroke="none"/>
+    </g>
+
+    <!-- thick round spectacles, plum frames (fixed, drawn over the face) -->
+    <circle cx="84" cy="158" r="13.5" fill="none" stroke="#6b3a5a" stroke-width="4.5"/>
+    <circle cx="116" cy="158" r="13.5" fill="none" stroke="#6b3a5a" stroke-width="4.5"/>
+    <path d="M97.5 156 Q100 150 102.5 156" fill="none" stroke="#6b3a5a" stroke-width="3.5"/>
+    <path d="M70.5 156 L64 152 M129.5 156 L136 152" stroke="#6b3a5a" stroke-width="3" fill="none"/>
+    <path d="M77 149 Q80 146 84 145" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <path d="M109 149 Q112 146 116 145" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
+    </g>
+    </g>
+    </g>
+    </g>
+  </g>
+</svg>

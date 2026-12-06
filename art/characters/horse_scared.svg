@@ -17,7 +17,7 @@
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <!-- shadow on the floor, falling to the right -->
-    <ellipse cx="110" cy="405" rx="62" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="112" cy="405" rx="62" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
     <!-- mane, falling down both sides of the neck -->
     <path d="M86 78 Q70 100 74 130 Q68 152 80 178 L90 172 Q84 140 90 100 Z" fill="#3a2418" stroke-width="2"/>
@@ -28,22 +28,23 @@
     <path d="M84 92 Q82 130 84 170 L116 170 Q118 130 116 92 Z" fill="url(#horse_fur)"/>
     <path d="M90 118 Q100 122 110 118 M90 140 Q100 144 110 140" stroke="#5a3020" stroke-width="1.2" fill="none"/>
 
-    <!-- legs: charcoal trousers with a satin side stripe -->
-    <path d="M74 344 L98 344 L96 392 L76 392 Z" fill="url(#horse_trouser)"/>
-    <path d="M102 344 L126 344 L124 392 L104 392 Z" fill="#1c1b21"/>
-    <path d="M78 350 L77 388" stroke="#4a4654" stroke-width="2" fill="none"/>
-    <path d="M122 350 L123 388" stroke="#34313b" stroke-width="2" fill="none"/>
-    <!-- hooves, polished like patent shoes -->
-    <path d="M70 392 L100 392 L98 404 L68 404 Z" fill="#2a1c14"/>
-    <path d="M100 392 L130 392 L132 404 L102 404 Z" fill="#1e1410"/>
-    <path d="M74 396 Q82 394 90 395" stroke="#a39a8e" stroke-width="1.6" fill="none"/>
-    <path d="M116 395 Q124 394 128 396" stroke="#6b5040" stroke-width="1.6" fill="none"/>
+    <!-- legs: standing leg straight under the body, free leg turned out and a touch forward -->
+    <path d="M108 360 L130 358 L139 396 L117 398 Z" fill="#1c1b21"/>
+    <path d="M76 358 L100 360 L98 394 L78 394 Z" fill="url(#horse_trouser)"/>
+    <path d="M80 364 L79 390" stroke="#4a4654" stroke-width="2" fill="none"/>
+    <path d="M129 366 L136 392" stroke="#34313b" stroke-width="2" fill="none"/>
+    <!-- hooves, polished, toes to the right -->
+    <path d="M72 392 L104 392 Q108 399 102 404 L70 404 Q67 398 72 392 Z" fill="#2a1c14"/>
+    <path d="M113 396 L141 394 Q150 398 149 406 L118 408 Q112 404 113 396 Z" fill="#1e1410"/>
+    <path d="M76 397 Q84 395 94 396" stroke="#a39a8e" stroke-width="1.6" fill="none"/>
+    <path d="M122 400 Q132 398 142 400" stroke="#6b5040" stroke-width="1.6" fill="none"/>
 
     <!-- long overcoat: charcoal, with a flared hem, lapels and lining in ochre -->
-    <path d="M72 170 Q100 162 128 170 Q140 176 146 210 L152 300 Q156 340 150 362 Q126 370 100 370 Q74 370 50 362 Q44 340 48 300 L54 210 Q60 176 72 170 Z" fill="url(#horse_coat)"/>
+    <path d="M72 170 Q100 162 128 170 Q140 176 146 210 L152 300 Q156 340 152 368 Q128 376 104 374 Q78 370 50 360 Q44 340 48 300 L54 210 Q60 176 72 170 Z" fill="url(#horse_coat)"/>
     <path d="M64 214 Q60 280 60 340 M138 214 Q142 280 142 340" stroke="#4a4654" stroke-width="1.4" fill="none" opacity="0.7"/>
     <path d="M70 300 Q68 330 72 360 M130 300 Q132 330 128 360" stroke="#14131a" stroke-width="1.4" fill="none" opacity="0.8"/>
     <path d="M96 370 L96 362 M104 370 L104 362" stroke="#8a6a2e" stroke-width="1" fill="none"/>
+    <g transform="translate(6 0)">
     <!-- lapels with ochre satin facing -->
     <path d="M96 172 L72 184 L84 262 L100 234 Z" fill="#8a6a2e" stroke-width="2.2"/>
     <path d="M104 172 L128 184 L116 262 L100 234 Z" fill="#6f5524" stroke-width="2.2"/>
@@ -63,27 +64,37 @@
     <path d="M97 200 L100 262 M104 202 L106 258" stroke="#c9bfab" stroke-width="1.1" fill="none"/>
     <path d="M90 262 L102 268 L100 276" stroke="#c9bfab" stroke-width="1.1" fill="none"/>
 
+    </g>
     <!-- arms: charcoal sleeves, white cuffs, chestnut hands -->
-    <path d="M52 180 Q36 230 40 290 L58 292 Q62 240 70 196 Z" fill="url(#horse_coat_sleeve)"/>
-    <rect x="38" y="286" width="22" height="7" rx="1" fill="#e8e2d4" stroke-width="2"/>
-    <path d="M40 292 Q38 312 48 316 Q58 314 58 294 Z" fill="url(#horse_fur)"/>
-    <!-- ochre gloves held in the left hand -->
-    <path d="M46 312 Q38 332 44 344 Q52 346 56 334 Q58 322 52 312 Z" fill="#a57a34" stroke-width="2"/>
-    <path d="M44 324 L52 326 M46 334 L54 334" stroke="#7a5a24" stroke-width="1.2" fill="none"/>
-    <path d="M148 180 Q164 230 160 290 L142 292 Q140 240 130 196 Z" fill="url(#horse_coat_sleeve)"/>
-    <rect x="142" y="286" width="22" height="7" rx="1" fill="#d8d2c2" stroke-width="2"/>
-    <path d="M142 292 Q142 312 152 316 Q162 314 162 294 Z" fill="url(#horse_fur)"/>
+    <!-- ochre gloves held by the far hand -->
+    <path d="M106 266 Q98 284 102 304 Q110 308 116 296 Q118 280 116 266 Z" fill="#a57a34" stroke-width="2"/>
+    <path d="M102 282 L112 284 M103 294 L113 294" stroke="#7a5a24" stroke-width="1.2" fill="none"/>
+    <!-- far arm: elbow out, forearm brought across the body, hand holding the gloves -->
+    <path d="M146 182 Q168 214 168 252 Q162 272 128 280 L120 262 Q148 254 150 244 Q148 220 130 198 Z" fill="url(#horse_coat_sleeve)"/>
+    <path d="M160 226 Q154 230 150 228 M164 242 Q158 244 154 240" stroke="#2f2c36" stroke-width="1.4" fill="none"/>
+    <path d="M126 284 L114 266 L126 256 L138 274 Z" fill="#d8d2c2" stroke-width="2"/>
+    <path d="M102 262 Q104 250 118 252 Q126 262 118 272 Q108 274 102 262 Z" fill="url(#horse_fur)" stroke-width="2"/>
+    <path d="M104 266 L110 270 M104 260 L110 262" stroke="#5a3020" stroke-width="1.2" fill="none"/>
+    <!-- near arm: elbow out, hand in the coat pocket -->
+    <path d="M54 182 Q28 214 26 258 Q32 286 62 306 L76 294 Q50 278 46 256 Q50 232 72 198 Z" fill="url(#horse_coat_sleeve)"/>
+    <path d="M34 232 Q40 238 46 234 M32 250 Q38 254 44 250" stroke="#4a4654" stroke-width="1.4" fill="none"/>
+    <path d="M56 304 L66 290 L80 298 L72 310 Z" fill="#e8e2d4" stroke-width="2"/>
+    <path d="M54 310 Q70 300 92 306 L90 322 Q72 326 56 318 Z" fill="#2a2730" stroke="none"/>
+    <path d="M54 310 Q70 300 92 306" stroke="#1e1b18" stroke-width="2.2" fill="none"/>
+    <path d="M64 316 Q74 319 84 315" stroke="#3d3a44" stroke-width="1.2" fill="none"/>
 
-    <!-- ears, upright, dark inside -->
+    <g transform="translate(4 0) rotate(5 100 124)">
+    <!-- ears, upright (far ear smaller), dark inside -->
     <path d="M84 42 L80 14 Q88 16 96 32 Z" fill="#8a4a2a" stroke-width="2.2"/>
-    <path d="M116 42 L120 14 Q112 16 104 32 Z" fill="#7a4026" stroke-width="2.2"/>
-    <path d="M85 36 L83 22 Q88 24 92 32 Z M115 36 L117 22 Q112 24 108 32 Z" fill="#3a2418" stroke="none"/>
+    <path d="M114 42 L116 20 Q110 21 104 34 Z" fill="#7a4026" stroke-width="2.2"/>
+    <path d="M85 36 L83 22 Q88 24 92 32 Z M113 38 L114 26 Q110 27 107 34 Z" fill="#3a2418" stroke="none"/>
 
     <!-- head: long face, chestnut, pale muzzle -->
     <path d="M80 46 Q100 26 120 46 Q124 70 118 92 Q112 112 104 120 Q100 124 96 120 Q88 112 82 92 Q76 70 80 46 Z" fill="url(#horse_fur)"/>
     <path d="M86 44 Q100 40 114 44" stroke="#3a2418" stroke-width="1.6" fill="none"/>
     <path d="M92 36 Q100 34 108 36" stroke="#5a3020" stroke-width="1.2" fill="none"/>
     <path d="M84 78 Q86 86 84 94 M116 78 Q114 86 116 94" stroke="#5a3020" stroke-width="1.2" fill="none"/>
+    <g transform="translate(6 0)">
     <!-- muzzle and nostrils: outside the face groups -->
     <path d="M86 100 Q100 94 114 100 Q116 116 100 122 Q84 116 86 100 Z" fill="#c79a78" stroke-width="2"/>
     <ellipse cx="94" cy="110" rx="2.4" ry="1.6" fill="#3a2418" stroke="none"/>
@@ -97,6 +108,8 @@
       <circle cx="112" cy="66.5" r="1.4" fill="#1e1410" stroke="none"/>
       <path d="M82 56 Q88 50 94 56 M106 56 Q112 50 118 56" stroke="#3a2418" stroke-width="1.8" fill="none"/>
       <ellipse cx="100" cy="119" rx="3" ry="3.5" fill="#2a1c14" stroke="none"/>
+    </g>
+    </g>
     </g>
   </g>
 </svg>

@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
-  <!-- Grey tabby cat in a pierrot costume, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
-       Light comes from the upper left: right sides are shaded. -->
+  <!-- Grey tabby cat in a pierrot costume, v2 pose: 3/4 turn right, weight on the near leg, hands clasped shyly at the waist, head tilted. -->
   <defs>
     <linearGradient id="cat_suit" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#f4ecdc"/><stop offset="0.6" stop-color="#e3d8c2"/><stop offset="1" stop-color="#c8bca5"/>
@@ -16,71 +15,70 @@
     </linearGradient>
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <!-- shadow on the floor, falling to the right -->
-    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
+    <ellipse cx="116" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
     <!-- striped tail (behind the body, curling up on the right) -->
+    <g transform="translate(6 0)">
     <path d="M146 360 Q176 352 176 320 Q176 292 160 282 Q156 292 164 304 Q168 320 158 340 Q150 354 138 356 Z" fill="#7d7873"/>
     <path d="M168 304 Q160 300 158 292 M174 320 Q168 316 166 310 M170 336 Q164 334 160 328" stroke="#3d3a37" stroke-width="3" fill="none"/>
     <path d="M176 322 Q174 316 176 310" stroke="#1e1b18" stroke-width="1.5" fill="none"/>
+    </g>
+    <!-- far leg (free leg): knee in, foot turned out -->
+    <path d="M104 302 L134 300 Q137 328 133 350 L148 390 L120 392 L108 352 Q104 330 104 302 Z" fill="#c8bca5"/>
+    <path d="M120 312 Q122 332 121 350 L134 388" stroke="#b8ae96" stroke-width="1.2" fill="none"/>
+    <path d="M118 384 Q126 390 132 384 Q140 390 150 386 L150 392 L120 394 Z" fill="#dcd0b8" stroke-width="1.8"/>
+    <!-- near leg (standing) -->
+    <path d="M64 300 L102 302 Q101 350 100 390 L68 390 Q66 344 64 300 Z" fill="#e3d8c2"/>
+    <path d="M82 306 Q83 350 82 384" stroke="#b8ae96" stroke-width="1.2" fill="none"/>
+    <path d="M68 384 Q74 390 82 384 Q88 390 100 384 L100 391 L68 391 Z" fill="#f4ecdc" stroke-width="1.8"/>
+    <path d="M62 399 Q62 389 74 389 L98 390 Q110 393 111 400 Q111 404 105 404 L67 404 Q62 403 62 399 Z" fill="#1e1b18"/>
+    <path d="M120 402 Q120 393 132 393 L148 393 Q160 396 162 403 Q162 408 156 408 L125 408 Q120 407 120 402 Z" fill="#1e1b18"/>
+    <path d="M70 395 Q78 392 88 393" stroke="#8a8174" stroke-width="2" fill="none"/>
+    <path d="M130 398 Q138 396 148 398" stroke="#5a5652" stroke-width="2" fill="none"/>
 
-    <!-- loose cream trousers with ink ruffled hem, legs -->
-    <path d="M68 300 L96 300 L94 386 L66 386 Z" fill="#e3d8c2"/>
-    <path d="M104 300 L132 300 L134 386 L106 386 Z" fill="#c8bca5"/>
-    <path d="M80 306 L79 380 M120 306 L121 380" stroke="#b8ae96" stroke-width="1.2" fill="none"/>
-    <path d="M66 380 Q72 386 80 380 Q86 386 94 380 L94 386 L66 386 Z" fill="#f4ecdc" stroke-width="1.8"/>
-    <path d="M106 380 Q114 386 120 380 Q128 386 134 380 L134 386 L106 386 Z" fill="#dcd0b8" stroke-width="1.8"/>
-    <!-- ink pompom-style shoes -->
-    <path d="M54 398 Q54 388 66 388 L96 389 Q102 393 100 402 L58 404 Q54 403 54 398 Z" fill="#1e1b18"/>
-    <path d="M104 402 Q102 393 108 389 L134 388 Q146 388 146 398 Q146 404 142 404 Z" fill="#1e1b18"/>
-    <path d="M62 395 Q70 392 78 393" stroke="#8a8174" stroke-width="2" fill="none"/>
-    <path d="M118 393 Q126 392 132 394" stroke="#5a5652" stroke-width="2" fill="none"/>
-
-    <!-- big loose body: pierrot blouse, lit from the left -->
-    <path d="M52 194 Q56 172 78 168 L122 168 Q144 172 148 194 L156 298 Q100 326 44 298 Z" fill="url(#cat_suit)"/>
-    <path d="M62 210 Q60 250 66 294" stroke="#b8ae96" stroke-width="1.5" fill="none" opacity="0.9"/>
-    <path d="M138 214 Q142 256 136 296" stroke="#a89e86" stroke-width="2" fill="none" opacity="0.9"/>
-    <path d="M70 240 Q76 252 70 266 M130 240 Q124 252 130 266" stroke="#b8ae96" stroke-width="1.2" fill="none"/>
-
-    <!-- ruffled sleeves: wide cream sleeves ending in grey paws -->
-    <path d="M54 190 Q32 234 38 286 L60 288 Q62 242 68 206 Z" fill="#e3d8c2"/>
-    <path d="M146 190 Q168 234 162 286 L140 288 Q138 242 132 206 Z" fill="#c8bca5"/>
-    <path d="M40 232 Q46 240 52 234 Q58 242 64 236 M40 252 Q46 260 52 254 Q58 262 62 256" stroke="#b8ae96" stroke-width="1.5" fill="none"/>
-    <path d="M160 232 Q154 240 148 234 Q142 242 136 236 M160 252 Q154 260 148 254 Q142 262 138 256" stroke="#a89e86" stroke-width="1.5" fill="none"/>
-    <!-- black pompom cuffs -->
-    <circle cx="48" cy="290" r="8" fill="#1e1b18" stroke-width="2"/>
-    <circle cx="152" cy="290" r="8" fill="#1e1b18" stroke-width="2"/>
-    <path d="M44 286 L46 288 M52 286 L50 288 M144 286 L146 288 M156 286 L154 288" stroke="#4a4540" stroke-width="1.2"/>
-    <!-- grey paws with claws -->
-    <path d="M38 300 Q38 310 48 312 Q58 310 58 300 Q48 296 38 300 Z" fill="#7d7873"/>
-    <path d="M142 300 Q142 310 152 312 Q162 310 162 300 Q152 296 142 300 Z" fill="#5a5652"/>
-    <path d="M44 310 L44 314 M49 312 L49 316 M54 310 L54 314 M146 312 L146 316 M151 310 L151 314 M156 310 L156 314" stroke="#e8dfcc" stroke-width="1.5"/>
-
+    <!-- big loose blouse, 3/4: near side wider, near hip a little higher -->
+    <path d="M54 196 Q58 174 80 170 L126 168 Q150 172 154 194 L160 300 Q108 324 50 296 Q56 270 52 246 Q48 222 54 196 Z" fill="url(#cat_suit)"/>
+    <path d="M64 212 Q62 252 66 290" stroke="#b8ae96" stroke-width="1.5" fill="none" opacity="0.9"/>
+    <path d="M144 216 Q148 258 142 298" stroke="#a89e86" stroke-width="2" fill="none" opacity="0.9"/>
+    <g transform="translate(5 0)">
     <!-- ruffled collar: big cream scalloped ruff around the neck -->
     <path d="M52 176 Q48 186 56 192 Q50 198 58 204 Q56 212 66 214 L100 220 L134 214 Q144 212 142 204 Q150 198 144 192 Q152 186 148 176 Q130 166 100 170 Q70 166 52 176 Z" fill="url(#cat_ruff)" stroke-width="2.5"/>
     <path d="M60 184 Q64 190 62 198 M74 180 Q78 188 76 196 M88 178 Q90 186 88 194 M112 178 Q110 186 112 194 M126 180 Q122 188 124 196 M140 184 Q136 190 138 198" stroke="#c8bca5" stroke-width="1.4" fill="none"/>
     <path d="M70 206 Q74 212 72 218 M84 210 Q88 216 86 221 M116 210 Q112 216 114 221 M130 206 Q126 212 128 218" stroke="#c8bca5" stroke-width="1.4" fill="none"/>
-
-    <!-- front: cream blouse with three big black pompom buttons -->
+    </g>
+    <g transform="translate(6 0)">
     <path d="M84 196 L116 196 L120 290 L100 298 L80 290 Z" fill="#f7f0df"/>
     <path d="M100 200 L100 294" stroke="#b8ae96" stroke-width="1.5" fill="none"/>
     <circle cx="100" cy="222" r="8" fill="#1e1b18" stroke-width="2"/>
     <circle cx="100" cy="250" r="8" fill="#1e1b18" stroke-width="2"/>
     <circle cx="100" cy="278" r="8" fill="#1e1b18" stroke-width="2"/>
     <path d="M96 218 Q98 216 100 216 M96 246 Q98 244 100 244 M96 274 Q98 272 100 272" stroke="#5a5652" stroke-width="1.5" fill="none"/>
+    </g>
 
-    <!-- ===== head ===== -->
-    <!-- ears: tall triangles with pale inner fur -->
+    <!-- near arm: big ruffled sleeve out to the elbow, forearm in, hands clasped at the waist -->
+    <path d="M58 190 Q22 214 28 258 Q60 302 100 298 L100 276 Q74 270 56 246 Q58 226 72 208 Z" fill="#e3d8c2"/>
+    <path d="M32 236 Q40 244 48 238 Q56 246 62 240 M36 258 Q44 264 52 260 Q60 266 66 262" stroke="#b8ae96" stroke-width="1.5" fill="none"/>
+    <!-- far arm -->
+    <path d="M146 192 Q182 214 176 260 Q150 304 106 298 L106 276 Q132 270 148 248 Q146 226 132 208 Z" fill="#c8bca5"/>
+    <path d="M166 238 Q158 246 150 240 M168 258 Q160 264 152 260" stroke="#a89e86" stroke-width="1.5" fill="none"/>
+    <circle cx="97" cy="290" r="8" fill="#1e1b18" stroke-width="2"/>
+    <circle cx="110" cy="291" r="8" fill="#1e1b18" stroke-width="2"/>
+    <path d="M93 286 L95 288 M114 287 L112 289" stroke="#4a4540" stroke-width="1.2"/>
+    <path d="M90 296 Q92 310 104 312 Q118 310 120 296 Q104 288 90 296 Z" fill="#7d7873"/>
+    <path d="M100 298 L101 308 M108 298 L109 308" stroke="#5a5652" stroke-width="1.2" fill="none"/>
+    <path d="M96 310 L96 314 M102 312 L102 316 M108 312 L108 316 M114 310 L114 314" stroke="#e8dfcc" stroke-width="1.5"/>
+
+    <g transform="translate(4 0) rotate(-7 100 172)">
     <path d="M66 96 Q62 68 60 40 Q82 58 92 76 Z" fill="#7d7873" stroke-width="2.5"/>
-    <path d="M134 96 Q138 68 140 40 Q118 58 108 76 Z" fill="#5a5652" stroke-width="2.5"/>
+    <path d="M134 98 Q136 72 136 50 Q118 62 109 78 Z" fill="#5a5652" stroke-width="2.5"/>
     <path d="M68 90 Q66 72 65 58 Q78 70 84 82 Z" fill="#e3c9b2" stroke-width="1.2"/>
-    <path d="M132 90 Q134 72 135 58 Q122 70 116 82 Z" fill="#c9ad98" stroke-width="1.2"/>
-
+    <path d="M132 92 Q133 76 133 64 Q122 72 116 82 Z" fill="#c9ad98" stroke-width="1.2"/>
     <!-- head: grey tabby, round, pale cream mask around the eyes -->
     <path d="M58 122 Q58 74 100 68 Q142 74 142 122 Q141 142 128 154 Q116 170 100 172 Q84 170 72 154 Q59 142 58 122 Z" fill="url(#cat_fur)"/>
     <!-- tabby forehead stripes -->
     <path d="M100 74 L100 90 M90 76 L92 92 M110 76 L108 92 M80 84 L84 96 M120 84 L116 96" stroke="#3d3a37" stroke-width="3" fill="none"/>
     <path d="M62 112 l-8 -2 M62 122 l-8 0 M62 132 l-7 2 M138 112 l8 -2 M138 122 l8 0 M138 132 l7 2" stroke="#3d3a37" stroke-width="2" fill="none"/>
+    <g transform="translate(6 0)">
     <!-- pale cheeks and muzzle, slight pierrot face powder -->
     <path d="M84 138 Q100 130 116 138 Q120 158 110 168 Q100 172 90 168 Q80 158 84 138 Z" fill="#f2ead9" stroke="none"/>
     <path d="M72 128 Q78 124 84 128 M116 128 Q122 124 128 128" stroke="#f2ead9" stroke-width="2" fill="none"/>
@@ -103,12 +101,15 @@
       <path d="M95 168 Q100 164 105 168" fill="none" stroke-width="1.8"/>
       <path d="M88 126 Q87 132 88 135" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
     </g>
-
+    </g>
+    <g transform="translate(3 0)">
     <!-- pierrot cap: cream skullcap with a floppy pompom -->
     <path d="M72 72 Q74 40 100 38 Q126 40 128 72 Q100 64 72 72 Z" fill="url(#cat_hat)" stroke-width="2.5"/>
     <path d="M72 72 Q100 64 128 72 L126 78 Q100 70 74 78 Z" fill="#1e1b18" stroke-width="2"/>
     <path d="M88 44 Q86 56 88 66" stroke="#c8bca5" stroke-width="1.4" fill="none"/>
     <circle cx="102" cy="40" r="9" fill="#1e1b18" stroke-width="2"/>
     <path d="M97 36 Q100 33 104 35" stroke="#4a4540" stroke-width="1.5" fill="none"/>
+    </g>
+    </g>
   </g>
 </svg>

@@ -474,5 +474,11 @@
 <polygon points="355.3,496.6 347.0,506.0 347.0,413.8 355.3,406.9" fill="#401b1e" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <polygon points="228.8,406.9 355.3,406.9 347.0,413.8 216.7,413.8" fill="#85585c" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <polygon points="216.7,506.0 347.0,506.0 347.0,413.8 216.7,413.8" fill="#632a2f" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
+<polygon points="238.4,506.0 184.9,550.2 184.9,513.2 238.4,473.5" fill="#4c2528" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
+<polygon points="216.7,473.5 238.4,473.5 184.9,513.2 160.3,513.2" fill="#936469" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
+<polygon points="160.3,550.2 184.9,550.2 184.9,513.2 160.3,513.2" fill="#75393f" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
+<polygon points="347.0,506.0 307.9,550.2 307.9,513.2 347.0,473.5" fill="#4c2528" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
+<polygon points="325.3,473.5 347.0,473.5 307.9,513.2 283.3,513.2" fill="#936469" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
+<polygon points="283.3,550.2 307.9,550.2 307.9,513.2 283.3,513.2" fill="#75393f" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round" />
 <rect width="1280" height="720" fill="url(#vig)"/>
 </svg>

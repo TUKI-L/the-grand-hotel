@@ -14,48 +14,62 @@
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <!-- shadow on the floor -->
-    <ellipse cx="110" cy="405" rx="56" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="108" cy="405" rx="56" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
-    <!-- stubby legs and Mary Jane shoes -->
-    <path d="M76 352 L92 352 L90 396 L74 396 Z" fill="#6b5040" stroke-width="2"/>
-    <path d="M108 352 L124 352 L126 396 L110 396 Z" fill="#5a4232" stroke-width="2"/>
-    <path d="M70 392 Q70 384 80 384 L96 386 Q98 396 92 400 L72 402 Q68 398 70 392 Z" fill="#3a2a20" stroke-width="2"/>
-    <path d="M130 392 Q130 384 120 384 L104 386 Q102 396 108 400 L128 402 Q132 398 130 392 Z" fill="#2e2019" stroke-width="2"/>
-    <path d="M76 392 L94 392 M106 392 L124 392" stroke="#8a6a4e" stroke-width="1.2" fill="none"/>
+    <!-- stubby legs, weight on the near leg; free leg angled out, foot turned and a touch forward -->
+    <path d="M110 350 L126 350 L131 398 L115 398 Z" fill="#5a4232" stroke-width="2"/>
+    <path d="M76 350 L94 350 L92 396 L77 396 Z" fill="#6b5040" stroke-width="2"/>
+    <path d="M114 398 Q114 391 124 391 L140 392 Q149 396 147 404 L118 405 Q112 404 114 398 Z" fill="#2e2019" stroke-width="2"/>
+    <path d="M71 394 Q71 386 82 386 L99 388 Q105 394 101 400 L76 402 Q69 400 71 394 Z" fill="#3a2a20" stroke-width="2"/>
+    <path d="M78 392 L96 392 M120 396 L138 397" stroke="#8a6a4e" stroke-width="1.2" fill="none"/>
 
-    <!-- ears, hidden mostly in the spines -->
-    <circle cx="66" cy="140" r="9" fill="#d8b8a6" stroke-width="2"/>
-    <circle cx="134" cy="140" r="9" fill="#c9a996" stroke-width="2"/>
+    <g transform="rotate(-5 104 198)">
+    <!-- ears, hidden mostly in the spines (far ear smaller and set in) -->
+    <circle cx="66" cy="141" r="9.5" fill="#d8b8a6" stroke-width="2"/>
+    <circle cx="130" cy="140" r="7.5" fill="#c9a996" stroke-width="2"/>
 
     <!-- spiky head: spines all round the top and sides -->
     <path d="M42.5 158.0 L55.5 155.5 L43.0 151.5 L56.3 150.5 L44.6 145.2 L58.0 145.7 L47.3 139.1 L60.4 141.0 L50.9 133.3 L63.5 136.7 L55.4 128.0 L67.4 132.8 L60.8 123.3 L71.8 129.4 L66.8 119.2 L76.8 126.5 L73.5 115.8 L82.2 124.2 L80.7 113.2 L88.0 122.5 L88.3 111.5 L93.9 121.5 L96.1 110.6 L100.0 121.1 L103.9 110.6 L106.1 121.5 L111.7 111.5 L112.0 122.5 L119.3 113.2 L117.8 124.2 L126.5 115.8 L123.2 126.5 L133.2 119.2 L128.2 129.4 L139.2 123.3 L132.6 132.8 L144.6 128.0 L136.5 136.7 L149.1 133.3 L139.6 141.0 L152.7 139.1 L142.0 145.7 L155.4 145.2 L143.7 150.5 L157.0 151.5 L144.5 155.5 L157.5 158.0 L144.5 160.5 L157.0 164.5 L143.7 165.5 L155.4 170.8 L142.0 170.3 L152.7 176.9 L139.6 175.0 L149.1 182.7 L136.5 179.3 L144.6 188.0 L132.6 183.2 L139.2 192.7 L128.2 186.6 L133.2 196.8 L123.2 189.5 L126.5 200.2 L117.8 191.8 L119.3 202.8 L112.0 193.5 L111.7 204.5 L106.1 194.5 L103.9 205.4 L100.0 194.9 L96.1 205.4 L93.9 194.5 L88.3 204.5 L88.0 193.5 L80.7 202.8 L82.2 191.8 L73.5 200.2 L76.8 189.5 L66.8 196.8 L71.8 186.6 L60.8 192.7 L67.4 183.2 L55.4 188.0 L63.5 179.3 L50.9 182.7 L60.4 175.0 L47.3 176.9 L58.0 170.3 L44.6 170.8 L56.3 165.5 L43.0 164.5 L55.5 160.5 Z" fill="url(#hog_spine)" stroke-width="2"/>
     <path d="M60.1 148.8 L50.4 146.5 M62.0 144.4 L52.7 141.0 M64.6 140.2 L56.0 135.9 M67.9 136.4 L60.0 131.1 M71.7 133.0 L64.8 126.9 M76.1 130.1 L70.3 123.2 M81.0 127.6 L76.3 120.2 M86.1 125.8 L82.7 117.9 M91.6 124.5 L89.5 116.3 M97.2 123.9 L96.5 115.5 M102.8 123.9 L103.5 115.5 M108.4 124.5 L110.5 116.3 M113.9 125.8 L117.3 117.9 M119.0 127.6 L123.7 120.2 M123.9 130.1 L129.7 123.2 M128.3 133.0 L135.2 126.9 M132.1 136.4 L140.0 131.1 M135.4 140.2 L144.0 135.9 M138.0 144.4 L147.3 141.0 M139.9 148.8 L149.6 146.5" stroke="#3a2820" stroke-width="1" fill="none" opacity="0.6"/>
     <path d="M72 128 Q82 112 100 116 Q120 112 128 128" stroke="#9a7a5e" stroke-width="1.5" fill="none" opacity="0.6"/>
+    </g>
 
-    <!-- velvet dress: sage, sleeveless, A-line to the calf -->
-    <path d="M74 200 Q100 190 126 200 L134 240 Q140 300 146 362 Q100 370 54 362 Q60 300 66 240 Z" fill="url(#hog_dress)"/>
-    <path d="M84 230 Q80 290 84 356 M116 230 Q120 290 116 356" stroke="#4f5c46" stroke-width="1.3" fill="none" opacity="0.7"/>
-    <path d="M76 240 Q72 296 70 350" stroke="#c3d0b8" stroke-width="2" fill="none" opacity="0.45"/>
-    <path d="M100 232 L100 360" stroke="#6b7a60" stroke-width="1" fill="none" opacity="0.4"/>
-    <path d="M62 356 Q100 364 138 356" stroke="#b9c7ad" stroke-width="1.2" fill="none" opacity="0.6"/>
+    <!-- velvet dress: sage, A-line, front centre at x 106, near hip a little higher -->
+    <path d="M76 200 Q104 190 130 200 L138 240 Q144 300 152 364 Q104 372 56 360 Q62 300 68 240 Z" fill="url(#hog_dress)"/>
+    <path d="M88 230 Q82 290 86 354 M120 230 Q124 290 122 358" stroke="#4f5c46" stroke-width="1.3" fill="none" opacity="0.7"/>
+    <path d="M78 240 Q74 296 70 350" stroke="#c3d0b8" stroke-width="2" fill="none" opacity="0.45"/>
+    <path d="M106 232 Q108 300 106 362" stroke="#6b7a60" stroke-width="1" fill="none" opacity="0.4"/>
+    <path d="M60 354 Q104 366 148 358" stroke="#b9c7ad" stroke-width="1.2" fill="none" opacity="0.6"/>
 
-    <!-- arms: brown fur, pale paws -->
-    <path d="M74 210 Q56 240 54 280 L52 298 Q56 304 62 300 Q66 296 66 286 L70 252 Q76 228 84 214 Z" fill="#6b5040" stroke-width="2.5"/>
-    <path d="M126 210 Q144 240 146 280 L148 298 Q144 304 138 300 Q134 296 134 286 L130 252 Q124 228 116 214 Z" fill="#5a4232" stroke-width="2.5"/>
-    <ellipse cx="58" cy="300" rx="7" ry="6" fill="#efe4d0" stroke-width="1.8"/>
+    <!-- far arm: elbow out, hand resting on the hip -->
+    <path d="M124 208 Q148 226 156 262 Q156 284 138 298 L128 288 Q142 276 144 262 Q140 242 120 222 Z" fill="#5a4232" stroke-width="2.5"/>
+    <path d="M148 250 Q152 256 150 262" stroke="#7a5a44" stroke-width="1.2" fill="none"/>
+    <ellipse cx="133" cy="294" rx="7.5" ry="6" fill="#d8ccb6" stroke-width="1.8"/>
+    <path d="M128 298 l-1 4 M133 299 l0 4 M138 297 l1 3" stroke="#a89c86" stroke-width="1.2"/>
 
-    <!-- lace collar -->
+    <!-- near arm: elbow out, forearm brought across to the clutch -->
+    <path d="M76 208 Q52 230 46 266 Q54 292 92 298 L96 286 Q70 282 64 264 Q68 242 88 220 Z" fill="#6b5040" stroke-width="2.5"/>
+    <path d="M52 250 Q58 254 64 250 M50 264 Q56 268 62 264" stroke="#8a6a4e" stroke-width="1.2" fill="none"/>
+
+    <!-- lace collar (turned with the body) -->
+    <g transform="translate(4 0)">
     <path d="M74 194 L126 194 Q124 208 118 204 Q112 214 106 204 Q100 216 94 204 Q88 214 82 204 Q76 208 74 194 Z" fill="#f1e9d6" stroke-width="2"/>
     <path d="M84 200 l2 4 M92 204 l2 4 M108 204 l-2 4 M116 200 l-2 4" stroke="#c9bda5" stroke-width="1" fill="none"/>
+    </g>
 
-    <!-- small brass clutch held in the right hand -->
-    <rect x="134" y="302" width="30" height="20" rx="4" fill="#b08d57" stroke-width="2"/>
-    <path d="M134 308 L164 308" stroke="#8a6a3c" stroke-width="1.2" fill="none"/>
-    <circle cx="149" cy="310" r="2" fill="#e0c88e" stroke-width="1"/>
-    <ellipse cx="142" cy="300" rx="7" ry="6" fill="#efe4d0" stroke-width="1.8"/>
+    <!-- small brass clutch held at the waist, paw closing round it -->
+    <g transform="rotate(-12 114 284)">
+    <rect x="98" y="274" width="32" height="20" rx="4" fill="#b08d57" stroke-width="2"/>
+    <path d="M98 280 L130 280" stroke="#8a6a3c" stroke-width="1.2" fill="none"/>
+    <circle cx="114" cy="283" r="2" fill="#e0c88e" stroke-width="1"/>
+    </g>
+    <path d="M86 280 Q90 270 102 272 Q110 276 106 288 Q100 298 90 296 Q82 292 86 280 Z" fill="#efe4d0" stroke-width="1.8"/>
+    <path d="M100 276 l4 0 M102 282 l4 1 M100 288 l3 2" stroke="#c9bda5" stroke-width="1.2"/>
 
-    <!-- head: pale face, with a short snout (outside the faces) -->
+    <g transform="rotate(-5 104 198)">
+    <!-- head: pale face, turned right; features slide to the turn side -->
     <ellipse cx="100" cy="172" rx="30" ry="25" fill="url(#hog_face)" stroke-width="2"/>
+    <g transform="translate(6 0)">
     <ellipse cx="100" cy="182" rx="15" ry="11" fill="#f1e9d6" stroke="none"/>
     <ellipse cx="100" cy="178" rx="5" ry="3.5" fill="#1e1b18" stroke-width="1.5"/>
 
@@ -91,6 +105,8 @@
       <path d="M80 155 Q86 152 92 155 M108 155 Q114 152 120 155" stroke="#6b5040" stroke-width="1.8" fill="none"/>
       <path d="M93 189 Q100 202 107 189 Z" fill="#2a1c1f" stroke-width="1.6"/>
       <path d="M97 195 Q100 198 103 195" fill="#8f4a4c" stroke="none"/>
+    </g>
+    </g>
     </g>
   </g>
 </svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"><defs>
+<g id="fleur" stroke="#1e1b18" stroke-width="0.8" stroke-linejoin="round"><path d="M0 -9 L5 0 L0 9 L-5 0 Z" fill="#768096"/><path d="M-5 0 C-11 -6 -13 3 -8 5 M5 0 C11 -6 13 3 8 5" fill="none"/><circle cy="-12" r="1.6" fill="#b08d57" stroke="none"/></g>
+<radialGradient id="glow"><stop offset="0%" stop-color="#f3d9a0" stop-opacity="0.45"/><stop offset="100%" stop-color="#f3d9a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="coldglow"><stop offset="0%" stop-color="#b8d0e0" stop-opacity="0.35"/><stop offset="100%" stop-color="#b8d0e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#1e1b18" stop-opacity="0"/><stop offset="100%" stop-color="#1e1b18" stop-opacity="0.65"/></radialGradient>
+<clipPath id="gclip"><rect x="645" y="353" width="89" height="187"/></clipPath></defs><g clip-path="url(#gclip)">
+<line x1="319.1" y1="442.4" x2="319.1" y2="105.5" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="296.7" y1="461.0" x2="296.7" y2="100.6" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="271.0" y1="482.5" x2="271.0" y2="95.1" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="241.1" y1="507.4" x2="241.1" y2="88.6" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="205.9" y1="536.8" x2="205.9" y2="80.9" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="163.9" y1="571.8" x2="163.9" y2="71.8" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="112.9" y1="614.3" x2="112.9" y2="60.8" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="49.6" y1="667.0" x2="49.6" y2="47.1" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="-30.9" y1="734.1" x2="-30.9" y2="29.6" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="-136.8" y1="822.4" x2="-136.8" y2="6.7" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="-282.5" y1="943.8" x2="-282.5" y2="-24.9" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="960.9" y1="442.4" x2="960.9" y2="105.5" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="983.3" y1="461.0" x2="983.3" y2="100.6" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1009.0" y1="482.5" x2="1009.0" y2="95.1" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1038.9" y1="507.4" x2="1038.9" y2="88.6" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1074.1" y1="536.8" x2="1074.1" y2="80.9" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1116.1" y1="571.8" x2="1116.1" y2="71.8" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1167.1" y1="614.3" x2="1167.1" y2="60.8" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1230.4" y1="667.0" x2="1230.4" y2="47.1" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1310.9" y1="734.1" x2="1310.9" y2="29.6" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1416.8" y1="822.4" x2="1416.8" y2="6.7" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+<line x1="1562.5" y1="943.8" x2="1562.5" y2="-24.9" stroke="#3c4a6a" stroke-width="5.0" opacity="0.60" stroke-linecap="round"/>
+</g></svg>

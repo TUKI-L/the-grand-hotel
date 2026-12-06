@@ -65,12 +65,10 @@ r.line3((-4.75, 3.8, 0.02), (-2.35, 3.8, 0.02), C["brass"], sw=4)
 chair(-2.75, 0.12, color=C["wine"])                # back-left: a table for two, side by side
 chair(-1.95, 0.12, color=C["wine"])
 chair(1.85, 0.12, color=C["wine"])                 # back-right
-r.front()
 table(-2.9, -1.3, 0.7, 1.3)
 candle(-2.1, 0.76, 1.0)
 table(1.6, 2.6, 0.7, 1.25)
 candle(2.35, 0.76, 0.95)
-r.back()
 
 # ---------------- sideboard, back right corner ----------------
 sb_x0, sb_x1, sb_z0, sb_z1 = 3.0, 4.5, 0.2, 0.8

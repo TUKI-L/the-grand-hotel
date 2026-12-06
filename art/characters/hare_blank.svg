@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Miss Hare, v2 pose: 3/4 turn right, hip cocked on the near leg, near hand on the hip, far glove raised to her collarbone, head tilted. -->
+  <defs>
+    <linearGradient id="hare_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d4b48e"/><stop offset="0.6" stop-color="#bf9b74"/><stop offset="1" stop-color="#9c7a58"/>
+    </linearGradient>
+    <linearGradient id="hare_dress" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d68e94"/><stop offset="0.55" stop-color="#b5666f"/><stop offset="1" stop-color="#8e4b55"/>
+    </linearGradient>
+    <linearGradient id="hare_ear" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#cba87f"/><stop offset="1" stop-color="#9c7a58"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+
+    <ellipse cx="114" cy="406" rx="62" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <!-- far leg (free leg): knee forward and in, foot turned out -->
+    <path d="M102 242 L126 238 Q128 280 120 306 Q126 330 132 354 L142 392 L124 394 L108 358 Q104 330 100 310 Q98 276 102 242 Z" fill="#9c7a58" stroke-width="2.5"/>
+    <path d="M114 262 Q114 290 112 306 M118 330 L112 346" stroke="#8a6a4a" stroke-width="1.2" fill="none"/>
+    <!-- near leg (standing): long hind leg, weight on it -->
+    <path d="M76 240 L100 242 Q98 280 96 304 L96 388 L82 388 Q80 340 80 304 Q72 274 76 240 Z" fill="url(#hare_fur)" stroke-width="2.5"/>
+    <path d="M90 320 L90 372" stroke="#8a6a4a" stroke-width="1.2" fill="none"/>
+    <path d="M82 340 l-3 2 M84 352 l-3 2 M126 350 l3 2" stroke="#7a5c44" stroke-width="1.2" fill="none"/>
+    <!-- strap shoes in 3/4 -->
+    <path d="M66 399 Q66 385 80 385 L100 387 Q110 392 110 400 Q110 404 104 404 L71 404 Q66 403 66 399 Z" fill="#2a2420" stroke-width="2.5"/>
+    <path d="M118 405 Q116 394 128 393 L142 393 Q156 395 158 403 Q158 409 152 409 L123 409 Q118 408 118 405 Z" fill="#1e1b18" stroke-width="2.5"/>
+    <path d="M82 388 L82 398 M130 394 L130 402" stroke="#b5666f" stroke-width="2.5" fill="none"/>
+    <path d="M72 400 Q80 397 90 399" stroke="#8a8074" stroke-width="1.8" fill="none"/>
+    <path d="M124 404 Q132 401 144 403" stroke="#6b6259" stroke-width="1.8" fill="none"/>
+
+    <!-- short flapper dress, hip cocked: near side of the hem higher -->
+    <path d="M66 202 L134 204 L146 240 Q104 250 56 230 Z" fill="url(#hare_dress)"/>
+    <path d="M62 230 L56 240 M70 233 L68 244 M80 236 L79 247 M92 239 L92 250 M104 241 L105 252 M116 242 L117 253 M128 241 L130 252 M138 240 L146 250" stroke="#6e3a43" stroke-width="2" fill="none"/>
+    <path d="M76 154 Q104 144 130 154 L136 204 Q102 212 68 202 Z" fill="url(#hare_dress)"/>
+    <path d="M90 152 Q104 172 118 152" stroke="#6e3a43" stroke-width="1.5" fill="none"/>
+    <g fill="#e8c77a" stroke-width="1" transform="translate(4 0)">
+      <circle cx="74" cy="222" r="1.8"/><circle cx="84" cy="224" r="1.8"/><circle cx="94" cy="226" r="1.8"/><circle cx="106" cy="227" r="1.8"/><circle cx="116" cy="226" r="1.8"/><circle cx="126" cy="224" r="1.8"/>
+      <circle cx="82" cy="162" r="1.8"/><circle cx="90" cy="168" r="1.8"/><circle cx="100" cy="171" r="1.8"/><circle cx="110" cy="168" r="1.8"/><circle cx="118" cy="162" r="1.8"/>
+      <circle cx="86" cy="182" r="1.8"/><circle cx="96" cy="186" r="1.8"/><circle cx="104" cy="186" r="1.8"/><circle cx="114" cy="182" r="1.8"/>
+    </g>
+    <!-- neck -->
+    <path d="M90 118 L114 118 L118 154 L86 154 Z" fill="#9c7a58" stroke-width="2"/>
+
+    <!-- near arm: fur upper arm, elbow out, glove forearm back to the hip, hand on the hip -->
+    <path d="M78 158 Q48 174 40 212 L56 220 Q62 190 86 168 Z" fill="url(#hare_fur)" stroke-width="2"/>
+    <path d="M38 206 L56 212 Q60 224 76 228 L72 244 Q42 240 36 220 Z" fill="#efe6d4" stroke-width="2"/>
+    <path d="M42 216 Q50 220 58 218 M44 228 Q54 232 62 230" stroke="#b8ae9a" stroke-width="1.2" fill="none"/>
+    <path d="M70 226 Q82 220 90 232 Q88 246 76 246 Q68 238 70 226 Z" fill="#efe6d4" stroke-width="2"/>
+    <path d="M82 226 L84 238 M88 232 L86 242" stroke="#b8ae9a" stroke-width="1.2" fill="none"/>
+    <!-- far arm: hand raised to the collarbone -->
+    <path d="M126 158 Q152 174 158 212 L144 216 Q140 188 120 170 Z" fill="#9c7a58" stroke-width="2"/>
+    <path d="M142 218 Q158 216 160 206 Q154 180 134 162 L120 172 Q136 184 142 206 Z" fill="#d6ccb8" stroke-width="2"/>
+    <path d="M148 204 L156 200 M146 214 L156 210" stroke="#b8ae9a" stroke-width="1.2" fill="none"/>
+    <path d="M114 160 Q126 152 136 162 Q134 178 122 178 Q112 172 114 160 Z" fill="#d6ccb8" stroke-width="2"/>
+    <path d="M118 166 L124 172 M124 162 L130 168" stroke="#b8ae9a" stroke-width="1.2" fill="none"/>
+
+    <g transform="translate(4 0) rotate(6 100 132)">
+    <path d="M84 72 Q74 42 78 12 Q82 4 88 12 Q94 42 96 72 Z" fill="url(#hare_ear)"/>
+    <path d="M85 68 Q80 42 82 20 Q85 16 88 22 Q92 44 93 68 Z" fill="#e0b8b0" stroke-width="1.5"/>
+    <path d="M112 72 Q122 46 126 22 Q122 18 116 24 Q108 46 104 72 Z" fill="#b38d68"/>
+    <path d="M112 68 Q118 46 122 28 Q118 26 115 30 Q110 48 108 68 Z" fill="#d9a9a4" stroke-width="1.5"/>
+    <path d="M80 34 Q84 28 90 30 M118 38 Q116 34 112 36" stroke="#7a5c44" stroke-width="1.2" fill="none"/>
+    <path d="M70 96 Q70 64 100 62 Q130 64 130 96 Q130 124 110 130 Q100 134 90 130 Q70 124 70 96 Z" fill="url(#hare_fur)" stroke-width="2.5"/>
+    <g transform="translate(6 0)">
+    <ellipse cx="84" cy="106" rx="9" ry="7" fill="#e8d4b8" stroke="none"/>
+    <ellipse cx="116" cy="106" rx="9" ry="7" fill="#d2b898" stroke="none"/>
+    <path d="M76 84 l-3 4 M82 74 l-2 4 M120 74 l2 4 M124 84 l3 4" stroke="#8a6a4a" stroke-width="1.2" fill="none"/>
+    <ellipse cx="100" cy="112" rx="12" ry="8" fill="#e8d4b8" stroke="none"/>
+    <path d="M100 100 L100 106" stroke="#8a6a4a" stroke-width="1" fill="none"/>
+    <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
+    </g>
+    <g transform="translate(3 0)">
+    <path d="M72 74 Q100 66 128 74 L128 80 Q100 72 72 80 Z" fill="#c4828a" stroke-width="1.8"/>
+    <path d="M122 72 Q134 52 146 40 Q140 58 130 76 Z" fill="#efe6d4" stroke-width="1.8"/>
+    <path d="M126 70 Q134 58 140 48" stroke="#b8ae9a" stroke-width="1" fill="none"/>
+    <circle cx="104" cy="76" r="2.5" fill="#e8c77a" stroke-width="1"/>
+    </g>
+    </g>
+  </g>
+</svg>

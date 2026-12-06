@@ -6,9 +6,9 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import roomkit
 H_UNITS = 2.35   # whole canvas; an adult (head top ~y 45) is ~2.1 units, doors are 2.3
-def place(x, z):
+def place(x, z, size=1.0):
     fx, fy = roomkit.P(x, 0, z)
-    scale = roomkit.F * H_UNITS / (roomkit.CAM_Z - z) / 420
+    scale = roomkit.F * H_UNITS * size / (roomkit.CAM_Z - z) / 420
     w, h = 200 * scale, 420 * scale
     return [round(fx - w / 2), round(fy - 405 * scale), round(w), round(h)]
 if __name__ == "__main__":

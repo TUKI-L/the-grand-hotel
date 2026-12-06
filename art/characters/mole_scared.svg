@@ -15,64 +15,70 @@
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <!-- shadow on the floor, falling to the right -->
-    <ellipse cx="110" cy="405" rx="66" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="114" cy="403" rx="56" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
 
-    <!-- legs: dark trousers with a crease -->
-    <path d="M68 300 L96 300 L94 394 L66 394 Z" fill="#2a2530"/>
-    <path d="M104 300 L132 300 L134 394 L106 394 Z" fill="#211d27"/>
-    <path d="M70 304 L68 390" stroke="#3d3644" stroke-width="2.5" fill="none"/>
-    <path d="M130 304 L132 390" stroke="#332e3a" stroke-width="2.5" fill="none"/>
-    <path d="M82 310 L81 390 M119 310 L120 390" stroke="#3d3644" stroke-width="1.2" fill="none"/>
-    <!-- black shoes with shine -->
-    <path d="M54 399 Q54 390 66 390 L94 391 Q100 395 98 402 L58 404 Q54 403 54 399 Z" fill="#1e1b18"/>
-    <path d="M102 402 Q100 395 106 391 L134 390 Q146 390 146 399 Q146 403 142 404 Z" fill="#1e1b18"/>
-    <path d="M62 395 Q70 392 78 393" stroke="#a39a8e" stroke-width="2" fill="none"/>
-    <path d="M118 393 Q126 392 132 394" stroke="#6b6259" stroke-width="2" fill="none"/>
+    <!-- free leg (far): knee bent forward, foot turned out -->
+    <path d="M102 302 L136 300 Q138 326 132 348 L146 396 L122 398 L108 352 Q103 330 102 302 Z" fill="#211d27"/>
+    <path d="M134 306 Q135 328 130 348 L143 392" stroke="#332e3a" stroke-width="2.5" fill="none"/>
+    <path d="M119 312 Q121 332 120 350 L132 392" stroke="#3d3644" stroke-width="1.2" fill="none"/>
+    <!-- standing leg (near): straight, foot under the body -->
+    <path d="M64 294 L100 300 Q100 350 100 394 L76 394 Q70 346 64 294 Z" fill="#2a2530"/>
+    <path d="M67 300 Q72 346 78 390" stroke="#3d3644" stroke-width="2.5" fill="none"/>
+    <path d="M85 306 Q87 350 88 390" stroke="#3d3644" stroke-width="1.2" fill="none"/>
+    <!-- black shoes in 3/4, toes to the right -->
+    <path d="M70 397 Q70 388 81 388 L100 389 Q111 392 112 399 Q112 404 106 404 L75 404 Q70 403 70 397 Z" fill="#1e1b18"/>
+    <path d="M118 401 Q118 392 129 392 L145 392 Q157 395 159 402 Q159 407 153 407 L123 407 Q118 406 118 401 Z" fill="#1e1b18"/>
+    <path d="M77 394 Q86 391 96 392" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <path d="M128 397 Q137 395 146 396" stroke="#6b6259" stroke-width="2" fill="none"/>
 
-    <!-- smoking jacket: plum quilted silk, cord belt -->
-    <path d="M50 210 Q52 190 74 186 L126 186 Q148 190 150 210 L158 300 Q100 324 42 300 Z" fill="url(#mole_jacket)"/>
-    <!-- quilting lines -->
-    <path d="M56 226 L78 296 M68 214 L90 296 M132 214 L110 296 M144 226 L122 296" stroke="#2e1d2b" stroke-width="1.1" fill="none" opacity="0.7"/>
-    <path d="M60 252 L60 292 M140 252 L140 292 M48 262 L52 288 M152 262 L148 288" stroke="#7d5a72" stroke-width="1" fill="none" opacity="0.6"/>
+    <!-- smoking jacket: plum quilted silk, near side wider -->
+    <path d="M48 212 Q50 192 72 188 L126 186 Q148 190 152 208 L158 300 Q104 322 52 298 Q58 270 50 250 Q44 232 48 212 Z" fill="url(#mole_jacket)"/>
+    <path d="M56 226 L78 296 M68 214 L90 296 M136 214 L114 296 M148 226 L126 296" stroke="#2e1d2b" stroke-width="1.1" fill="none" opacity="0.7"/>
     <path d="M56 200 Q54 240 60 290" stroke="#7d5a72" stroke-width="1.5" fill="none" opacity="0.7"/>
-    <path d="M142 214 Q146 256 140 296" stroke="#2e1d2b" stroke-width="2" fill="none" opacity="0.8"/>
+    <path d="M146 214 Q150 256 144 296" stroke="#2e1d2b" stroke-width="2" fill="none" opacity="0.8"/>
+    <!-- cord belt -->
+    <path d="M52 266 Q104 284 152 266" fill="none" stroke="#8a6a4a" stroke-width="3.2"/>
 
-    <!-- arms: sleeves -->
-    <path d="M52 204 Q36 240 40 270 L58 272 Q60 240 66 212 Z" fill="#4e3146"/>
-    <path d="M148 204 Q164 240 160 270 L142 272 Q140 240 134 212 Z" fill="#3a2536"/>
-    <path d="M44 240 Q50 244 56 240 M156 240 Q150 244 144 240" stroke="#7d5a72" stroke-width="1.5" fill="none"/>
-    <!-- big pink digging paws with pale claws -->
-    <path d="M30 262 Q30 294 50 298 Q70 296 68 270 Q62 258 48 256 Q34 256 30 262 Z" fill="#e3a2aa" stroke-width="2.5"/>
-    <path d="M170 262 Q170 294 150 298 Q130 296 132 270 Q138 258 152 256 Q166 256 170 262 Z" fill="#cf8c96" stroke-width="2.5"/>
-    <path d="M38 280 Q46 284 54 280 M142 280 Q154 284 162 280" stroke="#b8707c" stroke-width="1.3" fill="none"/>
-    <path d="M36 292 L34 300 M44 296 L43 304 M52 297 L52 305 M60 294 L62 302" stroke="#f0e4d8" stroke-width="2.5"/>
-    <path d="M164 292 L166 300 M156 296 L157 304 M148 297 L148 305 M140 294 L138 302" stroke="#e6d6c8" stroke-width="2.5"/>
-
+    <g transform="translate(6 0)">
     <!-- collar: satin shawl lapels with a sheen line -->
     <path d="M88 186 L66 194 L76 236 L98 262 L98 210 Z" fill="#4a2c40" stroke-width="2.5"/>
-    <path d="M112 186 L134 194 L124 236 L102 262 L102 210 Z" fill="#31202e" stroke-width="2.5"/>
+    <path d="M112 186 L130 192 L122 236 L102 262 L102 210 Z" fill="#31202e" stroke-width="2.5"/>
     <path d="M76 202 L88 240" stroke="#8a6a84" stroke-width="1.4" fill="none"/>
-    <path d="M124 202 L112 240" stroke="#4a2c40" stroke-width="1.4" fill="none"/>
+    <path d="M122 202 L112 240" stroke="#4a2c40" stroke-width="1.4" fill="none"/>
     <!-- cream silk ascot with plum dots -->
     <path d="M88 186 L112 186 L100 230 Z" fill="#e6dccb" stroke-width="2"/>
     <path d="M92 192 Q100 200 108 192 L110 214 L100 228 L90 214 Z" fill="#d8cbb0" stroke-width="1.8"/>
     <circle cx="98" cy="204" r="1.4" fill="#6e4a64" stroke="none"/>
     <circle cx="103" cy="212" r="1.4" fill="#6e4a64" stroke="none"/>
     <circle cx="97" cy="218" r="1.4" fill="#6e4a64" stroke="none"/>
-    <!-- cord belt, tied with ends -->
-    <path d="M54 262 Q100 278 146 262" fill="none" stroke="#8a6a4a" stroke-width="3.2"/>
-    <path d="M98 274 Q94 286 90 298 M102 274 Q106 286 110 298" fill="none" stroke="#8a6a4a" stroke-width="2.6"/>
-    <circle cx="100" cy="273" r="3.4" fill="#8a6a4a" stroke-width="1.5"/>
+    <!-- belt knot and ends -->
+    <path d="M100 278 Q96 290 92 302 M104 278 Q108 290 112 302" fill="none" stroke="#8a6a4a" stroke-width="2.6"/>
+    <circle cx="102" cy="277" r="3.4" fill="#8a6a4a" stroke-width="1.5"/>
+    </g>
 
-    <!-- ears: small and close to the head -->
+    <!-- far arm: elbow out, forearm back to the hip, paw resting on the belt -->
+    <path d="M136 200 Q166 222 170 262 Q168 276 156 280 L134 298 L120 286 L142 268 Q144 238 126 212 Z" fill="#3a2536"/>
+    <path d="M156 236 Q150 240 146 236 M160 252 Q154 256 150 252" stroke="#7d5a72" stroke-width="1.3" fill="none"/>
+    <path d="M110 282 Q120 270 138 278 Q144 292 130 300 Q114 298 110 282 Z" fill="#cf8c96" stroke-width="2.5"/>
+    <path d="M116 296 L114 303 M122 299 L121 306 M129 299 L130 306 M135 296 L138 303" stroke="#e6d6c8" stroke-width="2.3"/>
+    <!-- near arm: elbow out, forearm raised, paw gripping the lapel -->
+    <path d="M64 200 Q34 222 32 262 Q36 276 50 272 L88 252 L78 232 L60 248 Q58 224 78 206 Z" fill="#4e3146"/>
+    <path d="M40 240 Q46 244 52 240 M38 254 Q44 258 50 254" stroke="#7d5a72" stroke-width="1.3" fill="none"/>
+    <path d="M70 232 Q76 220 96 224 Q108 236 102 250 Q90 260 76 252 Q66 244 70 232 Z" fill="#e3a2aa" stroke-width="2.5"/>
+    <path d="M78 246 Q88 250 98 244" stroke="#b8707c" stroke-width="1.3" fill="none"/>
+    <path d="M100 230 L106 228 M103 238 L109 238 M100 246 L105 249" stroke="#f0e4d8" stroke-width="2.3"/>
+
+    <g transform="rotate(-4 104 196)">
+    <!-- ears: small and close to the head (far ear smaller) -->
     <circle cx="68" cy="152" r="5.5" fill="#231f24" stroke-width="2"/>
-    <circle cx="132" cy="152" r="5.5" fill="#1d191e" stroke-width="2"/>
+    <circle cx="128" cy="152" r="4.2" fill="#1d191e" stroke-width="2"/>
 
     <!-- head: short velvety dark fur, round -->
     <path d="M66 170 Q66 128 100 128 Q134 128 134 170 Q134 192 116 196 Q100 200 84 196 Q66 192 66 170 Z" fill="url(#mole_fur)"/>
     <!-- soft fur strokes on the crown -->
     <path d="M88 136 Q92 132 96 136 M104 134 Q108 130 112 134 M96 142 Q100 139 104 142" stroke="#5a525b" stroke-width="1.2" fill="none"/>
     <path d="M72 160 l-3 2 M128 160 l3 2 M74 176 l-3 2 M126 176 l3 2" stroke="#4a4249" stroke-width="1.2"/>
+    <g transform="translate(5 0)">
     <!-- pink snout and nose, drawn over the head -->
     <path d="M89 172 Q100 163 111 172 Q112 183 100 184 Q88 183 89 172 Z" fill="#e3a2aa" stroke-width="2"/>
     <path d="M92 176 Q100 171 108 176" stroke="#b8707c" stroke-width="1" fill="none"/>
@@ -101,5 +107,7 @@
     <path d="M70.5 156 L64 152 M129.5 156 L136 152" stroke="#6b3a5a" stroke-width="3" fill="none"/>
     <path d="M77 149 Q80 146 84 145" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
     <path d="M109 149 Q112 146 116 145" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
+    </g>
+    </g>
   </g>
 </svg>
