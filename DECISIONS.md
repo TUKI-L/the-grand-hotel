@@ -1,0 +1,38 @@
+# Decisions Claude made while Boss was away (2026-12-06)
+
+Boss asked for "the whole game in one run". All of these are Claude's picks: veto or change any of them.
+
+## Story / memories (the swan)
+- N1 table: she laughs as you knock over the sugar. N2 record: "Always Yours", you can't remember her face.
+- N3 letter: you wrote "Meet me in the chapel at nine", never posted it, proposed in person.
+- N3 chapel: rain on the roof, she says "Let's get married here".
+- N3 games room: a DECOY memory (winning at billiards), and you realise it isn't yours. Optional.
+- N4 photo: you rebuild the torn pier photo, but her face is blank.
+- N4 observatory (2nd half, sadder): she names the Swan constellation (Cygnus) as hers: "Look for me there, after." You laughed.
+- N5 dance: the ballroom, she leads, hums "Always yours".
+- N5 library: her last winter, asleep in the armchair, "You never woke her again" (how she died).
+- N6: the walk to the dining room, then the ending (two cups of tea, one untouched) and back to the title.
+
+## Who disappears (deaths)
+- N2 Mr Badger (as before). N3 Mrs Kowalska (warm tea, spilled toward the kitchen) and Captain Lindqvist (sea coat with sand by the pool).
+- N4 Mr Volkov (fur hat in the basement), Mrs Heron, Mrs Gallagher. A stain on the grand staircase runner.
+- N5 only Miss Hare, Old Owl, Monsieur Fabre and Miss Mori are left. N6 nobody.
+
+## Puzzles per night
+- N3: envelope under your door → post-room key → pigeonholes (letter) → put the letter's words in order → chapel key → candles in the window's colour order (blue, rose, gold, white) → memory + games room key.
+- N4: porter's key ring outside your door (laundry, boiler, linen keys) → 3 photo scraps (washing line, coal heap, linen shelves) → frame in your room (you, her, the pier) → tower keys → observatory: star chart → telescope Deneb, Sadr, Gienah, Albireo.
+- N5: no labels. Follow the music: louder the closer you are (music room, then the library).
+- N6: no puzzles.
+
+## Mechanics
+- N3: the writing room, chapel and guest wing "loop" you back the first time(s). The lift can stop at the wrong floor from N3 on.
+- N4: doors sometimes lead to a different room. Faces are blank masks (the face is simply removed).
+- Labels (room titles and hover names) lose letters on N3-4 and are gone on N5-6.
+- Memories are shown as a fade-to-black flashback with the text.
+- Sound: no files yet. A procedural music-box waltz (our own tune) on a crackling record that gets slower, more out of tune and skips more each night. Swap in real public-domain 78s later (needs Boss's OK to download).
+- Your room number: never said; the pigeonhole is just "yours".
+
+## Art / staging
+- Guests sit: Herr Brandt + Mrs Kowalska (back-left table), Mrs Halvorsen (back-right table), Count Moretti (lounge sofa), Old Owl + Prof. Pappas (their armchairs). Mrs Demir stands, lost ("wrong table").
+- Species sizes: bear/horse biggest, mouse smallest (tools/guests.py SIZE).
+- Not drawn: art for the new nights' spots uses existing room art. Clickable areas were placed by eye (check they hit the right objects).

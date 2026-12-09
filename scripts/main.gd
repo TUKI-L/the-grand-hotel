@@ -24,6 +24,7 @@ var curtain_text: Label
 var title_box: VBoxContainer
 var has_art := false
 var busy := false       # a flashback or the ending is playing
+var no_chaos := false   # tests: no random doors / lift floors
 var art_path := ""      # the room svg in use (its _front.svg goes over the guests)
 var front_index := 0    # layer child index just after the last sprite
 const SHADOW_SQUASH := 0.3   # how flat the cast shadow lies on the floor
@@ -456,7 +457,7 @@ func _draw_art_door(d: Dictionary) -> void:
 
 
 func _draw_spots(r: Dictionary) -> void:
-	for s in r.get("spots", []) + Guests.for_room(GameState.room):
+	for s in Guests.for_room(GameState.room) + r.get("spots", []):   # room spots last = on top of guests for clicks
 		if not _spot_visible(s):
 			continue
 		var rc: Array = s["rect"]
@@ -621,7 +622,7 @@ func try_door(id: String) -> void:
 			say(Rooms.LOOP_TEXT[n % Rooms.LOOP_TEXT.size()])
 			return
 	# Night 4: doors don't always lead where they used to.
-	if GameState.stage == 4 and GameState.room_state(id) == "open" and randf() < 0.45:
+	if GameState.stage == 4 and not no_chaos and GameState.room_state(id) == "open" and randf() < 0.45:
 		var opts: Array = []
 		for d in _door_ids(Rooms.get_room(GameState.room)):
 			if d != id and GameState.room_state(d) == "open":
@@ -671,7 +672,7 @@ func run_actions(actions: Array) -> void:
 			"go":
 				GameState.room = a["room"]
 				# From night 3 the old lift sometimes stops at the wrong floor.
-				if GameState.stage >= 3 and randf() < 0.3:
+				if GameState.stage >= 3 and not no_chaos and randf() < 0.3:
 					GameState.room = ["basement_hall", "lobby", "corridor_1", "corridor_2"].pick_random()
 					say("The lift shudders and stops. This isn't the floor you pressed.")
 			"sleep":

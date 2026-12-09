@@ -15,6 +15,7 @@ func _ready() -> void:
 	add_child(main)
 	await get_tree().process_frame
 	main.curtain.visible = false
+	main.no_chaos = true
 	GameState.new_game()
 
 	# ---------- Night 1 ----------
@@ -74,6 +75,56 @@ func _ready() -> void:
 	await get_tree().create_timer(7.0).timeout
 	check(GameState.stage == 3, "sleep -> Night 3")
 
+	# ---- Night 3 ----
+	spot("your_room", "Envelope under the door")
+	walk(["corridor_2", "corridor_1", "writing_room"])
+	spot("writing_room", "Pigeonholes")
+	spot("writing_room", "Writing desk"); seq(["Meet me", "in the chapel", "at nine."])
+	check(GameState.flag("memory_letter") and GameState.has_item("key_chapel"), "letter memory + chapel key")
+	walk(["corridor_1", "chapel"])
+	spot("chapel", "Round window")
+	spot("chapel", "Candles on the altar"); seq(["Blue", "Rose", "Gold", "White"])
+	check(GameState.flag("memory_chapel"), "chapel memory")
+	walk(["corridor_1", "games_room"])
+	spot("games_room", "Billiard table")
+	walk(["corridor_1", "corridor_2", "your_room"])
+	await sleep_to(4)
+
+	# ---- Night 4 ----
+	spot("your_room", "Porter's key ring")
+	walk(["corridor_2", "linen_closet"])
+	spot("linen_closet", "Shelves of linen")
+	walk(["corridor_2", "lift"]); spot("lift", "B")
+	walk(["laundry"]); spot("laundry", "Washing line")
+	walk(["basement_hall", "boiler_room"]); spot("boiler_room", "Coal heap")
+	walk(["basement_hall", "lift"]); spot("lift", "2")
+	walk(["your_room"])
+	spot("your_room", "Torn photo frame"); seq(["A grey sleeve", "A white wing", "The pier"])
+	check(GameState.flag("memory_photo") and GameState.has_item("key_top"), "photo memory + tower keys")
+	walk(["corridor_2", "top_landing", "observatory"])
+	spot("observatory", "Star chart")
+	spot("observatory", "Telescope"); seq(["Deneb", "Sadr", "Gienah", "Albireo"])
+	walk(["top_landing", "corridor_2", "your_room"])
+	await sleep_to(5)
+
+	# ---- Night 5 ----
+	walk(["corridor_2", "lift"]); spot("lift", "G")
+	walk(["music_room"])
+	spot("music_room", "Gramophone")
+	check(GameState.flag("memory_dance") and GameState.has_item("key_library"), "dance memory + library key")
+	walk(["lobby", "library"])
+	spot("library", "Armchair by the window")
+	walk(["lobby", "lift"]); spot("lift", "2")
+	walk(["your_room"])
+	await sleep_to(6)
+
+	# ---- Night 6 ----
+	check(GameState.room_state("music_room") == "forgotten", "night 6: rooms forgotten")
+	walk(["corridor_2", "lift"]); spot("lift", "G")
+	walk(["dining_room"])
+	spot("dining_room", "Your table")
+	check(main.busy, "ending plays")
+
 	# ---------- every room has art and every door/spot has a click area ----------
 	for id in Rooms.DATA:
 		var has := ResourceLoader.exists("res://art/rooms/%s.svg" % id)
@@ -92,6 +143,14 @@ func _ready() -> void:
 	else:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_PATH))
 	get_tree().quit()
+
+
+func sleep_to(n: int) -> void:
+	while main.busy:
+		await get_tree().create_timer(0.5).timeout
+	spot("your_room", "Bed")
+	await get_tree().create_timer(7.0).timeout
+	check(GameState.stage == n, "sleep -> Night %d" % n)
 
 
 func check(ok: bool, what: String) -> void:
@@ -135,5 +194,8 @@ func walk(path: Array) -> void:
 		if r.get("back", "") == to:
 			main.go_to(to)
 		else:
-			main.try_door(to)
+			for i in 4:   # night 3 corridors loop: keep walking
+				main.try_door(to)
+				if GameState.room == to:
+					break
 		check(GameState.room == to, "entered " + to)

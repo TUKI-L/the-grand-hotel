@@ -86,14 +86,8 @@
 
     <!-- head: lowered to the seated height, bowed forward a little -->
     <g transform="translate(0 62) rotate(7 106 130)">
-    <path d="M114 240 Q118 232 128 236 Q136 244 130 252 Q122 256 116 250 Q112 246 114 240 Z" fill="#5e4429" stroke-width="2"/>
-    <path d="M112 242 L108 240 M114 248 L110 249" stroke="#bfa56a" stroke-width="1.6"/>
-
-    <!-- head group: tilted, turned to the right -->
-    <g transform="translate(0 6) rotate(5 106 130)">
     <path d="M52 66 L44 24 L72 46 Z" fill="#6e4f30" stroke-width="2.5"/>
     <path d="M146 66 L152 28 L128 46 Z" fill="#5e4429" stroke-width="2.5"/>
-    <g transform="translate(6 0)">
     <ellipse cx="100" cy="84" rx="56" ry="48" fill="url(#owl_feather)"/>
     <path d="M60 60 l4 -6 l4 6 M80 42 l4 -6 l4 6 M100 38 l4 -6 l4 6 M120 42 l4 -6 l4 6 M140 60 l4 -6 l4 6" stroke="#4a3320" stroke-width="1.5" fill="none"/>
     <path d="M58 112 l4 -6 l4 6 M142 112 l4 -6 l4 6 M66 124 l4 -6 l4 6 M134 124 l4 -6 l4 6 M100 126 l4 -6 l4 6" stroke="#4a3320" stroke-width="1.5" fill="none"/>
@@ -134,6 +128,12 @@
       <path d="M96 112 Q100 116 104 112" fill="#8f4a4c" stroke="none"/>
     </g>
 
+    <!-- hooked beak, pointing down -->
+    <path d="M93 96 Q100 94 107 96 Q106 108 100 114 Q101 106 96 103 Z" fill="#bfa56a" stroke-width="2"/>
+
+    <!-- brass monocle over the right eye (on top of the faces) -->
+    <circle cx="120" cy="80" r="17" fill="#dfe9ee" fill-opacity="0.12" stroke="#b08d57" stroke-width="2.4"/>
+    <path d="M103 80 L106 80 M134 80 L137 80" stroke="#b08d57" stroke-width="1.2" fill="none"/>
     </g>
     </g>
     </g>

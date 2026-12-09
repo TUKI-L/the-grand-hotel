@@ -4,7 +4,7 @@ Godot 4.7.2, GDScript, 2D point-and-click puzzle game. Boss is a hobby dev.
 
 ## Working with Boss
 - Boss comes up with the ideas, Claude builds. Ask open questions; only offer options when asked. Don't invent story/content without checking.
-- Always number questions (continue from the last number used; we're at 51) so Boss can answer "31. yes".
+- Always number questions (continue from the last number used; we're at 69) so Boss can answer "31. yes".
 - Casual tone. Money in euro. Be usage efficient: short replies, small slices, no re-explaining.
 - Make sure the plan is clear before coding.
 - Godot exe (console): `C:\Users\tukil\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`
@@ -58,12 +58,21 @@ Wake in your room → explore → find memory objects → solve puzzle → memor
 - Stage 1: photo ("1931") → drawer code → glasses; luggage tags → hang 4 keys on hooks (Heron 12, Badger 23, Hare 21, Owl 9) → leftover pool key; menu card → set the table (spoon, bread plate, teacup, flower) → first swan memory; mosaic → pool valves (shell, fish, wave, moon) → white feather. Sleep requires memory_table + got_feather.
 - Stage 2: Mr Badger missing; note at reception + cufflink (7) + footprints (4) + table 2 → code 742 opens Room 23: blood stain, pocket watch "1931" (memories mixing), record piece. 3 record pieces (lounge, Room 23, pool drain) → gramophone plays "your song". Sleep requires got_watch + memory_record.
 
+## Characters & guests (built)
+- Sources `tools/characters/<id>.svg` (+ `<id>_sit.svg`), faces split by `tools/split_faces.py` into art/characters (`_sad/_scared/_laughing/_blank`). Brief: `tools/CHARACTERS.md` (v2 poses + recipe; templates badger.svg, pig_sit.svg).
+- `tools/guests.py` = guest list (room, x/z, sit, stages, line) -> `scripts/guests.gd`. Species sizes in SIZE. `--preview`, `--check`.
+- Occlusion: roomkit tags every part with depth; `tools/layers/<room>.json`; guests.py writes `art/rooms/occ/<room>__<id>.svg` (nearer furniture, drawn over that guest). Re-run room script, then guests.py.
+- Engine draws a cast shadow per sprite. `sh tools/shots.sh [--night=N] rooms...` = in-game screenshots.
+- Test: `godot --headless --path . res://tests/flow_test.tscn` plays Nights 1-6 to the ending.
+
+## Nights 3-6 (built, Claude's picks, see DECISIONS.md)
+- Engine: LOOPS (night 3), shuffled doors (4), lift wrong floor (3+), fade_text labels, blank masks (4+), `memory` flashback action, `ending` action, WAKE_TEXT, `scripts/sound.gd` procedural record (night 5: louder near SOUND_TARGET).
+
 ## Next steps
-1. Boss playtests Stages 1-2 and reports bugs/feel.
+1. Boss reviews DECISIONS.md and playtests all nights.
 2. Art: Boss wants a cheap model (Haiku) to draw SVGs from one shared style guide (palette, line weight, how animals look). Godot loads SVG directly. Redo weak key pieces with a stronger model.
 3. Characters on screen (animals), memory flashback presentation.
 4. Music/sound: public domain 78s, looped, more crackle per stage.
-5. Stages 3-6.
 
 ## Organisation
 - Git repo (local only, no off-site backup yet). Commit after each working slice.

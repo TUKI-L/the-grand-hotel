@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
+  <!-- Count Moretti (stag), SITTING on an invisible sofa, seat at y 322. 3/4 turn to the viewer's right, lounging back:
+       legs crossed at the knee (near leg over far), near paw on the thigh, far arm stretched out along the sofa back. Accent: sage. -->
+  <defs>
+    <linearGradient id="stag_coat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#2e2925"/><stop offset="0.5" stop-color="#1f1b18"/><stop offset="1" stop-color="#151311"/>
+    </linearGradient>
+    <linearGradient id="stag_fur" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#9a7456"/><stop offset="0.55" stop-color="#7d5b41"/><stop offset="1" stop-color="#5e4330"/>
+    </linearGradient>
+    <linearGradient id="stag_legs" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7d5b41"/><stop offset="1" stop-color="#4f3a2a"/>
+    </linearGradient>
+    <linearGradient id="stag_antler" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d8c7a4"/><stop offset="0.6" stop-color="#b59d75"/><stop offset="1" stop-color="#8a7452"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="130" cy="405" rx="26" ry="3.5" fill="#1e1b18" opacity="0.35" stroke="none"/>
+    <ellipse cx="170" cy="391" rx="18" ry="2.5" fill="#1e1b18" opacity="0.2" stroke="none"/>
+
+    <!-- coat tail beside the near thigh -->
+    <path d="M46 314 L34 366 L50 358 L60 332 Z" fill="#1c1815"/>
+    <path d="M44 326 L39 352" stroke="#2e2925" stroke-width="1.5" fill="none"/>
+
+    <!-- far leg (planted): trouser, brown fur ankle, shoe -->
+    <path d="M118 366 L144 366 L143 392 L120 392 Z" fill="#4a3628"/>
+    <path d="M141 368 L140 390" stroke="#3a2a1f" stroke-width="2" fill="none"/>
+    <path d="M116 344 L146 344 L144 368 L118 368 Z" fill="#1c1815"/>
+    <path d="M143 348 L142 366" stroke="#3a322b" stroke-width="2.5" fill="none"/>
+    <path d="M116 350 Q131 364 146 350 L146 358 Q131 371 116 358 Z" fill="#141110" opacity="0.6" stroke="none"/>
+    <path d="M114 401 Q114 392 125 392 L142 392 Q155 395 157 402 Q157 407 151 407 L119 407 Q114 406 114 401 Z" fill="#1e1b18"/>
+    <path d="M124 397 Q133 395 144 396" stroke="#6b6259" stroke-width="2" fill="none"/>
+
+    <g transform="rotate(-5 100 322)">
+    <!-- coat torso, flaring onto the seat -->
+    <path d="M48 256 Q48 238 70 233 L126 226 Q146 226 150 242 L162 322 Q106 340 40 324 Q50 296 48 276 Q44 262 48 256 Z" fill="url(#stag_coat)"/>
+    <path d="M56 264 Q54 292 52 316" stroke="#3d3530" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M150 268 Q158 294 156 318" stroke="#0f0d0c" stroke-width="2" fill="none" opacity="0.8"/>
+    </g>
+
+    <!-- far thigh (underneath), foreshortened -->
+    <path d="M112 312 Q106 336 120 350 Q146 360 164 346 Q172 330 166 312 Z" fill="#1c1815"/>
+    <path d="M118 316 Q114 330 124 340 Q146 348 162 338 Q168 326 164 316 Z" fill="#38322e" stroke="none"/>
+    <path d="M124 330 Q144 338 164 328" stroke="#4a433e" stroke-width="1.2" fill="none"/>
+
+    <!-- near leg crossed over: shin angled forward, foot raised and pointing right -->
+    <path d="M118 346 L146 338 L170 368 L150 380 Z" fill="#2a2420"/>
+    <path d="M144 344 L164 368" stroke="#4a4038" stroke-width="2" fill="none"/>
+    <path d="M150 366 L170 366 L168 378 L152 380 Z" fill="#7d5b41" stroke-width="2"/>
+    <path d="M150 378 Q152 369 163 369 L180 372 Q190 378 188 386 Q186 391 180 391 L156 389 Q150 385 150 378 Z" fill="#1e1b18"/>
+    <path d="M158 374 Q168 372 178 375" stroke="#a39a8e" stroke-width="2" fill="none"/>
+    <!-- near thigh over the top: lit top plane, folds, light arc at the knee -->
+    <path d="M44 310 Q38 334 58 346 Q100 358 146 344 Q158 330 148 308 Z" fill="#2a2420"/>
+    <path d="M50 314 Q48 330 62 338 Q100 348 142 336 Q152 326 144 312 Z" fill="#4a4038" stroke="none"/>
+    <path d="M60 332 Q100 344 140 332" stroke="#5f574f" stroke-width="1.2" fill="none"/>
+    <path d="M70 322 Q96 330 130 322" stroke="#5f574f" stroke-width="1.2" fill="none"/>
+    <path d="M126 344 Q140 346 148 336" stroke="#6b6259" stroke-width="1.5" fill="none"/>
+
+    <g transform="rotate(-5 100 322)">
+    <!-- waistcoat on the lap -->
+    <path d="M90 262 L122 262 L126 318 L116 328 L107 319 L98 328 L88 319 Z" fill="#e0d6c2"/>
+    <path d="M116 266 L120 316" stroke="#b8ae9a" stroke-width="2" fill="none"/>
+    <g transform="translate(0 58)">
+    <path d="M90 234 Q106 242 122 234 L124 252 Q106 260 88 252 Z" fill="#7e8f74" stroke-width="2"/>
+    <path d="M92 238 Q106 245 120 238 M91 244 Q106 251 121 244" stroke="#5d6b55" stroke-width="1.2" fill="none"/>
+    <path d="M98 242 L96 250 M105 245 L105 253 M113 242 L115 250" stroke="#a3b294" stroke-width="1" fill="none"/>
+    <path d="M93 172 L119 170 L118 210 L94 210 Z" fill="#efe6d4"/>
+    <path d="M100 174 L100 208 M112 173 L112 208" stroke="#c9bfab" stroke-width="1.2" fill="none"/>
+    <circle cx="106" cy="194" r="2.2" fill="#b08d57" stroke-width="1"/>
+    <circle cx="106" cy="204" r="2.2" fill="#b08d57" stroke-width="1"/>
+    <path d="M93 172 L80 166 L76 180 L92 186 Z" fill="#f2ecdf" stroke-width="1.8"/>
+    <path d="M119 170 L131 166 L134 179 L118 185 Z" fill="#e2d8c4" stroke-width="1.8"/>
+    <path d="M93 172 L70 181 L94 254 L96 206 Z" fill="#2a2420"/>
+    <path d="M119 170 L137 177 L118 250 L116 206 Z" fill="#1a1714"/>
+    <path d="M76 188 L91 240" stroke="#5a4e46" stroke-width="1.5" fill="none"/>
+    <path d="M131 184 L119 236" stroke="#2e2925" stroke-width="1.5" fill="none"/>
+    <path d="M80 198 l6 -2" stroke="#1e1b18" stroke-width="1.5"/>
+    <path d="M106 178 L90 170 Q87 178 90 187 Z M106 178 L121 171 Q124 178 121 186 Z" fill="#1e1b18" stroke-width="2"/>
+    <path d="M93 174 L99 178 M118 174 L113 178" stroke="#4a4038" stroke-width="1.2"/>
+    <rect x="102" y="174" width="8" height="8" rx="2" fill="#2a2420" stroke-width="1.5"/>
+    <path d="M124 192 Q130 185 136 192 Q138 199 130 201 Q122 199 124 192 Z" fill="#a3b294" stroke-width="2"/>
+    <path d="M127 192 Q130 189 134 192 M126 196 Q130 194 135 196" stroke="#7e8f74" stroke-width="1.2" fill="none"/>
+    <path d="M56 216 L60 208 L64 215 L68 209 L71 218 Z" fill="#e8dfcc" stroke-width="1.5"/>
+    <path d="M54 218 L73 220" stroke="#1e1b18" stroke-width="2"/>
+    </g>
+
+    <!-- near arm: elbow out, forearm forward, paw resting on the thigh -->
+    <path d="M66 234 Q38 246 28 288 Q34 308 58 320 L70 308 Q50 296 44 286 Q48 266 58 254 Z" fill="#2a2420"/>
+    <path d="M32 274 Q38 278 44 274 M36 260 Q42 262 46 258" stroke="#3d3530" stroke-width="1.5" fill="none"/>
+    <path d="M54 320 L60 308 L74 312 L70 324 Z" fill="#e8dfcc" stroke-width="2"/>
+    <circle cx="64" cy="316" r="2" fill="#c9cdd2" stroke-width="1"/>
+    <path d="M68 320 Q70 311 81 311 Q92 313 92 322 Q90 330 79 330 Q68 329 68 320 Z" fill="#7d5b41"/>
+    <path d="M86 324 L91 325 M84 328 L89 330 M80 330 L83 333" stroke="#2a2420" stroke-width="1.5"/>
+
+    <!-- far arm: stretched out along the sofa back, wrist loose, paw hanging over the top -->
+    <path d="M140 238 Q166 226 180 236 Q190 248 188 270 L174 272 Q172 258 164 254 Q152 250 140 258 Z" fill="#1a1714"/>
+    <path d="M158 240 Q160 246 156 250 M170 238 Q172 244 168 248" stroke="#2e2925" stroke-width="1.5" fill="none"/>
+    <path d="M172 266 L190 266 L191 277 L173 279 Z" fill="#d2c8b4" stroke-width="2"/>
+    <circle cx="182" cy="272" r="2" fill="#a9adb2" stroke-width="1"/>
+    <path d="M174 279 Q174 295 183 297 Q193 293 191 279 Z" fill="#5e4330"/>
+    <path d="M178 294 L177 299 M183 296 L183 301 M188 294 L189 299" stroke="#2a2420" stroke-width="1.5"/>
+
+    <!-- head: lowered to the seated height, tipped back with a lazy half-smirk of a tilt -->
+    <g transform="translate(0 58) rotate(7 100 164)">
+    <!-- ears: near ear out, far ear smaller and set in -->
+    <path d="M70 98 Q46 88 34 68 Q52 66 70 82 Z" fill="#5e4330" stroke-width="2.5"/>
+    <path d="M130 96 Q148 88 158 74 Q144 72 130 84 Z" fill="#4a3628" stroke-width="2.5"/>
+    <path d="M66 90 Q54 82 44 74 Q56 76 66 84 Z" fill="#d8c7a4" stroke-width="1.2"/>
+    <path d="M134 90 Q144 84 150 78 Q142 78 134 85 Z" fill="#c4b08c" stroke-width="1.2"/>
+
+    <!-- antlers: near one full, far one smaller (3/4) -->
+    <g transform="translate(-4 0)">
+    <path d="M82 84 Q78 60 82 38 Q84 24 78 12 Q86 22 88 34 Q89 50 88 66 Z" fill="url(#stag_antler)"/>
+    <path d="M82 56 Q72 48 64 50 Q68 44 78 46 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M82 38 Q74 30 68 32 Q72 24 82 30 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M84 24 Q78 14 82 8 Q86 14 88 22 Z" fill="url(#stag_antler)" stroke-width="2"/>
+    <path d="M84 40 L86 46" stroke="#6b5a40" stroke-width="1" fill="none"/>
+    </g>
+    <g transform="translate(120 84) scale(0.86) translate(-116 -84)">
+    <path d="M116 84 Q120 60 116 38 Q114 24 120 12 Q112 22 110 34 Q109 50 110 66 Z" fill="url(#stag_antler)"/>
+    <path d="M116 56 Q126 48 134 50 Q130 44 120 46 Z" fill="url(#stag_antler)" stroke-width="2.3"/>
+    <path d="M116 38 Q124 30 130 32 Q126 24 116 30 Z" fill="url(#stag_antler)" stroke-width="2.3"/>
+    <path d="M114 24 Q120 14 116 8 Q112 14 110 22 Z" fill="url(#stag_antler)" stroke-width="2.3"/>
+    </g>
+
+    <!-- head: near cheek fuller -->
+    <path d="M58 118 Q58 78 100 70 Q140 78 140 116 Q140 132 130 146 L126 160 Q118 170 102 172 Q82 170 72 160 L68 146 Q58 134 58 118 Z" fill="url(#stag_fur)"/>
+    <path d="M68 100 Q80 82 98 80 Q92 96 86 108 Q74 108 68 100 Z" fill="#b08660" stroke="none"/>
+    <path d="M82 84 Q80 92 82 100 M98 80 L98 90 M114 84 Q116 92 114 100" stroke="#5e4330" stroke-width="1.3" fill="none"/>
+    <path d="M62 124 l-4 3 M62 134 l-4 3 M66 144 l-4 3 M136 124 l4 3 M136 134 l4 3" stroke="#4a3628" stroke-width="1.5" fill="none"/>
+    <g transform="translate(6 0)">
+    <path d="M80 140 Q100 132 120 140 Q124 156 116 168 Q108 174 100 174 Q92 174 84 168 Q76 156 80 140 Z" fill="#e6d9c2" stroke="none"/>
+    <path d="M82 156 Q100 148 118 156" stroke="#b8a68a" stroke-width="1.2" fill="none"/>
+    <path d="M90 150 Q90 142 100 142 Q110 142 110 150 Q108 158 100 158 Q92 158 90 150 Z" fill="#2a2420" stroke-width="2"/>
+    <path d="M95 150 Q96 152 97 150 M103 150 Q104 152 105 150" stroke="#8a8174" stroke-width="1" fill="none"/>
+    <path d="M100 158 L100 162" fill="none" stroke-width="2"/>
+    <circle cx="88" cy="154" r="0.9" fill="#6b5a40" stroke="none"/>
+    <circle cx="112" cy="154" r="0.9" fill="#6b5a40" stroke="none"/>
+
+    <g id="face_sad">
+      <circle cx="82" cy="118" r="5" fill="#e8dfcc" stroke="none"/>
+      <circle cx="116" cy="118" r="4.5" fill="#d8d0c2" stroke="none"/>
+      <circle cx="83" cy="120" r="3" fill="#1e1b18" stroke="none"/>
+      <circle cx="117" cy="120" r="2.7" fill="#1e1b18" stroke="none"/>
+      <path d="M76.5 117 Q82 111 87.5 117 Z M111 117 Q116 111 121 117 Z" fill="#3a2a1f" stroke="none"/>
+      <path d="M76 107 L88 102 M110 102 L122 107" stroke="#4a3628" stroke-width="2" fill="none"/>
+      <path d="M95 169 Q100 165 105 169" fill="none" stroke-width="1.8"/>
+      <path d="M82 124 Q81 130 82 133" stroke="#8fb0c8" stroke-width="1.5" fill="none"/>
+    </g>
+    </g>
+    </g>
+    </g>
+  </g>
+</svg>

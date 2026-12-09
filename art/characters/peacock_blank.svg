@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" width="200" height="420">
-  <!-- Lady peacock, neutral. Canvas 200x420, feet at the bottom centre (100, 405).
-       Light comes from the upper left: right sides are shaded. Accent: muted teal. -->
+  <!-- Lady peacock, v2 standing: 3/4 turn to the viewer's right, weight on the near foot, far foot forward under the hem,
+       near glove holds the folded fan at her hip, far glove rests at her pearls, head tilted. Accent: muted teal. -->
   <defs>
     <linearGradient id="peacock_gown" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#4f8a85"/><stop offset="0.5" stop-color="#3b6e6a"/><stop offset="1" stop-color="#244a48"/>
@@ -16,9 +16,7 @@
     </linearGradient>
   </defs>
   <g stroke="#1e1b18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <!-- shadow on the floor, falling to the right -->
-    <ellipse cx="110" cy="405" rx="70" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
-
+    <ellipse cx="112" cy="404" rx="60" ry="8" fill="#1e1b18" opacity="0.35" stroke="none"/>
     <!-- tail feathers: a low fan behind her, lens-shaped, with eye-spots -->
     <path d="M100 300 Q40 236 4 262 Q56 300 100 300 Z" fill="#3a7f7a" stroke-width="2.5"/>
     <path d="M 100 300 Q 160 236 196 262 Q 144 300 100 300 Z" fill="#3a7f7a" stroke-width="2.5"/>
@@ -36,8 +34,7 @@
     <circle cx="180" cy="352" r="4.5" fill="#4f9089" stroke-width="1.4"/><circle cx="180" cy="352" r="1.8" fill="#2c4f5c" stroke="none"/>
     <circle cx="36" cy="380" r="4.5" fill="#6aa9a0" stroke-width="1.4"/><circle cx="36" cy="380" r="1.8" fill="#2c4f5c" stroke="none"/>
     <circle cx="164" cy="380" r="4.5" fill="#4f9089" stroke-width="1.4"/><circle cx="164" cy="380" r="1.8" fill="#2c4f5c" stroke="none"/>
-
-    <!-- gown skirt: sequinned, floor length, with a train -->
+    <g transform="translate(4 0)">
     <path d="M70 270 L130 270 Q150 340 162 402 Q100 412 38 402 Q50 340 70 270 Z" fill="url(#peacock_gown)"/>
     <path d="M78 290 Q72 340 62 396" stroke="#7fb3ab" stroke-width="1.5" fill="none" opacity="0.7"/>
     <path d="M122 292 Q130 340 140 396" stroke="#1c3c3a" stroke-width="2" fill="none" opacity="0.8"/>
@@ -52,14 +49,8 @@
     </g>
     <!-- gown hem, a little ruffled on the floor -->
     <path d="M38 402 Q70 410 100 404 Q130 410 162 402" fill="none" stroke="#1c3c3a" stroke-width="2"/>
-
-    <!-- feet: teal satin pumps, peeking out under the hem -->
-    <path d="M76 396 Q76 388 86 388 L94 389 Q98 393 96 402 L80 404 Q76 402 76 396 Z" fill="#1e1b18"/>
-    <path d="M104 402 Q102 393 108 389 L116 388 Q124 388 124 396 Q124 402 120 404 Z" fill="#1e1b18"/>
-    <path d="M80 395 Q86 392 92 393" stroke="#a9b8b5" stroke-width="1.8" fill="none"/>
-    <path d="M110 393 Q116 392 120 395" stroke="#7d8f8c" stroke-width="1.8" fill="none"/>
-
-    <!-- bodice: fitted, satin sheen and a sweetheart neckline -->
+    </g>
+    <g transform="translate(4 0)">
     <path d="M74 200 Q70 230 70 270 L130 270 Q130 230 126 200 Q100 210 74 200 Z" fill="#2f5e5b"/>
     <path d="M80 214 Q78 240 80 262" stroke="#6aa39b" stroke-width="1.5" fill="none" opacity="0.8"/>
     <path d="M120 214 Q122 240 120 262" stroke="#1c3c3a" stroke-width="1.5" fill="none" opacity="0.8"/>
@@ -67,40 +58,49 @@
     <rect x="72" y="258" width="56" height="10" rx="2" fill="#3f7a75" stroke-width="2"/>
     <circle cx="100" cy="263" r="3.2" fill="#b08d57" stroke-width="1.2"/>
     <circle cx="90" cy="263" r="1.6" fill="#a9d6cc" stroke="none"/><circle cx="110" cy="263" r="1.6" fill="#a9d6cc" stroke="none"/>
+    </g>
 
-    <!-- arms: long satin gloves, ending at the wrists -->
-    <path d="M74 206 Q52 240 56 282 L68 284 Q70 246 82 214 Z" fill="#3b6e6a"/>
-    <path d="M126 206 Q148 240 144 282 L132 284 Q130 246 118 214 Z" fill="#244a48"/>
-    <path d="M60 230 Q64 234 68 230 M58 252 Q62 256 66 252" stroke="#6aa39b" stroke-width="1.3" fill="none"/>
-    <path d="M140 230 Q136 234 132 230 M142 252 Q138 256 134 252" stroke="#1c3c3a" stroke-width="1.3" fill="none"/>
-    <!-- gloves: cream satin, with fingers -->
-    <path d="M52 282 Q50 296 56 300 L66 300 Q72 292 70 280 Q60 278 52 282 Z" fill="#e8dfcc"/>
-    <path d="M148 282 Q150 296 144 300 L134 300 Q128 292 130 280 Q140 278 148 282 Z" fill="#d2c8b4"/>
-    <path d="M58 290 L58 296 M63 288 L63 296 M140 290 L140 296 M137 288 L137 296" stroke="#b8ae9a" stroke-width="1.2"/>
+    <!-- feet under the hem: near foot flat, far foot turned out and forward -->
+    <path d="M70 396 Q70 388 80 388 L96 389 Q102 393 100 402 L74 404 Q70 402 70 396 Z" fill="#1e1b18"/>
+    <path d="M114 400 Q114 392 124 392 L140 393 Q152 397 154 405 Q154 408 148 408 L118 407 Q114 405 114 400 Z" fill="#1e1b18"/>
+    <path d="M76 395 Q84 392 94 393" stroke="#a9b8b5" stroke-width="1.8" fill="none"/>
+    <path d="M122 397 Q132 395 142 398" stroke="#7d8f8c" stroke-width="1.8" fill="none"/>
 
-    <!-- folded feather fan held at her right side (viewer's left), low, with a few spokes -->
-    <path d="M44 300 L26 258 Q34 240 48 250 Q56 268 52 292 Z" fill="url(#peacock_fan)" stroke-width="2.5"/>
-    <path d="M34 264 Q40 262 44 276 M40 252 Q44 258 48 272" stroke="#7fb3ab" stroke-width="1.3" fill="none"/>
-    <circle cx="36" cy="254" r="3.5" fill="#6aa9a0" stroke-width="1.5"/><circle cx="36" cy="254" r="1.4" fill="#2c4f5c" stroke="none"/>
-    <path d="M44 296 Q46 302 52 302" stroke="#b08d57" stroke-width="2" fill="none"/>
+    <!-- near arm: elbow out, forearm in, glove holding the folded fan at the hip -->
+    <path d="M60 330 L88 282 L100 292 L74 344 Q66 352 58 346 Q54 338 60 330 Z" fill="url(#peacock_fan)" stroke-width="2.5"/>
+    <path d="M70 318 L82 326 M64 330 L76 338" stroke="#7fb3ab" stroke-width="1.3" fill="none"/>
+    <circle cx="62" cy="340" r="3" fill="#6aa9a0" stroke-width="1.4"/>
+    <path d="M80 208 Q48 232 44 264 Q50 288 80 292 L90 276 Q68 272 66 260 Q70 238 92 216 Z" fill="#3b6e6a"/>
+    <path d="M52 244 Q58 248 62 244 M50 262 Q56 266 62 262" stroke="#6aa39b" stroke-width="1.3" fill="none"/>
+    <path d="M76 280 L92 270 L98 284 L82 294 Z" fill="#e8dfcc" stroke-width="1.5"/>
+    <path d="M84 280 Q92 274 100 280 Q106 290 98 298 Q88 300 84 292 Q80 286 84 280 Z" fill="#e8dfcc"/>
+    <path d="M92 296 L90 301 M97 296 L97 301" stroke="#b8ae9a" stroke-width="1.2"/>
+    <path d="M86 288 Q92 284 98 288" stroke="#b08d57" stroke-width="2" fill="none"/>
 
-    <!-- neck: slim, pale teal -->
+    <!-- far arm: elbow out, forearm up, glove resting at the pearls -->
+    <path d="M126 208 Q158 228 158 266 Q150 280 138 270 Q134 250 118 238 L122 224 Q136 236 142 248 Q142 228 122 216 Z" fill="#244a48"/>
+    <path d="M150 238 Q146 242 142 238 M152 254 Q148 258 144 254" stroke="#1c3c3a" stroke-width="1.3" fill="none"/>
+    <path d="M110 240 L124 232 L130 244 L116 252 Z" fill="#d2c8b4" stroke-width="1.5"/>
+    <path d="M106 230 Q108 218 118 218 Q128 220 126 232 Q122 242 112 242 Q104 238 106 230 Z" fill="#d2c8b4"/>
+    <path d="M110 220 L108 214 M116 218 L116 212 M122 220 L124 214" stroke="#b8ae9a" stroke-width="1.2"/>
+
+    <g transform="translate(4 0)">
     <path d="M88 146 L88 196 Q100 204 112 196 L112 146 Z" fill="#5c8f88"/>
     <path d="M92 170 Q100 176 108 170" stroke="#3e6f6a" stroke-width="1.2" fill="none"/>
     <!-- pearl choker -->
     <path d="M84 178 Q100 190 116 178" stroke="#e8dfcc" stroke-width="2.2" fill="none"/>
     <circle cx="90" cy="183" r="1.8" fill="#f2ead8" stroke-width="0.8"/><circle cx="100" cy="186" r="1.8" fill="#f2ead8" stroke-width="0.8"/><circle cx="110" cy="183" r="1.8" fill="#f2ead8" stroke-width="0.8"/>
-
-    <!-- ears: small, hidden under the crest; keep a soft shape -->
+    </g>
+    <!-- head group: tilted, turned to the viewer's right -->
+    <g transform="rotate(5 106 152)">
     <path d="M72 98 Q66 108 72 118 Q78 110 78 100 Z" fill="#3f6f8e" stroke-width="2"/>
     <path d="M128 98 Q134 108 128 118 Q122 110 122 100 Z" fill="#2d5470" stroke-width="2"/>
-
-    <!-- head: blue-teal, slim jaw, feathered cheeks -->
     <path d="M72 112 Q70 80 100 74 Q130 80 128 112 Q128 136 116 148 Q108 156 100 157 Q92 156 84 148 Q72 136 72 112 Z" fill="url(#peacock_head)"/>
     <path d="M76 118 Q80 136 92 146 Q86 134 82 120 Z" fill="#2a5470" stroke="none" opacity="0.8"/>
     <path d="M124 118 Q120 136 108 146 Q114 134 118 120 Z" fill="#1e4058" stroke="none" opacity="0.8"/>
     <path d="M76 96 l-4 3 M80 90 l-3 4 M124 96 l4 3 M120 90 l3 4" stroke="#7fb3ab" stroke-width="1.3" fill="none"/>
     <path d="M78 110 l-3 3 M84 124 l-3 3 M122 110 l3 3 M116 124 l3 3" stroke="#7fb3ab" stroke-width="1.1" fill="none"/>
+    <g transform="translate(5 0)">
     <g transform="translate(0 9)">
     <!-- small crest: three curled feather tips on top of the head -->
     <path d="M100 68 Q96 52 90 44 Q98 48 100 62 Z" fill="#3f6f8e" stroke-width="2"/>
@@ -109,9 +109,9 @@
     <circle cx="90" cy="44" r="3" fill="#6aa9a0" stroke-width="1.5"/><circle cx="78" cy="40" r="3" fill="#6aa9a0" stroke-width="1.5"/><circle cx="122" cy="40" r="3" fill="#6aa9a0" stroke-width="1.5"/>
     <circle cx="90" cy="44" r="1.2" fill="#2c4f5c" stroke="none"/><circle cx="78" cy="40" r="1.2" fill="#2c4f5c" stroke="none"/><circle cx="122" cy="40" r="1.2" fill="#2c4f5c" stroke="none"/>
     </g>
-    <!-- beak: small, cream-ochre -->
     <path d="M96 124 Q100 121 104 124 Q102 131 100 133 Q98 131 96 124 Z" fill="#b5a77f" stroke-width="1.5"/>
-
     <!-- face groups: exactly one is kept per exported file (tools/split_faces.py) -->
+    </g>
+    </g>
   </g>
 </svg>

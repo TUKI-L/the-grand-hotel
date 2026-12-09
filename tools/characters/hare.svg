@@ -15,10 +15,10 @@
 
     <ellipse cx="114" cy="406" rx="62" ry="9" fill="#1e1b18" opacity="0.35" stroke="none"/>
     <!-- far leg (free leg): knee forward and in, foot turned out -->
-    <path d="M102 242 L126 238 Q128 280 120 306 Q126 330 132 354 L142 392 L124 394 L108 358 Q104 330 100 310 Q98 276 102 242 Z" fill="#9c7a58" stroke-width="2.5"/>
+    <path d="M100 242 L132 238 Q137 282 126 306 Q130 330 136 354 L146 392 L124 394 L106 358 Q102 330 98 310 Q94 276 100 242 Z" fill="#9c7a58" stroke-width="2.5"/>
     <path d="M114 262 Q114 290 112 306 M118 330 L112 346" stroke="#8a6a4a" stroke-width="1.2" fill="none"/>
     <!-- near leg (standing): long hind leg, weight on it -->
-    <path d="M76 240 L100 242 Q98 280 96 304 L96 388 L82 388 Q80 340 80 304 Q72 274 76 240 Z" fill="url(#hare_fur)" stroke-width="2.5"/>
+    <path d="M72 240 L102 242 Q101 282 99 304 L99 388 L80 388 Q78 340 78 304 Q64 276 72 240 Z" fill="url(#hare_fur)" stroke-width="2.5"/>
     <path d="M90 320 L90 372" stroke="#8a6a4a" stroke-width="1.2" fill="none"/>
     <path d="M82 340 l-3 2 M84 352 l-3 2 M126 350 l3 2" stroke="#7a5c44" stroke-width="1.2" fill="none"/>
     <!-- strap shoes in 3/4 -->

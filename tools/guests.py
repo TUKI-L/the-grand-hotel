@@ -46,7 +46,7 @@ GUESTS = [
     dict(id="frog", name="Mr Wim de Vries", room="grand_staircase", x=3.2, z=1.0, stages=[1, 4],
          line="'De Vries, from Amsterdam!' He taps his boater. 'Is it summer? I packed for summer.'"),
     # ---- elsewhere ----
-    dict(id="otter", name="Captain Erik Lindqvist", room="pool_room", x=-3.8, z=2.2, stages=[1, 2],
+    dict(id="otter", name="Captain Erik Lindqvist", room="pool_room", x=-3.3, z=0.7, stages=[1, 2],
          line="Captain Lindqvist stares at the water. 'Stockholm. I sailed for thirty years. I never liked water I couldn't see the bottom of.'"),
     dict(id="squirrel", name="Mr Angus MacLeod", room="lounge", x=0.9, z=3.0, stages=[1, 4],
          line="Mr MacLeod checks his watch twice. 'Inverness. I'm late for something. Can't for the life of me remember what.'"),
@@ -78,7 +78,7 @@ def sprite_id(g):
 SIZE = dict(bear=1.12, horse=1.12, stag=1.06, heron=1.0, wolf=1.0, hound=0.95, goat=0.95, fox=0.95,
             badger=0.86, pig=0.9, sheep=0.88, peacock=0.9, crow=0.85, cat=0.85, hare=0.85, otter=0.85,
             tortoise=0.8, raccoon=0.8, owl=0.8, stoat=0.7, frog=0.7, squirrel=0.66, hedgehog=0.6,
-            mole=0.62, mouse=0.55, swan=0.95)
+            mole=0.72, mouse=0.55, swan=0.95)
 
 
 def rect(g):
