@@ -105,7 +105,9 @@ func _show_title() -> void:
 	_title_button("Quit", func(): get_tree().quit())
 	var help := Label.new()
 	help.text = "Click things to look at them. What you carry is used by itself.
-H: hint    Esc: menu    F11: fullscreen"
+H: hint    Esc: menu    F11: fullscreen
+
+version " + str(ProjectSettings.get_setting("application/config/version", "?"))
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.custom_minimum_size = Vector2(240, 0)

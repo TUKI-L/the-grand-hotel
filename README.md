@@ -1,18 +1,23 @@
-# The Grand Hotel (working title)
+# The Grand Hotel
 
-Godot 4.7, 2D point-and-click. Open `project.godot` in Godot and press F5.
+A sad, strange point-and-click puzzle game. You are an old fox in a grey suit who has lived in a 1930s hotel forever. Every night the hotel, the guests and your memories fall apart a little more. Six nights, about 3 hours.
 
-## How it's built
-- `scripts/rooms.gd`: every room, item and clickable spot as data. Add rooms and puzzles here.
-- `scripts/game_state.gd`: stage (night), inventory, flags, unlocked rooms, autosave.
-- `scripts/main.gd`: draws the current room and runs the actions.
+## Download (Windows)
 
-## Unlocking, then locking
-- A room is open from the start, or unlocks with its key.
-- `lock_stage` makes it "forgotten" from that night on: the door shows "?" and won't open.
+**[Download the newest version](https://github.com/TUKI-L/the-grand-hotel/releases/latest)**: get `TheGrandHotel.zip`, unzip it, double-click `TheGrandHotel.exe`. No install needed.
 
-## Art
-Put `art/rooms/<room_id>.svg` (or `<room_id>_s<stage>.svg`) here and it replaces the grey box.
+Windows may warn "Windows protected your PC" because the game isn't signed: click **More info → Run anyway**.
 
-## Debug keys
-F1 previous night, F2 next night, F3 unlock all rooms, F4 new game.
+Your save is kept between versions.
+
+## Controls
+
+Click things to look at them. What you carry is used by itself.
+**H** hint · **Esc** menu · **F11** fullscreen
+
+## Versions
+
+See [Releases](https://github.com/TUKI-L/the-grand-hotel/releases) for what changed in each version.
+
+---
+Made with Godot 4.7.
