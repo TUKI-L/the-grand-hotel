@@ -23,6 +23,8 @@ var curtain: ColorRect
 var curtain_text: Label
 var title_box: VBoxContainer
 var has_art := false
+var post: ColorRect
+var memory_img: TextureRect
 var busy := false       # a flashback or the ending is playing
 var no_chaos := false   # tests: no random doors / lift floors
 var art_path := ""      # the room svg in use (its _front.svg goes over the guests)
@@ -57,6 +59,8 @@ func _ready() -> void:
 			GameState.stage = int(arg.substr(8))
 		elif arg.begins_with("--flag="):
 			GameState.set_flag(arg.substr(7))
+		elif arg == "--memory":   # dev: show a flashback (for screenshots)
+			_memory.call_deferred("A memory: rain on the chapel roof, the two of you soaked and laughing too loud. She squeezes your hand. 'Here,' she says.")
 	if dev:
 		curtain.visible = false
 		refresh()
@@ -175,6 +179,14 @@ func _build_ui() -> void:
 	layer.size = Vector2(W, H)
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(layer)
+	# Full-screen night effect over the room and guests (scripts/night.gdshader).
+	post = ColorRect.new()
+	post.size = Vector2(W, H)
+	post.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pm := ShaderMaterial.new()
+	pm.shader = load("res://scripts/night.gdshader")
+	post.material = pm
+	add_child(post)
 	hint = Label.new()
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
@@ -356,6 +368,7 @@ func refresh() -> void:
 	# Art made for a specific night keeps its own colours; shared art drains with the nights.
 	var own := ResourceLoader.exists("res://art/rooms/%s_s%d.svg" % [id, GameState.stage])
 	(art.material as ShaderMaterial).set_shader_parameter("fade", 0.0 if own else fade)
+	(post.material as ShaderMaterial).set_shader_parameter("night", GameState.stage)
 	hint.text = ""
 
 	title.text = fade_text(r.get("name", id))
@@ -583,18 +596,47 @@ func fade_text(t: String) -> String:
 ## A memory flashback: the room fades away, the memory is told, the room comes back.
 func _memory(text: String) -> void:
 	busy = true
+	_memory_look(true)
 	await _fade_to_black(text)
-	await get_tree().create_timer(2.5 + text.length() * 0.035).timeout
+	await get_tree().create_timer(3.0 + text.length() * 0.045).timeout
 	await _fade_from_black(text)
+	_memory_look(false)
 	busy = false
+
+
+## Flashbacks: warm sepia instead of black, her faded figure, smaller wrapped text.
+func _memory_look(on: bool) -> void:
+	if memory_img == null:
+		memory_img = TextureRect.new()
+		memory_img.texture = load("res://art/characters/swan.svg")
+		memory_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		memory_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		memory_img.position = Vector2(W - 330, 150)
+		memory_img.size = Vector2(240, 504)
+		memory_img.modulate = Color(1, 0.93, 0.8, 0.28)
+		memory_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		curtain.add_child(memory_img)
+		curtain.move_child(memory_img, 0)
+	memory_img.visible = on
+	curtain.color = Color(0.2, 0.15, 0.1, 1) if on else Color(0.03, 0.025, 0.02, 1)
+	curtain_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if on else TextServer.AUTOWRAP_OFF
+	curtain_text.add_theme_font_size_override("font_size", 28 if on else 44)
+	curtain_text.size = Vector2(820, 300) if on else Vector2(W, 120)
+	curtain_text.position = Vector2(120, H / 2 - 150) if on else Vector2(0, H / 2 - 120)
 
 
 func _ending() -> void:
 	busy = true
+	_memory_look(true)
+	memory_img.modulate.a = 0.0
 	await _fade_to_black("You sit down at your table. Two cups of tea.")
 	await get_tree().create_timer(4.0).timeout
 	curtain_text.text = "One of them stays untouched."
+	create_tween().tween_property(memory_img, "modulate:a", 0.35, 3.0)
 	await get_tree().create_timer(5.0).timeout
+	create_tween().tween_property(memory_img, "modulate:a", 0.0, 3.0)
+	await get_tree().create_timer(3.0).timeout
+	_memory_look(false)
 	curtain_text.text = "The Grand Hotel"
 	await get_tree().create_timer(4.0).timeout
 	GameState.new_game()
