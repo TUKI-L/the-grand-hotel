@@ -78,12 +78,9 @@
     <path d="M86 288 Q92 284 98 288" stroke="#b08d57" stroke-width="2" fill="none"/>
 
     <!-- far arm: elbow out, forearm up, glove resting at the pearls -->
-    <path d="M126 208 Q158 228 158 266 Q150 280 138 270 Q134 250 118 238 L122 224 Q136 236 142 248 Q142 228 122 216 Z" fill="#244a48"/>
+    <path d="M126 208 Q158 226 158 264 Q152 278 140 270 L113 220 L123 212 L144 248 Q142 228 122 216 Z" fill="#244a48"/>
     <path d="M150 238 Q146 242 142 238 M152 254 Q148 258 144 254" stroke="#1c3c3a" stroke-width="1.3" fill="none"/>
-    <path d="M110 240 L124 232 L130 244 L116 252 Z" fill="#d2c8b4" stroke-width="1.5"/>
-    <path d="M106 230 Q108 218 118 218 Q128 220 126 232 Q122 242 112 242 Q104 238 106 230 Z" fill="#d2c8b4"/>
-    <path d="M110 220 L108 214 M116 218 L116 212 M122 220 L124 214" stroke="#b8ae9a" stroke-width="1.2"/>
-
+    <path d="M110 219 L122 210 L128 220 L116 228 Z" fill="#d2c8b4" stroke-width="1.5"/>
     <g transform="translate(4 0)">
     <path d="M88 146 L88 196 Q100 204 112 196 L112 146 Z" fill="#5c8f88"/>
     <path d="M92 170 Q100 176 108 170" stroke="#3e6f6a" stroke-width="1.2" fill="none"/>
@@ -91,6 +88,10 @@
     <path d="M84 178 Q100 190 116 178" stroke="#e8dfcc" stroke-width="2.2" fill="none"/>
     <circle cx="90" cy="183" r="1.8" fill="#f2ead8" stroke-width="0.8"/><circle cx="100" cy="186" r="1.8" fill="#f2ead8" stroke-width="0.8"/><circle cx="110" cy="183" r="1.8" fill="#f2ead8" stroke-width="0.8"/>
     </g>
+    <!-- far glove: slim, fingers together, tips lightly touching the pearls -->
+    <path d="M115 221 Q108 214 107 205 Q106 196 109 190 Q111 186 114 188 Q117 191 117 197 L120 201 Q125 207 123 215 Q120 221 115 221 Z" fill="#d2c8b4" stroke-width="2.4"/>
+    <path d="M110.5 194 L111.5 204 M114 192 L114.6 201" stroke="#a89d86" stroke-width="1.1" fill="none"/>
+    <path d="M120 207 Q123 203 121 199" stroke="#a89d86" stroke-width="1.1" fill="none"/>
     <!-- head group: tilted, turned to the viewer's right -->
     <g transform="rotate(5 106 152)">
     <path d="M72 98 Q66 108 72 118 Q78 110 78 100 Z" fill="#3f6f8e" stroke-width="2"/>

@@ -60,6 +60,25 @@ const STAGE_GOALS := {
 	5: ["memory_dance", "memory_chair"],
 }
 
+## H key: a gentle nudge toward the first unfinished goal of the night (or a step before it).
+const HINTS := [
+	["got_glasses", "Everything is a blur. The photo on your wall has a year on it. Your desk drawer has a little lock."],
+	["got_pool_key", "The luggage in the lobby has name tags. The key board downstairs is missing four keys."],
+	["memory_table", "Read the menu card in the dining room. Then set your table the way she liked."],
+	["pool_drained", "There's a pool behind the narrow door in the lounge. The floor mosaic shows an order."],
+	["got_feather", "Look into the empty pool."],
+	["room23_open", "Mr Badger's room has a new code: his cufflink, the steps from the water, his table. Check the reception note, the 1st floor corridor, the pool and the dining room."],
+	["got_watch", "Room 23 is open now. Look around it."],
+	["memory_record", "A record is broken into three pieces: the lounge sofa, Room 23, the pool drain. Then the gramophone."],
+	["memory_letter", "Something was slid under your door. The post room is on the 1st floor. If the corridor loops, keep walking."],
+	["memory_chapel", "The chapel window shows the colours in order. Light the candles."],
+	["memory_photo", "The porter's keys open the laundry, the boiler room and the linen closet. Three scraps of photo. Then the frame in your room: you, her, the pier."],
+	["memory_stars", "The tower keys lead up the stairs from the 2nd floor. The star chart in the observatory names her stars."],
+	["memory_dance", "Listen. The music is louder the closer you get. Start on the ground floor."],
+	["memory_chair", "The music moved. A key came with the record. Follow it again."],
+	["tea_made", "She'd want tea. The kitchen is behind the dining room."],
+]
+
 ## Night 3: going into these rooms loops you back where you were, this many times.
 const LOOPS := {3: {"writing_room": 2, "chapel": 1, "guest_wing": 1}}
 const LOOP_TEXT := [

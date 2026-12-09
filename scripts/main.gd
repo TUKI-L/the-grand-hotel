@@ -104,7 +104,7 @@ func _show_title() -> void:
 	_title_button("Quit", func(): get_tree().quit())
 	var help := Label.new()
 	help.text = "Click things to look at them. What you carry is used by itself.
-Esc: menu    F11: fullscreen"
+H: hint    Esc: menu    F11: fullscreen"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.custom_minimum_size = Vector2(240, 0)
@@ -659,6 +659,35 @@ func _ending() -> void:
 	_show_title()
 
 
+func _hint() -> String:
+	var goals: Array = Rooms.STAGE_GOALS.get(GameState.stage, [])
+	if GameState.stage == 6:
+		goals = ["tea_made"]
+	var order: Array = []
+	for h in Rooms.HINTS:
+		order.append(h[0])
+	for goal in goals:
+		if GameState.flag(goal):
+			continue
+		# give the hint for the earliest unfinished step that leads to this goal
+		var gi := order.find(goal)
+		for i in range(maxi(gi, 0) + 1):
+			var h: Array = Rooms.HINTS[i]
+			if i == gi or (gi >= 0 and _same_night(h[0], goal) and not GameState.flag(h[0])):
+				if not GameState.flag(h[0]):
+					return "(Hint) " + h[1]
+	if GameState.stage < 6:
+		return "(Hint) You've done what you needed tonight. Go back to bed."
+	return "(Hint) Your table in the dining room."
+
+
+## Steps that belong to the same night as a goal (so hints don't jump back to old nights).
+func _same_night(step: String, goal: String) -> bool:
+	var nights := {"got_glasses": 1, "got_pool_key": 1, "memory_table": 1, "pool_drained": 1, "got_feather": 1,
+		"room23_open": 2, "got_watch": 2, "memory_record": 2}
+	return nights.get(step, 0) == nights.get(goal, -1)
+
+
 func say(text: String) -> void:
 	msg.text = text
 
@@ -803,6 +832,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key and key.pressed and (key.keycode == KEY_F11 or (key.keycode == KEY_ENTER and key.alt_pressed)):
 		var fs := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fs else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
+	# H: a hint for the first thing still to do tonight.
+	if key and key.pressed and key.keycode == KEY_H and not curtain.visible:
+		say(_hint())
 		return
 	# Esc: back to the title screen (it is also the pause menu; the game is saved all the time).
 	if key and key.pressed and key.keycode == KEY_ESCAPE and not busy:

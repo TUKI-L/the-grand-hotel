@@ -19,6 +19,7 @@ func _ready() -> void:
 	GameState.new_game()
 
 	# ---------- Night 1 ----------
+	check(main._hint().contains("blur"), "night 1 first hint")
 	spot("your_room", "Photo on the wall")
 	spot("your_room", "Locked drawer"); code("1931")
 	check(GameState.has_item("glasses"), "drawer gives glasses")
@@ -76,6 +77,7 @@ func _ready() -> void:
 	check(GameState.stage == 3, "sleep -> Night 3")
 
 	# ---- Night 3 ----
+	check(main._hint().contains("under your door"), "night 3 hint")
 	spot("your_room", "Envelope under the door")
 	walk(["corridor_2", "corridor_1", "writing_room"])
 	spot("writing_room", "Pigeonholes")
