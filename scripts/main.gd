@@ -100,6 +100,15 @@ func _show_title() -> void:
 		_title_button("Continue  (Night %d)" % GameState.stage, func(): _start(false))
 	_title_button("New game", func(): _start(true))
 	_title_button("Quit", func(): get_tree().quit())
+	var help := Label.new()
+	help.text = "Click things to look at them. What you carry is used by itself.
+Esc: menu    F11: fullscreen"
+	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help.custom_minimum_size = Vector2(240, 0)
+	help.modulate = Color(0.95, 0.88, 0.72, 0.5)
+	help.add_theme_font_size_override("font_size", 15)
+	title_box.add_child(help)
 
 
 func _title_button(text: String, cb: Callable) -> void:
@@ -772,6 +781,11 @@ func _sleep() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
+	# F11 / Alt+Enter: fullscreen on/off.
+	if key and key.pressed and (key.keycode == KEY_F11 or (key.keycode == KEY_ENTER and key.alt_pressed)):
+		var fs := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fs else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
 	# Esc: back to the title screen (it is also the pause menu; the game is saved all the time).
 	if key and key.pressed and key.keycode == KEY_ESCAPE and not busy:
 		if code_panel.visible or seq_panel.visible:
