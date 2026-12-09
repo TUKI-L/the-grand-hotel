@@ -105,6 +105,8 @@ func _ready() -> void:
 	spot("writing_room", "Writing desk"); seq(["Meet me", "in the chapel", "at nine."])
 	check(GameState.flag("memory_letter") and GameState.has_item("key_chapel"), "letter memory + chapel key")
 	walk(["corridor_1", "chapel"])
+	spot("chapel", "Pews")
+	check(GameState.flag("keepsake_3") and main.msg.text.contains("3 of 5") == false and main.msg.text.contains("of 5"), "keepsake counted")
 	spot("chapel", "Round window")
 	spot("chapel", "Candles on the altar"); seq(["Blue", "Rose", "Gold", "White"])
 	check(GameState.flag("memory_chapel"), "chapel memory")
@@ -215,7 +217,9 @@ func check(ok: bool, what: String) -> void:
 ## Use a visible spot by its label, as if clicked.
 func spot(room: String, label: String) -> void:
 	check(GameState.room == room, "in %s before '%s'" % [room, label])
-	for s in Rooms.get_room(room).get("spots", []):
+	var all: Array = Rooms.get_room(room).get("spots", []).duplicate()
+	all.reverse()   # the last spot is on top in the game, so it gets the click
+	for s in all:
 		if s.get("label") == label and main._spot_visible(s):
 			main.run_spot(s)
 			return

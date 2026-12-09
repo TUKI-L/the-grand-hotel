@@ -117,6 +117,21 @@ const LOOP_TEXT := [
 ## Night 5: the music comes from this room until that memory is found (scripts/sound.gd).
 const SOUND_TARGET := {"memory_dance": "music_room", "memory_kettle": "kitchen", "memory_chair": "library"}
 ## What you notice when you wake up each night.
+## Night title cards.
+const NIGHT_NAMES := {1: "The full house", 2: "The empty chair", 3: "The long corridor", 4: "Faces", 5: "The music", 6: "Tea"}
+
+## The fox's diary, shown when you go to sleep after night N. It falls apart as the nights go on.
+const DIARY := {
+	1: "Dear diary. A lovely evening. The hotel is full and the band played our song. I set two places at dinner again, out of habit. Tomorrow I must find her lilies a sunnier spot.",
+	2: "Mr Badger did not come down to dinner. Nobody seems to mind. I found his glove. I keep thinking about the water. I set two places again. Is that strange?",
+	3: "The corridor went on and on tonight. I wrote her a letter. I don't remember posting it. What was the town on the last postcard? It was on the tip of my",
+	4: "The guests have no faces now. I tried to draw hers. I had it, I had it. Her eyes were. Her eyes were. I'll remember in the morning.",
+	5: "music in the walls. kettel. two cups. who is the secnd cup for. it is twenty past nine. it is always twenty past",
+}
+
+## Optional keepsakes of hers, one hidden each night (1-5). Finding all of them changes the ending a little.
+const KEEPSAKES := 5
+
 const WAKE_TEXT := {
 	2: "You wake up. The hotel is quieter tonight. Someone is missing.",
 	3: "You wake up. The corridors feel longer than they should.",
@@ -210,6 +225,8 @@ const DATA := {
 					{"do": "say", "text": "Folded into a pillowcase: a scrap of photograph. Planks of a pier, and the sea."}]},
 			{"label": "Laundry basket", "rect": [690, 450, 120, 150],
 				"do": [{"do": "say", "text": "Sheets from Room 23. Nobody has changed them."}]},
+			{"label": "Laundry basket", "rect": [690, 450, 120, 150], "stages": [4, 4], "hide_flag": "keepsake_4",
+				"do": [{"do": "flag", "flag": "keepsake_4"}, {"do": "keepsake", "text": "At the bottom of the basket: a handkerchief with a little swan stitched in the corner. It still smells of lilies."}]},
 		],
 	},
 	"sun_terrace": {"name": "Sun terrace", "floor": "second", "color": "#c2a46e", "open": true, "lock_stage": 4, "back": "corridor_2",
@@ -374,6 +391,8 @@ const DATA := {
 				"do": [{"do": "say", "text": "Four little flames. Nobody else comes in here."}]},
 			{"label": "Pews", "rect": [156, 470, 414, 150],
 				"do": [{"do": "say", "text": "Two people could sit here for hours and say nothing. You did, once."}]},
+			{"label": "Pews", "rect": [156, 470, 414, 150], "stages": [3, 3], "hide_flag": "keepsake_3",
+				"do": [{"do": "flag", "flag": "keepsake_3"}, {"do": "keepsake", "text": "In a hymn book on the front pew, a pressed lily marks a page. Her lily. You close the book around it and keep it."}]},
 		],
 	},
 
@@ -406,6 +425,8 @@ const DATA := {
 			{"label": "Note at reception", "rect": [940, 440, 240, 130], "stages": [2, 2],
 				"needs": "glasses", "fail": "A folded note. Too small to read without glasses.",
 				"do": [{"do": "say", "text": "'Room 23: new code. His cufflink, then the steps from the water, then his table.' The handwriting shakes."}]},
+			{"label": "Pile of luggage", "rect": [80, 440, 260, 130], "stages": [5, 5], "hide_flag": "keepsake_5",
+				"do": [{"do": "flag", "flag": "keepsake_5"}, {"do": "keepsake", "text": "At the bottom of the pile, a small white suitcase. Her initials have worn away. Inside, folded very small: a ticket for two to the summer ball."}]},
 		],
 	},
 	"dining_room": {
@@ -493,11 +514,11 @@ const DATA := {
 				"do": [{"do": "take", "item": "record_piece_1"}, {"do": "take", "item": "record_piece_2"}, {"do": "take", "item": "record_piece_3"},
 					{"do": "flag", "flag": "memory_record"},
 					{"do": "memory", "text": "You fit the pieces together. It crackles, skips, then plays: 'Always Yours'. Your song. You remember her humming it. You can't remember her face."}]},
+			{"label": "Gramophone", "rect": [500, 420, 280, 110], "show_flag": "memory_record",
+				"do": [{"do": "say", "text": "The record turns and turns. The song loops, a little more broken each time."}]},
 			{"label": "Gramophone", "rect": [500, 420, 280, 110], "stages": [5, 5], "show_flag": "memory_record", "hide_flag": "memory_dance",
 				"do": [{"do": "give", "item": "key_library"}, {"do": "flag", "flag": "memory_dance"},
 					{"do": "memory", "text": "The music was coming from here. A memory: a ballroom, your song. She leads, you step on her feet, she doesn't mind. 'Always yours,' she hums. In the record sleeve: the library key. Somewhere else, the music starts again."}]},
-			{"label": "Gramophone", "rect": [500, 420, 280, 110], "show_flag": "memory_record",
-				"do": [{"do": "say", "text": "The record turns and turns. The song loops, a little more broken each time."}]},
 			{"label": "Piano", "rect": [810, 280, 190, 230], "stages": [4, 4], "hide_flag": "memory_song", "needs": "song_words", "fail": "An upright piano. You cannot remember a single tune.",
 				"do": [{"do": "sequence", "prompt": "Her song, in pieces. Put the words back in order.", "options": ["and the lights are low.", "Always yours,", "has gone home,", "when the band"], "answer": ["Always yours,", "when the band", "has gone home,", "and the lights are low."], "fail": "It does not sing. Try again.", "then": [{"do": "take", "item": "song_words"}, {"do": "flag", "flag": "memory_song"}, {"do": "memory", "text": "You play it with one finger. 'Always yours, when the band has gone home, and the lights are low.' A memory: she wrote it for you the night the hotel closed for winter. You never learned the second verse. She never wrote one."}]}]},
 		],
@@ -516,6 +537,10 @@ const DATA := {
 				"do": [{"do": "say", "text": "The lilies have died. All of them, all at once, overnight."}]},
 			{"label": "Hanging fern", "rect": [770, 170, 90, 130],
 				"do": [{"do": "say", "text": "It turns slowly on its chain, though there is no wind in here."}]},
+			{"label": "Hanging fern", "rect": [770, 170, 90, 130], "stages": [1, 1], "hide_flag": "keepsake_1",
+				"do": [{"do": "flag", "flag": "keepsake_1"}, {"do": "keepsake", "text": "Tucked into the fern pot: a hairpin with a tiny pearl on it. Hers. You put it in your breast pocket."}]},
+			{"label": "Two chairs", "rect": [410, 390, 340, 220], "stages": [2, 2], "hide_flag": "keepsake_2",
+				"do": [{"do": "flag", "flag": "keepsake_2"}, {"do": "keepsake", "text": "Down the side of her chair: one gardening glove, still dusty with soil. You keep it."}]},
 		],
 	},
 

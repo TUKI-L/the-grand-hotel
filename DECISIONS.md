@@ -58,3 +58,9 @@ Boss asked for "the whole game in one run". All of these are Claude's picks: vet
 - N5: the attic clock (twenty past nine) is now required.
 - N6: lay the white feather on her chair before the tea ending.
 - New click areas were placed by eye on the existing art.
+
+## Experience round (2026-12-09)
+- Each night has a title card: The full house / The empty chair / The long corridor / Faces / The music / Tea.
+- Going to sleep shows a page of the fox's diary, written out slowly; it gets more broken each night (misspellings and unfinished sentences on N4-5).
+- Optional keepsakes of hers, one hidden each night 1-5: hairpin (conservatory fern), gardening glove (her conservatory chair), pressed lily (chapel pews), swan handkerchief (linen basket), ticket for two to the summer ball (lobby luggage). Finding all 5 adds a moment to the ending: "For a moment, her tea is warm."
+- Text appears letter by letter.

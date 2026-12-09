@@ -25,6 +25,7 @@ var title_box: VBoxContainer
 var has_art := false
 var post: ColorRect
 var sound: Node
+var say_tween: Tween
 var memory_img: TextureRect
 var busy := false       # a flashback or the ending is playing
 var no_chaos := false   # tests: no random doors / lift floors
@@ -127,7 +128,7 @@ func _start(fresh: bool) -> void:
 	if fresh:
 		GameState.new_game()
 	refresh()
-	await _fade_from_black("Night %d" % GameState.stage)
+	await _fade_from_black("Night %d  ·  %s" % [GameState.stage, Rooms.NIGHT_NAMES.get(GameState.stage, "")])
 	if fresh or GameState.stage == 1:
 		say("You wake up. The hotel is warm and full of music.")
 
@@ -649,6 +650,18 @@ func _ending() -> void:
 	curtain_text.text = "One of them stays untouched."
 	create_tween().tween_property(memory_img, "modulate:a", 0.35, 3.0)
 	await get_tree().create_timer(5.0).timeout
+	var found := 0
+	for i in range(1, Rooms.KEEPSAKES + 1):
+		if GameState.flag("keepsake_%d" % i):
+			found += 1
+	if found == Rooms.KEEPSAKES:
+		curtain_text.text = "You lay her things beside her cup: the hairpin, the glove, the lily, the handkerchief, the ticket.
+For a moment, her tea is warm."
+		create_tween().tween_property(memory_img, "modulate:a", 0.7, 3.0)
+		await get_tree().create_timer(7.0).timeout
+	elif found > 0:
+		curtain_text.text = "You lay what you found of hers beside her cup."
+		await get_tree().create_timer(4.0).timeout
 	create_tween().tween_property(memory_img, "modulate:a", 0.0, 3.0)
 	await get_tree().create_timer(3.0).timeout
 	_memory_look(false)
@@ -695,6 +708,12 @@ func _same_night(step: String, goal: String) -> bool:
 
 func say(text: String) -> void:
 	msg.text = text
+	# letters appear one by one, like someone remembering as they speak
+	msg.visible_ratio = 0.0
+	if say_tween:
+		say_tween.kill()
+	say_tween = create_tween()
+	say_tween.tween_property(msg, "visible_ratio", 1.0, clampf(text.length() * 0.018, 0.2, 1.6))
 
 
 func go_to(id: String) -> void:
@@ -788,6 +807,13 @@ func run_actions(actions: Array) -> void:
 			"ending":
 				_ending()
 				return
+			"keepsake":
+				sound.sfx("pickup")
+				var found := 0
+				for i in range(1, Rooms.KEEPSAKES + 1):
+					if GameState.flag("keepsake_%d" % i):
+						found += 1
+				say("%s  (Something of hers: %d of %d)" % [a["text"], found, Rooms.KEEPSAKES])
 			"sequence":
 				_open_sequence(a)
 				return
@@ -811,6 +837,31 @@ func _submit_code() -> void:
 		say(code_pending.get("fail", "Nothing happens."))
 
 
+## A page of the fox's diary, written out letter by letter on the dark screen.
+func _diary(text: String) -> void:
+	if text == "" or no_chaos:
+		return
+	busy = true
+	curtain_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	curtain_text.add_theme_font_size_override("font_size", 26)
+	curtain_text.size = Vector2(760, 320)
+	curtain_text.position = Vector2((W - 760) / 2.0, H / 2 - 160)
+	curtain_text.modulate = Color(0.85, 0.8, 0.68)
+	curtain_text.text = text
+	curtain_text.visible_ratio = 0.0
+	var t := create_tween()
+	t.tween_property(curtain_text, "visible_ratio", 1.0, text.length() * 0.045)
+	await t.finished
+	await get_tree().create_timer(3.0).timeout
+	var f := create_tween()
+	f.tween_property(curtain_text, "modulate:a", 0.0, 1.2)
+	await f.finished
+	curtain_text.text = ""
+	curtain_text.modulate = Color(0.95, 0.88, 0.72)
+	_memory_look(false)   # restores the normal title-card text layout
+	busy = false
+
+
 func _sleep() -> void:
 	if GameState.stage >= GameState.MAX_STAGE:
 		say("You lie down, but sleep doesn't come anymore.")
@@ -820,6 +871,7 @@ func _sleep() -> void:
 			say("You aren't tired yet. Something in the hotel still needs you.")
 			return
 	await _fade_to_black("")
+	await _diary(Rooms.DIARY.get(GameState.stage, ""))
 	GameState.next_stage()
 	GameState.room = "your_room"
 	GameState.save_game()
