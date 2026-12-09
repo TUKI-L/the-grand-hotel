@@ -36,6 +36,64 @@ func _ready() -> void:
 	playback = player.get_stream_playback()
 
 
+# ---------- one-shot sound effects (made in code too) ----------
+var sfx_player: AudioStreamPlayer
+var sfx_cache := {}
+
+
+func sfx(name: String) -> void:
+	if sfx_player == null:
+		sfx_player = AudioStreamPlayer.new()
+		sfx_player.volume_db = -6.0
+		add_child(sfx_player)
+	if not sfx_cache.has(name):
+		sfx_cache[name] = _make_sfx(name)
+	sfx_player.stream = sfx_cache[name]
+	sfx_player.play()
+
+
+## Build a short sound as 16-bit PCM.
+func _make_sfx(name: String) -> AudioStreamWAV:
+	var rate := 22050
+	var notes: Array = []   # [start s, freq Hz, length s, volume, kind]
+	match name:
+		"click": notes = [[0.0, 1800.0, 0.03, 0.25, "tick"]]
+		"door": notes = [[0.0, 70.0, 0.35, 0.8, "thud"], [0.05, 320.0, 0.4, 0.12, "creak"]]
+		"pickup": notes = [[0.0, 880.0, 0.5, 0.35, "box"], [0.12, 1318.5, 0.6, 0.3, "box"]]
+		"success": notes = [[0.0, 523.3, 0.9, 0.3, "box"], [0.14, 659.3, 0.9, 0.3, "box"], [0.28, 784.0, 0.9, 0.3, "box"], [0.42, 1046.5, 1.2, 0.3, "box"]]
+		"fail": notes = [[0.0, 110.0, 0.4, 0.5, "thud"], [0.0, 116.0, 0.4, 0.3, "thud"]]
+		"locked": notes = [[0.0, 900.0, 0.05, 0.3, "tick"], [0.09, 700.0, 0.05, 0.3, "tick"]]
+	var length := 0.0
+	for n in notes:
+		length = maxf(length, n[0] + n[2])
+	var count := int(length * rate) + 1
+	var buf := PackedFloat32Array()
+	buf.resize(count)
+	for n in notes:
+		var start := int(n[0] * rate)
+		var len := int(n[2] * rate)
+		for i in len:
+			var t := float(i) / rate
+			var env := exp(-t * (40.0 if n[4] == "tick" else (12.0 if n[4] == "thud" else (6.0 if n[4] == "creak" else 4.0))))
+			var v := 0.0
+			match n[4]:
+				"tick": v = randf_range(-1, 1)
+				"thud": v = sin(TAU * n[1] * t) + randf_range(-0.3, 0.3)
+				"creak": v = sin(TAU * (n[1] + sin(t * 30.0) * 40.0) * t) * minf(t * 8.0, 1.0)
+				"box": v = sin(TAU * n[1] * t) + 0.3 * sin(TAU * n[1] * 2.0 * t)
+			if start + i < count:
+				buf[start + i] += v * env * n[3]
+	var data := PackedByteArray()
+	data.resize(count * 2)
+	for i in count:
+		data.encode_s16(i * 2, int(clampf(buf[i], -1.0, 1.0) * 32000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = rate
+	w.data = data
+	return w
+
+
 func _wear() -> float:
 	return clampf((GameState.stage - 1) / 5.0, 0.0, 1.0)
 

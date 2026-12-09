@@ -24,6 +24,7 @@ var curtain_text: Label
 var title_box: VBoxContainer
 var has_art := false
 var post: ColorRect
+var sound: Node
 var memory_img: TextureRect
 var busy := false       # a flashback or the ending is playing
 var no_chaos := false   # tests: no random doors / lift floors
@@ -46,7 +47,8 @@ var seq_picked: Array = []
 func _ready() -> void:
 	_build_ui()
 	_build_curtain()
-	add_child(preload("res://scripts/sound.gd").new())
+	sound = preload("res://scripts/sound.gd").new()
+	add_child(sound)
 	GameState.changed.connect(refresh)
 	refresh()
 	# Dev shortcut: godot -- --room=lobby [--night=2] [--flag=x] skips the title screen.
@@ -305,6 +307,7 @@ func _reset_sequence() -> void:
 
 
 func _pick_sequence(opt: String) -> void:
+	sound.sfx("click")
 	seq_picked.append(opt)
 	seq_progress.text = " → ".join(PackedStringArray(seq_picked))
 	var answer: Array = seq_pending.get("answer", [])
@@ -316,8 +319,10 @@ func _pick_sequence(opt: String) -> void:
 		if str(answer[i]) != seq_picked[i]:
 			correct = false
 	if correct:
+		sound.sfx("success")
 		run_actions(seq_pending.get("then", []))
 	else:
+		sound.sfx("fail")
 		say(seq_pending.get("fail", "Nothing happens."))
 
 
@@ -344,6 +349,7 @@ func _make_hotspot(text: String, rect: Rect2, dim := false) -> Button:
 	var b := Button.new()
 	b.position = rect.position
 	b.size = rect.size
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0, 0, 0, 0.55) if dim else Color(0, 0, 0, 0)
@@ -658,8 +664,14 @@ func say(text: String) -> void:
 
 
 func go_to(id: String) -> void:
+	sound.sfx("door")
 	GameState.room = id
 	GameState.save_game()
+	# a quick dip to black between rooms
+	if is_inside_tree() and post != null:
+		var t := create_tween()
+		modulate = Color(0.3, 0.3, 0.3)
+		t.tween_property(self, "modulate", Color.WHITE, 0.25)
 	refresh()
 
 
@@ -687,6 +699,7 @@ func try_door(id: String) -> void:
 		"open":
 			go_to(id)
 		"forgotten":
+			sound.sfx("locked")
 			say("You stand at the door, but you can't remember what was behind it.")
 		"locked":
 			var key: String = Rooms.get_room(id).get("key", "")
@@ -695,6 +708,7 @@ func try_door(id: String) -> void:
 				say("The %s fits. The door opens." % Rooms.item_name(key).to_lower())
 				go_to(id)
 			else:
+				sound.sfx("locked")
 				say("Locked.")
 
 
@@ -715,6 +729,7 @@ func run_actions(actions: Array) -> void:
 				say(a["text"])
 			"give":
 				GameState.give(a["item"])
+				sound.sfx("pickup")
 			"take":
 				GameState.take(a["item"])
 			"flag":
@@ -731,6 +746,7 @@ func run_actions(actions: Array) -> void:
 				_sleep()
 				return
 			"memory":
+				sound.sfx("success")
 				GameState.save_game()
 				refresh()
 				_memory(a["text"])
@@ -754,8 +770,10 @@ func run_actions(actions: Array) -> void:
 func _submit_code() -> void:
 	code_panel.visible = false
 	if code_edit.text.strip_edges() == str(code_pending.get("code", "")):
+		sound.sfx("success")
 		run_actions(code_pending.get("then", []))
 	else:
+		sound.sfx("fail")
 		say(code_pending.get("fail", "Nothing happens."))
 
 

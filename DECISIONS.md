@@ -36,3 +36,8 @@ Boss asked for "the whole game in one run". All of these are Claude's picks: vet
 - Guests sit: Herr Brandt + Mrs Kowalska (back-left table), Mrs Halvorsen (back-right table), Count Moretti (lounge sofa), Old Owl + Prof. Pappas (their armchairs). Mrs Demir stands, lost ("wrong table").
 - Species sizes: bear/horse biggest, mouse smallest (tools/guests.py SIZE).
 - Not drawn: art for the new nights' spots uses existing room art. Clickable areas were placed by eye (check they hit the right objects).
+
+## Added 2026-12-09
+- Guests talk differently on later nights: N3 confused/repeating, N4 blank masks ("A guest") that don't know you, N5 the last four guests point you toward the music (tools/guests.py NIGHT_LINES / LAST_WORDS).
+- The 8 extra rooms (playroom, barber, cellar, conservatory, terrace, kitchen, attic, room 21) got small sad details; barber has a blood smear (Badger, N2); attic clock memory "twenty past nine" (optional, N5); N6 you make tea in the kitchen before the ending.
+- Each night has its own screen effect; flashbacks are sepia with her faded figure; sound effects are made in code.
