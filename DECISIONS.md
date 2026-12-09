@@ -49,3 +49,12 @@ Boss asked for "the whole game in one run". All of these are Claude's picks: vet
 - N4 her song: words in pieces (Room 21 mirror, Room 14 letters, lounge fireplace) → piano: "Always yours, when the band has gone home, and the lights are low." She wrote it; there was never a second verse.
 - N5 the kettle whistling in the kitchen (a 3rd sound to follow): two cups every morning, "You still do."
 - New swan drawing (Opus).
+
+## Longer game round 2: a 4th chain each night + a longer Night 6
+- N1 music box: dollhouse attic in the playroom (needs glasses) → tiny key → music box on the toy table → your first dance, "One, two, three."
+- N2 his last walk: with the glove, retrace Mr Badger's route at his table (barber → cellar → kitchen → pool).
+- N3 honeymoon: four postcards in the post room → put the trip in order on the games-room card table (Lisbon, Paris, Venice, Vienna) → "So you'll have them. For later."
+- N4 her face: three sketches (pool tiles, Room 23 pillow, observatory desk) → draw her back into the photo (eyes, beak, smile); the lines fade again.
+- N5: the attic clock (twenty past nine) is now required.
+- N6: lay the white feather on her chair before the tea ending.
+- New click areas were placed by eye on the existing art.

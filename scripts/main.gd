@@ -662,7 +662,7 @@ func _ending() -> void:
 func _hint() -> String:
 	var goals: Array = Rooms.STAGE_GOALS.get(GameState.stage, [])
 	if GameState.stage == 6:
-		goals = ["tea_made"]
+		goals = ["tea_made", "feather_laid"]
 	var order: Array = []
 	for h in Rooms.HINTS:
 		order.append(h[0])
@@ -684,9 +684,12 @@ func _hint() -> String:
 ## Steps that belong to the same night as a goal (so hints don't jump back to old nights).
 func _same_night(step: String, goal: String) -> bool:
 	var nights := {"got_glasses": 1, "got_pool_key": 1, "memory_table": 1, "pool_drained": 1, "got_feather": 1,
-		"watered": 1, "memory_garden": 1,
-		"room23_open": 2, "got_watch": 2, "memory_record": 2, "got_cellar_note": 2, "found_glove": 2,
-		"got_words_1": 4, "got_words_2": 4, "got_words_3": 4, "memory_song": 4}
+		"watered": 1, "memory_garden": 1, "got_tinykey": 1, "memory_musicbox": 1,
+		"room23_open": 2, "got_watch": 2, "memory_record": 2, "got_cellar_note": 2, "found_glove": 2, "found_route": 2,
+		"got_words_1": 4, "got_words_2": 4, "got_words_3": 4, "memory_song": 4,
+		"got_postcards": 3, "memory_trip": 3, "memory_terrace": 3,
+		"got_sketch_1": 4, "got_sketch_2": 4, "got_sketch_3": 4, "memory_face": 4,
+		"tea_made": 6, "feather_laid": 6}
 	return nights.get(step, 0) == nights.get(goal, -1)
 
 
