@@ -115,12 +115,16 @@ func _ready() -> void:
 	walk(["lobby", "library"])
 	spot("library", "Armchair by the window")
 	walk(["lobby", "lift"]); spot("lift", "2")
-	walk(["your_room"])
+	walk(["top_landing", "clock_attic"])
+	spot("clock_attic", "The great clock")
+	walk(["top_landing", "corridor_2", "your_room"])
 	await sleep_to(6)
 
 	# ---- Night 6 ----
 	check(GameState.room_state("music_room") == "forgotten", "night 6: rooms forgotten")
 	walk(["corridor_2", "lift"]); spot("lift", "G")
+	walk(["dining_room", "kitchen"])
+	spot("kitchen", "Kettle on the stove")
 	walk(["dining_room"])
 	spot("dining_room", "Your table")
 	check(main.busy, "ending plays")
