@@ -26,7 +26,7 @@
     <path d="M48 300 Q50 284 56 276" stroke="#fbf9f3" stroke-width="1.6" fill="none" opacity="0.8"/>
 
     <!-- feathered torso (shows above the cowl neckline) -->
-    <path d="M68 208 Q70 192 88 186 L118 186 Q136 190 136 208 L124 248 L82 252 Z" fill="url(#swan_plume)"/>
+    <path d="M74 206 Q76 192 90 188 L116 188 Q130 192 130 206 L124 248 L82 252 Z" fill="url(#swan_plume)"/>
 
     <!-- bias-cut ivory satin gown: fitted, near (standing) hip higher, far knee forward, train pooled right -->
     <path d="M76 208 Q88 212 97 232 Q110 215 128 206 Q126 230 118 250 Q122 266 128 280 Q134 302 136 332 Q142 366 160 386 Q172 396 164 402 Q130 408 92 404 Q60 404 46 398 Q56 372 64 342 Q70 304 76 280 Q84 266 84 252 Q78 230 76 208 Z" fill="url(#swan_gown)"/>
@@ -57,7 +57,7 @@
     <path d="M116 247 Q121 243 125 248 M116 252 Q121 250 126 252" stroke="#875c5e" stroke-width="1.1" fill="none"/>
 
     <!-- far arm: feathered upper arm, opera glove, hand resting lightly on the skirt -->
-    <path d="M82 200 Q64 212 60 244 Q62 268 70 290 L81 288 Q75 266 73 246 Q76 230 86 214 Z" fill="#e6e3d9"/>
+    <path d="M88 194 Q70 190 65 206 Q60 224 61 244 Q62 268 70 290 L81 288 Q76 266 74 246 Q76 228 86 214 Z" fill="#eeebe3"/>
     <path d="M61 234 Q60 262 70 290 L81 288 Q75 266 73 244 Q74 236 76 230 Q68 236 61 234 Z" fill="url(#swan_glove)" stroke-width="2.2"/>
     <path d="M62 238 Q68 241 74 236" stroke="#a89a80" stroke-width="1.1" fill="none"/>
     <path d="M70 288 Q66 298 70 308 Q74 312 77 308 L78 300 Q82 296 81 288 Z" fill="#e8ddc8" stroke-width="2"/>
@@ -66,7 +66,7 @@
     <path d="M122 196 C108 184 102 168 103 152 C104 136 115 124 116 104 C117 84 112 60 102 48 C96 40 86 35 76 36 C68 37 62 42 58 50 L66 64 C70 69 76 70 80 68 C88 64 94 70 96 80 C98 90 99 98 97 106 C94 118 82 132 81 150 C80 168 88 182 88 198 Z" fill="url(#swan_plume)"/>
     <path d="M84 66 Q93 70 96 86 Q97 96 96 104 Q93 118 86 130 Q82 146 86 172" stroke="#fdfbf6" stroke-width="2.2" fill="none" opacity="0.85"/>
     <path d="M113 92 Q114 110 109 122 Q103 136 104 156" stroke="#bdbab0" stroke-width="1.6" fill="none"/>
-    <path d="M104 90 q3 3 6 0 M107 112 q3 3 6 0 M92 136 q3 3 6 0 M88 156 q3 3 6 0 M94 174 q3 3 6 0 M106 178 q3 3 6 0 M100 68 q3 3 6 0 M110 140 q3 3 5 0" stroke="#c9c6bc" stroke-width="1.1" fill="none"/>
+    <path d="M104 90 q3 3 6 0 M107 112 q3 3 6 0 M92 136 q3 3 6 0 M88 156 q3 3 6 0 M94 174 q3 3 6 0 M106 178 q3 3 6 0 M100 68 q3 3 6 0" stroke="#c9c6bc" stroke-width="1.1" fill="none"/>
 
     <!-- pearls: a short strand at the base of the neck and a long rope to the waist -->
     <g fill="#ede7d9" stroke="#7d7566" stroke-width="0.9">
@@ -76,13 +76,14 @@
     <path d="M85 189 l1 -1 M94 197 l1 -1 M104 198 l1 -1 M114 193 l1 -1 M87 215 l1 -1 M92 227 l1 -1" stroke="#fdfbf6" stroke-width="0.9"/>
 
     <!-- near arm: feathered upper arm, elbow out, opera-gloved forearm up across the chest -->
-    <path d="M118 192 Q144 200 146 238 Q143 249 133 246 L112 224 L108 213 L128 230 Q127 212 116 206 Z" fill="#cfccc2"/>
+    <path d="M112 196 Q134 190 140 208 Q146 224 145 238 Q143 249 133 246 L112 224 L108 213 L128 230 Q128 216 116 208 Z" fill="#d3d0c6"/>
     <path d="M141 222 Q148 236 144 244 Q140 249 133 246 L112 224 L108 213 L128 230 Q132 226 141 222 Z" fill="url(#swan_glove)" stroke-width="2.2"/>
     <path d="M130 228 Q136 228 142 224" stroke="#a89a80" stroke-width="1.1" fill="none"/>
     <path d="M128 238 Q134 242 141 240" stroke="#a89a80" stroke-width="1.1" fill="none"/>
+    <path d="M68 210 q3 2 6 0 M66 222 q3 2 6 0 M124 202 q3 2 6 0 M132 214 q3 2 6 0" stroke="#b9b6ac" stroke-width="1.1" fill="none"/>
     <!-- slender gloved hand, fingertips lifting the pearl rope -->
-    <path d="M116 214 Q112 206 106 204 L103 197 Q101 194 99 196 L100 203 Q96 200 94 202 Q94 206 99 210 Q100 216 106 221 Q113 222 116 214 Z" fill="#ebe1cc" stroke-width="2"/>
-    <path d="M101 204 L106 211 M97 205 Q101 209 104 214" stroke="#a89a80" stroke-width="1" fill="none"/>
+    <path d="M117 218 Q112 208 104 204 Q99 200 96 201 Q94 204 98 207 Q101 212 103 216 Q107 222 113 223 Z" fill="#ebe1cc" stroke-width="2"/>
+    <path d="M99 204 Q104 208 108 214 M98 207 Q102 211 104 216 M110 219 Q105 219 102 215" stroke="#a89a80" stroke-width="1" fill="none"/>
 
     <!-- head (one shape with the neck, bowed toward the viewer's left): black knob and lores, slim orange bill, black nail -->
     <path d="M66 40 Q76 36 88 40" stroke="#fdfbf6" stroke-width="1.5" fill="none" opacity="0.9"/>
@@ -95,8 +96,8 @@
 
     <!-- ===== faces: exactly one is kept per exported file (tools/split_faces.py) ===== -->
     <g id="face_sad">
-      <path d="M71 51.5 Q74.5 49 78 51 Q74.5 54 71 51.5 Z" fill="#2a2420" stroke="#1e1b18" stroke-width="0.9"/>
-      <path d="M70.5 51 Q74.5 48 78.5 50.3" stroke="#1e1b18" stroke-width="1.6" fill="none"/>
+      <path d="M70 51.8 Q74.5 48.6 79 51.2 Q74.5 55 70 51.8 Z" fill="#2a2420" stroke="#1e1b18" stroke-width="0.9"/>
+      <path d="M69.5 51.4 Q74.5 47.6 79.5 50.6" stroke="#1e1b18" stroke-width="1.6" fill="none"/>
       <path d="M69.5 44.5 Q74 45.5 79 48" stroke="#a6a399" stroke-width="1.2" fill="none"/>
       <path d="M64.5 61.5 Q55 71 44 80.5" stroke-width="1.2" fill="none"/>
       <path d="M74.5 55 Q73.5 59.5 75 62.5" stroke="#8fb0c8" stroke-width="1.3" fill="none"/>
