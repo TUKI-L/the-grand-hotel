@@ -628,7 +628,7 @@ func _memory_look(on: bool) -> void:
 		memory_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		memory_img.position = Vector2(W - 330, 150)
 		memory_img.size = Vector2(240, 504)
-		memory_img.modulate = Color(1, 0.93, 0.8, 0.28)
+		memory_img.modulate = Color(1.1, 1.05, 0.95, 0.34)
 		memory_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		curtain.add_child(memory_img)
 		curtain.move_child(memory_img, 0)
@@ -684,7 +684,9 @@ func _hint() -> String:
 ## Steps that belong to the same night as a goal (so hints don't jump back to old nights).
 func _same_night(step: String, goal: String) -> bool:
 	var nights := {"got_glasses": 1, "got_pool_key": 1, "memory_table": 1, "pool_drained": 1, "got_feather": 1,
-		"room23_open": 2, "got_watch": 2, "memory_record": 2}
+		"watered": 1, "memory_garden": 1,
+		"room23_open": 2, "got_watch": 2, "memory_record": 2, "got_cellar_note": 2, "found_glove": 2,
+		"got_words_1": 4, "got_words_2": 4, "got_words_3": 4, "memory_song": 4}
 	return nights.get(step, 0) == nights.get(goal, -1)
 
 

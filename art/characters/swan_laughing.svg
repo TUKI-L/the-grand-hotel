@@ -57,16 +57,16 @@
     <path d="M116 247 Q121 243 125 248 M116 252 Q121 250 126 252" stroke="#875c5e" stroke-width="1.1" fill="none"/>
 
     <!-- far arm: feathered upper arm, opera glove, hand resting lightly on the skirt -->
-    <path d="M88 194 Q70 190 65 206 Q60 224 61 244 Q62 268 70 290 L81 288 Q76 266 74 246 Q76 228 86 214 Z" fill="#eeebe3"/>
-    <path d="M61 234 Q60 262 70 290 L81 288 Q75 266 73 244 Q74 236 76 230 Q68 236 61 234 Z" fill="url(#swan_glove)" stroke-width="2.2"/>
-    <path d="M62 238 Q68 241 74 236" stroke="#a89a80" stroke-width="1.1" fill="none"/>
-    <path d="M70 288 Q66 298 70 308 Q74 312 77 308 L78 300 Q82 296 81 288 Z" fill="#e8ddc8" stroke-width="2"/>
-    <path d="M72 298 L72 307 M75 298 L75.5 308" stroke="#a89a80" stroke-width="1" fill="none"/>
+    <path d="M88 194 Q70 190 65 206 Q58 226 59 246 Q66 268 78 290 L88 283 Q76 264 72 246 Q76 228 86 214 Z" fill="#eeebe3"/>
+    <path d="M59 236 Q58 242 59 246 Q66 268 78 290 L88 283 Q76 264 72 246 Q72 240 74 232 Q66 238 59 236 Z" fill="url(#swan_glove)" stroke-width="2.2"/>
+    <path d="M60 240 Q66 243 73 238" stroke="#a89a80" stroke-width="1.1" fill="none"/>
+    <path d="M78 289 Q76 299 80 306 Q84 309 87 304 L88 297 Q92 291 88 283 Z" fill="#e8ddc8" stroke-width="2"/>
+    <path d="M81 298 L81.5 306 M84 297 L85 305" stroke="#a89a80" stroke-width="1" fill="none"/>
     <!-- long S-curved neck: swells forward from the breast, leans back, arches forward into the bowed head -->
     <path d="M122 196 C108 184 102 168 103 152 C104 136 115 124 116 104 C117 84 112 60 102 48 C96 40 86 35 76 36 C68 37 62 42 58 50 L66 64 C70 69 76 70 80 68 C88 64 94 70 96 80 C98 90 99 98 97 106 C94 118 82 132 81 150 C80 168 88 182 88 198 Z" fill="url(#swan_plume)"/>
     <path d="M84 66 Q93 70 96 86 Q97 96 96 104 Q93 118 86 130 Q82 146 86 172" stroke="#fdfbf6" stroke-width="2.2" fill="none" opacity="0.85"/>
     <path d="M113 92 Q114 110 109 122 Q103 136 104 156" stroke="#bdbab0" stroke-width="1.6" fill="none"/>
-    <path d="M104 90 q3 3 6 0 M107 112 q3 3 6 0 M92 136 q3 3 6 0 M88 156 q3 3 6 0 M94 174 q3 3 6 0 M106 178 q3 3 6 0 M100 68 q3 3 6 0" stroke="#c9c6bc" stroke-width="1.1" fill="none"/>
+    <path d="M104 90 q3 3 6 0 M107 112 q3 3 6 0 M92 136 q3 3 6 0 M88 156 q3 3 6 0 M94 174 q3 3 6 0 M100 68 q3 3 6 0" stroke="#c9c6bc" stroke-width="1.1" fill="none"/>
 
     <!-- pearls: a short strand at the base of the neck and a long rope to the waist -->
     <g fill="#ede7d9" stroke="#7d7566" stroke-width="0.9">

@@ -41,3 +41,11 @@ Boss asked for "the whole game in one run". All of these are Claude's picks: vet
 - Guests talk differently on later nights: N3 confused/repeating, N4 blank masks ("A guest") that don't know you, N5 the last four guests point you toward the music (tools/guests.py NIGHT_LINES / LAST_WORDS).
 - The 8 extra rooms (playroom, barber, cellar, conservatory, terrace, kitchen, attic, room 21) got small sad details; barber has a blood smear (Badger, N2); attic clock memory "twenty past nine" (optional, N5); N6 you make tea in the kitchen before the ending.
 - Each night has its own screen effect; flashbacks are sepia with her faded figure; sound effects are made in code.
+
+## Longer game (Boss: "make it 3 hours"), round 1: one extra required chain per night
+- N1 garden: watering can (kitchen) → water her lilies (conservatory) → seed packet "Plant me where we sat" → planter on the sun terrace → memory of summer evenings.
+- N2 Badger trail: barber's appointment book "Mr B., 11 o'clock, shave" (red ink) → wine cellar gap "rack 3, row 4" → kitchen cupboard code 1134 → his damp, torn glove.
+- N3 true or false memory: Old Owl's diary (Room 9) "she in her blue scarf" → her deckchair: pick what she wore → the scarf blowing away, "Let it go".
+- N4 her song: words in pieces (Room 21 mirror, Room 14 letters, lounge fireplace) → piano: "Always yours, when the band has gone home, and the lights are low." She wrote it; there was never a second verse.
+- N5 the kettle whistling in the kitchen (a 3rd sound to follow): two cups every morning, "You still do."
+- New swan drawing (Opus).
