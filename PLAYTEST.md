@@ -30,3 +30,11 @@ Run with F5 in Godot. F4 = new game. Note anything odd, confusing or boring.
 - [ ] Quit and restart: does the save load where you were?
 - [ ] Is it clear where to go next? Where did you get stuck?
 - [ ] Any text that sounds wrong or too long?
+
+
+## Nights 3-6 (walkthrough, also in tests/flow_test.gd)
+- N3: envelope under your door → writing room (loops back at first: keep trying) → pigeonholes → desk: "Meet me / in the chapel / at nine." → chapel: window colours → candles blue, rose, gold, white → sleep. Optional: games room decoy.
+- N4: key ring outside your door → linen shelves, washing line (laundry), coal heap (boiler) → photo frame in your room: sleeve, wing, pier → stairs up → observatory: chart, telescope Deneb, Sadr, Gienah, Albireo → sleep. Doors may lead elsewhere; faces are blank.
+- N5: no labels. Follow the music: music room gramophone → library armchair → sleep. Optional: attic clock (key from the armchair).
+- N6: kitchen kettle → dining room, your table → ending → title.
+- Esc = menu. F1/F2 night, F3 unlock all, F4 new game (debug build).

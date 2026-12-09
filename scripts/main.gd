@@ -95,6 +95,7 @@ func _show_title() -> void:
 	if FileAccess.file_exists(GameState.SAVE_PATH):
 		_title_button("Continue  (Night %d)" % GameState.stage, func(): _start(false))
 	_title_button("New game", func(): _start(true))
+	_title_button("Quit", func(): get_tree().quit())
 
 
 func _title_button(text: String, cb: Callable) -> void:
@@ -729,6 +730,15 @@ func _sleep() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
+	# Esc: back to the title screen (it is also the pause menu; the game is saved all the time).
+	if key and key.pressed and key.keycode == KEY_ESCAPE and not busy:
+		if code_panel.visible or seq_panel.visible:
+			code_panel.visible = false
+			seq_panel.visible = false
+		elif not curtain.visible:
+			GameState.save_game()
+			_show_title()
+		return
 	if not OS.is_debug_build() or key == null or not key.pressed:
 		return
 	match key.keycode:

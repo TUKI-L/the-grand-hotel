@@ -3,16 +3,17 @@
 Short task list. CLAUDE.md has the overview; this has the details and a changelog.
 
 ## Now
-- [ ] Boss: playtest Stages 1-2 with PLAYTEST.md
-- [ ] Art: style guide (art/STYLE.md), test drawing of your room
-- [ ] Decide memory flashback look
+- [ ] Boss: read DECISIONS.md (all content Claude picked), playtest all 6 nights (PLAYTEST.md)
+- [ ] Boss: install export templates (Godot editor > Editor > Manage Export Templates > Download), then export "Windows Desktop" -> build/TheGrandHotel.exe
 
-## Later
-- [ ] Guests on screen, talkative (click → they talk)
-- [ ] Music/sound: public domain 78s, crackle per stage (audio/)
-- [ ] Stage 3 puzzles (park until art + sound basics are in)
-- [ ] Stages 4-6
+## Later / polish
+- [ ] Real public-domain 78s in audio/music/ (now: procedural waltz + crackle in scripts/sound.gd)
+- [ ] Night-specific room art (night 5 "abstract" versions: <room>_s5.svg)
+- [ ] Fix weaker redraws: sheep_sit, stag_sit arm, tortoise_sit hands, peacock glove
+- [ ] Check hand-placed click areas on the new rooms
 - [ ] Off-site backup (GitHub private repo?)
 
 ## Changelog
+- 2026-12-09: all 22 rooms have content, tea before the ending, Esc menu (Continue/New/Quit), export preset.
+- 2026-12-06: nights 3-6, occlusion, natural poses, species sizes, procedural sound, full playthrough test.
 - 2026-12-05: git repo, asset folders, PLAYTEST.md, lock_stage plan (Claude's pick, Boss can change).

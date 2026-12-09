@@ -4,7 +4,7 @@ Godot 4.7.2, GDScript, 2D point-and-click puzzle game. Boss is a hobby dev.
 
 ## Working with Boss
 - Boss comes up with the ideas, Claude builds. Ask open questions; only offer options when asked. Don't invent story/content without checking.
-- Always number questions (continue from the last number used; we're at 69) so Boss can answer "31. yes".
+- Always number questions (continue from the last number used; we're at 70) so Boss can answer "31. yes".
 - Casual tone. Money in euro. Be usage efficient: short replies, small slices, no re-explaining.
 - Make sure the plan is clear before coding.
 - Godot exe (console): `C:\Users\tukil\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`
@@ -69,7 +69,8 @@ Wake in your room → explore → find memory objects → solve puzzle → memor
 - Engine: LOOPS (night 3), shuffled doors (4), lift wrong floor (3+), fade_text labels, blank masks (4+), `memory` flashback action, `ending` action, WAKE_TEXT, `scripts/sound.gd` procedural record (night 5: louder near SOUND_TARGET).
 
 ## Next steps
-1. Boss reviews DECISIONS.md and playtests all nights.
+1. Boss reviews DECISIONS.md and playtests all nights. All 22 rooms have content; Esc = menu.
+1b. Export: needs export templates (Boss installs); preset in export_presets.cfg -> build/.
 2. Art: Boss wants a cheap model (Haiku) to draw SVGs from one shared style guide (palette, line weight, how animals look). Godot loads SVG directly. Redo weak key pieces with a stronger model.
 3. Characters on screen (animals), memory flashback presentation.
 4. Music/sound: public domain 78s, looped, more crackle per stage.
