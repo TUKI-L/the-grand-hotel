@@ -126,11 +126,13 @@ mx2, mz2 = MX + 0.22, MZ + 0.22                                                #
 floor_ellipse(mx2, mz2, 0.14, 0.14, C["brass_lt"], stroke=None)
 floor_ellipse(mx2 + 0.07, mz2 - 0.05, 0.12, 0.12, C["navy_lt"], stroke=None)
 
-# wet footprints, behind the mosaic
-for (fx0, fz0, rot) in ((-3.4, 0.62, 0), (-2.95, 0.82, 1), (-3.35, 1.02, 0)):
-    floor_ellipse(fx0, fz0, 0.12, 0.2, C["ink"], stroke=None, op=0.6)
-    floor_ellipse(fx0 + (0.02 if rot else -0.02), fz0 - 0.2, 0.05, 0.05, C["navy"], stroke=None, op=0.4)
-    floor_ellipse(fx0 + 0.02, fz0 - 0.01, 0.05, 0.08, C["navy_lt"], stroke=None, op=0.35)
+# wet paw prints: 4 of them, from the far edge of the pool to the service door
+# (pad + four toes pointing at the door, dark and wet with a light sheen so they don't read as a shadow)
+for i, (px, pz) in enumerate(((-2.45, 1.8), (-2.85, 1.3), (-2.45, 0.85), (-2.15, 0.4))):
+    floor_ellipse(px, pz, 0.15, 0.11, C["navy"], stroke=None, op=0.85)
+    floor_ellipse(px - 0.02, pz + 0.015, 0.075, 0.045, C["navy_lt"], stroke=None, op=0.6)
+    for tx in (-0.135, -0.045, 0.045, 0.135):
+        floor_ellipse(px + tx, pz - 0.16 + abs(tx) * 0.4, 0.042, 0.045, C["navy"], stroke=None, op=0.85)
 
 # ---------------- columns ----------------
 r.box(-4.6, -4.0, 0, 4.5, 0.2, 0.9, C["grey_lt"], sw=2)
@@ -145,7 +147,7 @@ back_door(r, "basement_hall", -2.0, -1.0, h=2.3, color=C["grey"])
 r.spot("Mosaic on the floor", (MX - 0.9, 0, MZ - 0.9), (MX + 0.9, 0, MZ + 0.9))
 r.spot("Four valves", (2.3, 0.9, 0.05), (3.95, 2.3, 0.1))
 r.spot("Bottom of the pool", (PX0 + 0.05, WATER, PZ0 + 0.05), (PX1 - 0.05, WATER, PZ1 - 0.3))
-r.spot("Wet footprints", (-3.6, 0, 0.4), (-2.8, 0, 1.25))
+r.spot("Wet footprints", (-3.1, 0, 0.15), (-1.9, 0, 1.95))
 r.spot("Drain grate", (-0.5, 0.14, 0.87), (0.5, 0.15, 1.08))
 
 finish(r, OUT)

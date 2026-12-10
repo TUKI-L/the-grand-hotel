@@ -46,7 +46,7 @@ GUESTS = [
     dict(id="frog", name="Mr Wim de Vries", room="grand_staircase", x=3.2, z=1.0, stages=[1, 4],
          line="'De Vries, from Amsterdam!' He taps his boater. 'Is it summer? I packed for summer.'"),
     # ---- elsewhere ----
-    dict(id="otter", name="Captain Erik Lindqvist", room="pool_room", x=-3.3, z=0.7, stages=[1, 2],
+    dict(id="otter", name="Captain Erik Lindqvist", room="pool_room", x=3.2, z=1.8, stages=[1, 2],
          line="Captain Lindqvist stares at the water. 'Stockholm. I sailed for thirty years. I never liked water I couldn't see the bottom of.'"),
     dict(id="squirrel", name="Mr Angus MacLeod", room="lounge", x=0.9, z=3.0, stages=[1, 4],
          line="Mr MacLeod checks his watch twice. 'Inverness. I'm late for something. Can't for the life of me remember what.'"),
@@ -66,6 +66,35 @@ GUESTS = [
     dict(id="mole", name="Professor Aristides Pappas", room="room_16", x=-3.3, z=3.1, sit=True, stages=[1, 4],
          line="Professor Pappas peers at you through thick lenses. 'Athens. I study memory. Fascinating. Have we met?'"),
 ]
+
+
+# Night 2: Mr Badger is gone and everyone saw a little of his last night.
+# Together they give the route for his table: barber -> wine cellar -> kitchen -> pool.
+N2 = dict(
+    hound="Mr Pemberton lowers his voice. 'Badger? He went to the barber after dinner. Came out smelling of bay rum, pleased as anything.'",
+    raccoon="Mr Novák stops juggling. 'Mr Badger? Fresh shave, he had. Then down the stairs. Always down, that one.'",
+    owl="Old Owl turns her head all the way round. 'I heard him go by. Freshly shaved, humming. Nobody hums at that hour.'",
+    heron="Mrs Heron sniffs. 'He passed my door with a nick on his chin. That barber's hands shake more every year.'",
+    mouse="Miss Mori holds her teacup very still. 'I heard a bottle clink in the corridor, after eleven. I did not open the door.'",
+    mole="Professor Pappas taps his temple. 'Habits, my friend. A shave first, always. A creature of habits leaves a trail of them.'",
+    pig="Herr Brandt pushes his soup away. 'He did not even try the soup! He said a better bottle was waiting for him downstairs.'",
+    tortoise="Mrs Kowalska takes a long time to answer. 'He went down to the cellar. For a bottle. Or was that his father? Someone did.'",
+    crow="Mrs Gallagher doesn't look at the empty chair. 'Don't ask me. Ask the ones who were awake.'",
+    sheep="Mrs Halvorsen frowns. 'Last I saw, he had a bottle under his arm and went in through the kitchen door. He never goes in the kitchen.'",
+    hedgehog="Mrs Demir hugs her bag. 'Something dropped in the kitchen last night, I heard it. Soft. Like a glove.'",
+    stag="Count Moretti nods at the narrow door. 'Il signor Badger went through there, very late. To swim! At his age!'",
+    stoat="Madame Popescu smooths her wrap. 'Wet paw prints on the floor this morning. Everyone pretends not to see them.'",
+    wolf="Mr Horváth keeps his eyes on the narrow door. 'He went in there. Towards the water. He didn't come back out.'",
+    squirrel="Mr MacLeod checks his watch. 'Badger? Late, like me. Wasn't he going for a swim? Who swims at midnight?'",
+    peacock="Mrs Mehra fans herself. 'He smelled of shaving soap and wine. A strange perfume for a gentleman.'",
+    cat="Monsieur Fabre mimes a razor at his chin, then a bottle, then wipes his paws. He points down.",
+    hare="Miss Hare pouts. 'He promised me a dance. Then he trotted off to the barber instead. Men.'",
+    goat="Señor Castillo lifts his mask. 'He came down these stairs at eleven, with a bottle. Like a man going to a party alone.'",
+    frog="Mr de Vries scratches his head. 'Ja, Mr Badger asked me the way to the wine cellar! As if he didn't know it.'",
+    horse="'He came through here at eleven,' says Whitlock. 'From the wine cellar, with a bottle. I keep track of who drinks.'",
+    bear="Mr Volkov grumbles. 'Badger took the good bottle from rack three. Is rude. Then he goes up to kitchen, I hear him.'",
+    otter="Captain Lindqvist stares at the drain. 'The water was moving this morning. Nobody swims here at night. Nobody should.'",
+)
 
 
 def sprite_id(g):
@@ -146,7 +175,7 @@ LAST_WORDS = {   # night 5: the last four guests
 def write_gd():
     by_room = {}
     for g in sorted(GUESTS, key=lambda g: g["z"]):       # far guests first, so near ones draw on top
-        s = {"label": g["name"], "sprite": sprite_id(g), "rect": rect(g), "stages": [g["stages"][0], min(g["stages"][1], 2)],
+        s = {"label": g["name"], "sprite": sprite_id(g), "rect": rect(g), "stages": [g["stages"][0], min(g["stages"][1], 1 if g["id"] in N2 else 2)],
              "do": [{"do": "say", "text": g["line"]}]}
         if g.get("face"):
             s["face"] = g["face"]
@@ -155,6 +184,8 @@ def write_gd():
             s["occ"] = occ
         s["_d"] = depth(g)
         by_room.setdefault(g["room"], []).append(s)
+        if g["id"] in N2 and g["stages"][1] >= 2:
+            by_room[g["room"]].append(dict(s, stages=[2, 2], do=[{"do": "say", "text": N2[g["id"]]}]))
         idx = GUESTS.index(g)
         for night in range(3, g["stages"][1] + 1):   # later nights: same spot, stranger words
             text = LAST_WORDS.get(g["id"]) if night == 5 else NIGHT_LINES.get(night, [""])[idx % 4].format(n=g["name"])

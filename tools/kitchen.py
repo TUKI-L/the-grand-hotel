@@ -108,6 +108,9 @@ r.box(-4.0, -3.5, 0.97, 1.02, 0.5, 0.75, C["linen_dk"], top=C["paper"], sw=1.5) 
 r.box(-1.95, -1.7, 0.97, 1.12, 0.4, 0.6, C["paper"], top="#f2ebdd", sw=1.5)          # jug
 r.box(-4.2, -3.9, 0.97, 1.1, 0.55, 0.8, C["brass"], sw=1.5)                         # tall tin
 
+# ---------------- swing door to the dining room, centre of the back wall ----------------
+back_door(r, "dining_room", -0.75, 0.75, h=2.1)
+
 # ---------------- worktable, centre front ----------------
 wt_x0, wt_x1, wt_z0, wt_z1 = -0.9, 0.9, 1.95, 2.75
 r.floor_shadow(wt_x0, wt_x1, wt_z0, wt_z1)
@@ -140,8 +143,6 @@ r.box(2.0, 2.5, 0.55, 0.62, 2.3, 2.75, C["wine"], sw=1.5)                       
 r.box(-2.9, -2.1, 0, 0.55, 2.05, 2.6, C["grey"], sw=2)                               # bin, front left
 r.line3((-2.9, 0.55, 2.05), (-2.1, 0.55, 2.05), C["ink"], sw=1, op=0.3)
 
-# ---------------- swing door to the dining room, centre of the back wall ----------------
-back_door(r, "dining_room", -0.75, 0.75, h=2.1)
 r.ellipse_on_wall(0, 1.5, 0.2, 0.2, C["brass"], z=0.004, sw=2)          # porthole frame
 r.ellipse_on_wall(0, 1.5, 0.15, 0.15, C["navy"], z=0.005, sw=1.2, op=0.8)
 

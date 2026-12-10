@@ -28,6 +28,9 @@ var sound: Node
 var say_tween: Tween
 var memory_img: TextureRect
 var busy := false       # a flashback or the ending is playing
+var idle_time := 0.0    # seconds since the last bit of progress (a new flag)
+var idle_flags := -1    # how many flags were set when the clock last reset
+var nudges := 0         # how many times the fox has "remembered" since then
 var no_chaos := false   # tests: no random doors / lift floors
 var art_path := ""      # the room svg in use (its _front.svg goes over the guests)
 var front_index := 0    # layer child index just after the last sprite
@@ -132,7 +135,7 @@ func _start(fresh: bool) -> void:
 	refresh()
 	await _fade_from_black("Night %d  ·  %s" % [GameState.stage, Rooms.NIGHT_NAMES.get(GameState.stage, "")])
 	if fresh or GameState.stage == 1:
-		say("You wake up. The hotel is warm and full of music.")
+		say("You wake up. The hotel is warm and full of music. Everything is a blur. Where did you leave your glasses?")
 
 
 func _fade_to_black(text: String) -> void:
@@ -674,6 +677,33 @@ For a moment, her tea is warm."
 	_show_title()
 
 
+## Lost players get a quiet nudge: after a while without progress the fox half-remembers
+## what he was doing (the same text as the H hint, but as a thought).
+func _process(delta: float) -> void:
+	if curtain.visible or busy or title_box.get_child_count() > 0:
+		return
+	if GameState.flags.size() != idle_flags:
+		idle_flags = GameState.flags.size()
+		idle_time = 0.0
+		nudges = 0
+		return
+	idle_time += delta
+	if _should_nudge():
+		idle_time = 0.0
+		nudges += 1
+		say("You try to remember what you were doing... " + _hint().trim_prefix("(Hint) "))
+
+
+## When the fox should think out loud. idle_time = seconds without progress since the
+## last nudge (or since the last progress), nudges = how many he has had already.
+func _should_nudge() -> bool:
+	# Night 1-2: first after 90 s, then 2.5 and 3.5 min apart, then stop (H still works).
+	# Night 3+: the fox is too lost to remind himself; finding the way is part of it.
+	if GameState.stage >= 3 or nudges >= 3:
+		return false
+	return idle_time > 90.0 + nudges * 60.0
+
+
 func _hint() -> String:
 	var goals: Array = Rooms.STAGE_GOALS.get(GameState.stage, [])
 	if GameState.stage == 6:
@@ -720,6 +750,8 @@ func say(text: String) -> void:
 
 func go_to(id: String) -> void:
 	sound.sfx("door")
+	code_panel.visible = false
+	seq_panel.visible = false
 	GameState.room = id
 	GameState.save_game()
 	# a quick dip to black between rooms

@@ -105,7 +105,6 @@ func _process(_delta: float) -> void:
 	var wear := _wear()
 	var beat := 0.42 + wear * 0.25            # slower each night
 	var detune := wear * 0.35                  # semitones of warble
-	var crackle := 0.002 + wear * 0.02         # chance of a pop per sample
 	var frames := playback.get_frames_available()
 	for i in frames:
 		vol = lerpf(vol, music_vol, 0.0005)
@@ -127,10 +126,7 @@ func _process(_delta: float) -> void:
 			# a worn record skips back a note now and then
 			if randf() < wear * 0.12 and note_i > 1:
 				note_i -= 2
-		hiss = lerpf(hiss, randf_range(-1.0, 1.0), 0.3)
-		s += hiss * (0.012 + wear * 0.02)
-		if randf() < crackle:
-			s += randf_range(-0.5, 0.5)
+		# hiss and crackle switched off for now (playtest: too annoying)
 		playback.push_frame(Vector2(s, s))
 
 

@@ -44,6 +44,15 @@ n = 32
 r.poly([P(-0.9 + 1.6 * math.cos(2 * math.pi * i / n), 0, 1.9 + 0.9 * math.sin(2 * math.pi * i / n)) for i in range(n)], shade(accent, -0.25))
 r.poly([P(-0.9 + 1.4 * math.cos(2 * math.pi * i / n), 0.001, 1.9 + 0.75 * math.sin(2 * math.pi * i / n)) for i in range(n)], "none", stroke=C["brass"], sw=2)
 
+# nightstand with lamp (far right)
+r.floor_shadow(3.4, 4.2, 0.1, 0.8)
+r.legs(3.42, 4.18, 0.5, 0.12, 0.78, C["wood_dk"], t=0.06)
+r.box(3.4, 4.2, 0.5, 0.95, 0.1, 0.8, C["wood"])
+r.wall_rect(3.5, 4.1, 0.6, 0.85, shade(C["wood"], 0.1), z=0.802, sw=1.2)
+r.box(3.72, 3.88, 0.95, 1.35, 0.35, 0.5, C["brass"])
+r.poly([P(3.55, 1.35, 0.42), P(4.05, 1.35, 0.42), P(3.95, 1.7, 0.42), P(3.65, 1.7, 0.42)], C["linen"])
+glow(r, 3.8, 1.5, 0.4, rx=230, ry=170)
+
 # bed (right)
 bx0, bx1, bz1 = 0.6, 3.2, 2.6
 r.floor_shadow(bx0, bx1, 0.1, bz1, grow=0.2)
@@ -58,15 +67,6 @@ for k in range(1, 6):
     r.line3((bx0, 0.661, zz), (bx1, 0.661, zz), shade(spread, -0.2), sw=1.2)
 r.box(bx0 + 0.15, bx0 + 1.2, 0.62, 0.78, 0.22, 0.8, C["paper"], top=C["linen"], side=C["linen_dk"])
 r.box(bx0 + 1.4, bx0 + 2.45, 0.62, 0.78, 0.22, 0.8, C["paper"], top=C["linen"], side=C["linen_dk"])
-
-# nightstand with lamp (far right)
-r.floor_shadow(3.4, 4.2, 0.1, 0.8)
-r.legs(3.42, 4.18, 0.5, 0.12, 0.78, C["wood_dk"], t=0.06)
-r.box(3.4, 4.2, 0.5, 0.95, 0.1, 0.8, C["wood"])
-r.wall_rect(3.5, 4.1, 0.6, 0.85, shade(C["wood"], 0.1), z=0.802, sw=1.2)
-r.box(3.72, 3.88, 0.95, 1.35, 0.35, 0.5, C["brass"])
-r.poly([P(3.55, 1.35, 0.42), P(4.05, 1.35, 0.42), P(3.95, 1.7, 0.42), P(3.65, 1.7, 0.42)], C["linen"])
-glow(r, 3.8, 1.5, 0.4, rx=230, ry=170)
 
 # armchair (front left) and a hat stand
 r.floor_shadow(-3.9, -2.7, 2.0, 3.0)

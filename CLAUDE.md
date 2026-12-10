@@ -4,7 +4,7 @@ Godot 4.7.2, GDScript, 2D point-and-click puzzle game. Boss is a hobby dev.
 
 ## Working with Boss
 - Boss comes up with the ideas, Claude builds. Ask open questions; only offer options when asked. Don't invent story/content without checking.
-- Always number questions (continue from the last number used; we're at 75) so Boss can answer "31. yes".
+- Always number questions (continue from the last number used; we're at 81) so Boss can answer "31. yes".
 - Casual tone. Money in euro. Be usage efficient: short replies, small slices, no re-explaining.
 - Make sure the plan is clear before coding.
 - Godot exe (console): `C:\Users\tukil\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`

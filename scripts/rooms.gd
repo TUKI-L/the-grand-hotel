@@ -65,7 +65,7 @@ const STAGE_GOALS := {
 	2: ["got_watch", "memory_record", "found_glove", "found_route"],
 	3: ["memory_letter", "memory_chapel", "memory_terrace", "memory_trip"],
 	4: ["memory_photo", "memory_song", "memory_face", "memory_stars"],
-	5: ["memory_dance", "memory_kettle", "memory_clock", "memory_chair"],
+	5: ["memory_dance", "memory_kettle", "memory_chair", "memory_clock"],
 }
 
 ## H key: a gentle nudge toward the first unfinished goal of the night (or a step before it).
@@ -102,8 +102,8 @@ const HINTS := [
 	["memory_stars", "The tower keys lead up the stairs from the 2nd floor. The star chart in the observatory names her stars."],
 	["memory_dance", "Listen. The music is louder the closer you get. Start on the ground floor."],
 	["memory_kettle", "Something else is making a sound now, downstairs, near the dining room."],
-	["memory_clock", "Every clock in the hotel stopped at the same time. The great clock is in the attic, at the top of the tower."],
 	["memory_chair", "The music moved. A key came with the record. Follow it again."],
+	["memory_clock", "Every clock in the hotel stopped at the same time. The attic key from her chair opens the great clock's room: up the stairs from the 2nd floor, to the top of the tower."],
 	["tea_made", "She'd want tea. The kitchen is behind the dining room."],
 	["feather_laid", "Lay something of hers on her chair at your table."],
 ]
@@ -115,7 +115,7 @@ const LOOP_TEXT := [
 	"The same carpet, the same lamp, the same door. Again.",
 ]
 ## Night 5: the music comes from this room until that memory is found (scripts/sound.gd).
-const SOUND_TARGET := {"memory_dance": "music_room", "memory_kettle": "kitchen", "memory_chair": "library"}
+const SOUND_TARGET := {"memory_dance": "music_room", "memory_kettle": "kitchen", "memory_chair": "library", "memory_clock": "clock_attic"}
 ## What you notice when you wake up each night.
 ## Night title cards.
 const NIGHT_NAMES := {1: "The full house", 2: "The empty chair", 3: "The long corridor", 4: "Faces", 5: "The music", 6: "Tea"}

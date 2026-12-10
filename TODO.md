@@ -14,6 +14,7 @@ Short task list. CLAUDE.md has the overview; this has the details and a changelo
 - [ ] Off-site backup (GitHub private repo?)
 
 ## Changelog
+- 2026-12-10: playtest fixes (v0.2.0): code panel closes on leaving, no static, nightstand/kitchen door overlap, 4 clear paw prints + otter moved, Night 2 guests tell Badger's route, Night 5 attic order, wake line + idle nudge (nights 1-2), Uninstall.bat in the zip.
 - 2026-12-09: all 22 rooms have content, tea before the ending, Esc menu (Continue/New/Quit), export preset.
 - 2026-12-06: nights 3-6, occlusion, natural poses, species sizes, procedural sound, full playthrough test.
 - 2026-12-05: git repo, asset folders, PLAYTEST.md, lock_stage plan (Claude's pick, Boss can change).
