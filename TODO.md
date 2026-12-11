@@ -14,6 +14,7 @@ Short task list. CLAUDE.md has the overview; this has the details and a changelo
 - [ ] Off-site backup (GitHub private repo?)
 
 ## Changelog
+- 2026-12-11: v0.2.2: Count Moretti sits in the middle of the lounge sofa (was clipping through it).
 - 2026-12-10: playtest mod (v0.2.1): press B for a bug report with screenshot, game state and comment.
 - 2026-12-10: playtest fixes (v0.2.0): code panel closes on leaving, no static, nightstand/kitchen door overlap, 4 clear paw prints + otter moved, Night 2 guests tell Badger's route, Night 5 attic order, wake line + idle nudge (nights 1-2), Uninstall.bat in the zip.
 - 2026-12-09: all 22 rooms have content, tea before the ending, Esc menu (Continue/New/Quit), export preset.

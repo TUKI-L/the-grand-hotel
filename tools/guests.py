@@ -27,7 +27,7 @@ GUESTS = [
     dict(id="sheep", name="Mrs Ingrid Halvorsen", room="dining_room", x=2.1, z=0.85, sit=True, stages=[1, 4],
          line="'From Bergen,' says Mrs Halvorsen. 'The fjords are cold, but the people are colder. Here it is warm. Too warm.'"),
     # ---- lounge ----
-    dict(id="stag", name="Count Aurelio Moretti", room="lounge", x=-3.4, z=2.4, sit=True, stages=[1, 4],
+    dict(id="stag", name="Count Aurelio Moretti", room="lounge", x=-2.9, z=2.55, sit=True, stages=[1, 4],
          line="Count Moretti bows a little too low. 'Buonasera. Your lady, she is not with you tonight?'"),
     dict(id="stoat", name="Madame Elena Popescu", room="lounge", x=1.6, z=0.6, stages=[1, 4],
          line="Madame Popescu smooths her wrap. 'In Bucharest we say: the clock in an old house runs backwards. Yours too, I think.'"),

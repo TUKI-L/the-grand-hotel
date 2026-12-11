@@ -87,7 +87,7 @@ r.box(so_x0 - 0.05, so_x0 + 0.25, 0.14, 0.7, so_z0 + 0.3, so_z1, C["wine"], sw=2
 r.box(so_x1 - 0.25, so_x1 + 0.05, 0.14, 0.7, so_z0 + 0.3, so_z1, C["wine"], sw=2.5)  # right arm
 r.box(so_x0 + 0.22, so_x1 - 0.22, 0.14, 0.4, so_z0 + 0.3, so_z1 - 0.02, shade(C["wine"], -0.1), sw=2)  # base
 r.box(so_x0 + 0.22, so_x1 - 0.22, 0.4, 0.55, so_z0 + 0.32, so_z1 - 0.04, shade(C["wine"], 0.14), sw=2)  # cushion
-for cx in (-3.5, -2.5):                                                           # two scatter cushions
+for cx in (-3.7, -2.05):                                                         # two scatter cushions
     r.box(cx - 0.22, cx + 0.22, 0.55, 0.9, so_z0 + 0.36, so_z0 + 0.52, C["brass"], sw=1.5)
 r.spot("Sofa cushions", (so_x0, 0, so_z0), (so_x1, 1.0, so_z1))
 
