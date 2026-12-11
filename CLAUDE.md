@@ -78,7 +78,7 @@ Wake in your room → explore → find memory objects → solve puzzle → memor
 ## Organisation
 - Git repo, public on GitHub: https://github.com/TUKI-L/the-grand-hotel (push after commits). Commit after each working slice.
 - New version for friends: `sh tools/release.sh 0.2.0 "notes"` (tests, builds, zips, tags, uploads a GitHub Release).
-- Playtest mod (temporary): `scripts/playtest.gd` autoload, B = bug report (screenshot + state + comment) into `playtest_reports/` next to the exe. Remove: delete the file + `Playtest=` line in project.godot.
+- Playtest mod (temporary): `scripts/playtest.gd` autoload, B = bug report (screenshot + state + comment), N = skip mission, M = skip night, into `playtest_reports/` next to the exe. Remove: delete the file + `Playtest=` line in project.godot.
 - `TODO.md`: task list + changelog. `PLAYTEST.md`: click-through checklist. `art/STYLE.md`: shared art guide.
 - Assets: `art/rooms/`, `art/characters/`, `audio/music/`, `audio/sfx/`.
 - Art workflow: rooms are Python scripts using `tools/roomkit.py` (3D boxes, high camera). Haiku writes room scripts from STYLE.md, Claude renders (headless Edge screenshot), checks and fixes, Boss reviews.

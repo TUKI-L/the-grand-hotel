@@ -1,5 +1,6 @@
 extends CanvasLayer
-## PLAYTEST MOD: press B (for "bug") anywhere to save a bug report:
+## PLAYTEST MOD: N = skip the next mission, M = skip the whole night.
+## Press B (for "bug") anywhere to save a bug report:
 ## a screenshot + everything needed to debug + the tester's comment,
 ## in a "playtest_reports" folder next to the game.
 ## To remove the mod: delete this file and the "Playtest=" line under [autoload] in project.godot.
@@ -28,6 +29,22 @@ func _ready() -> void:
 		_open()
 		comment.text = "automatic test report"
 		_save()
+		get_tree().quit()
+	# headless test: -- --skip-test  -> skips every mission of nights 1-6, checks each one got done
+	if "--skip-test" in OS.get_cmdline_user_args():
+		await get_tree().process_frame
+		GameState.new_game()
+		var bad := 0
+		for night in range(1, 7):
+			GameState.stage = night
+			for g in _goals():
+				_complete(g)
+				if not GameState.flag(g):
+					bad += 1
+					print("NOT DONE: night %d %s" % [night, g])
+			print("night %d ok, items: %s" % [night, ", ".join(GameState.inventory)])
+		print("SKIP TEST: %s" % ("PASS" if bad == 0 else "FAIL"))
+		GameState.new_game()
 		get_tree().quit()
 
 
@@ -60,9 +77,107 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	# not while the player is typing a code
-	if key.keycode == KEY and not (get_viewport().gui_get_focus_owner() is LineEdit):
-		_open()
-		get_viewport().set_input_as_handled()
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return
+	var main := get_tree().current_scene
+	if main == null or not main.has_method("refresh") or main.busy or main.curtain.visible:
+		return
+	if key.keycode != KEY and main.title_box.get_child_count() > 0:
+		return   # skipping only once you're in the game
+	match key.keycode:
+		KEY:
+			_open()
+		KEY_N:
+			var goal := _next_goal()
+			if goal == "":
+				main.say("[playtest] Nothing left tonight. Go to bed, or press M.")
+			else:
+				_complete(goal)
+				main.say("[playtest] Skipped: %s" % goal)
+		KEY_M:
+			if GameState.stage >= GameState.MAX_STAGE:
+				main.say("[playtest] This is the last night. Sit at your table in the dining room.")
+			else:
+				var goal := _next_goal()
+				while goal != "":
+					_complete(goal)
+					goal = _next_goal()
+				main._sleep()
+		_:
+			return
+	get_viewport().set_input_as_handled()
+
+
+# ---------- skipping ----------
+
+func _goals() -> Array:
+	if GameState.stage >= 6:
+		return ["tea_made", "feather_laid"]
+	return Rooms.STAGE_GOALS.get(GameState.stage, [])
+
+
+func _next_goal() -> String:
+	for g in _goals():
+		if not GameState.flag(g):
+			return g
+	return ""
+
+
+## Do a mission as if it was played: every step leading to it (from Rooms.HINTS)
+## gets its flag, and the items those spots give or take are given or taken.
+func _complete(goal: String) -> void:
+	var other_goals := {}
+	for night in Rooms.STAGE_GOALS:
+		if night != GameState.stage:
+			for g in Rooms.STAGE_GOALS[night]:
+				other_goals[g] = true
+	var steps: Array = []
+	var gi := -1
+	for i in Rooms.HINTS.size():
+		if Rooms.HINTS[i][0] == goal:
+			gi = i
+	for i in range(gi, -1, -1):
+		var step: String = Rooms.HINTS[i][0]
+		if other_goals.has(step):
+			break
+		steps.push_front(step)
+	if gi < 0:
+		steps = [goal]
+	for step in steps:
+		if GameState.flag(step):
+			continue
+		for a in _actions_setting(step):
+			match a.get("do", ""):
+				"give": GameState.give(a["item"])
+				"take": GameState.take(a["item"])
+				"unlock": GameState.unlock(a["room"])
+				"flag": GameState.set_flag(a["flag"])
+		GameState.set_flag(step)
+	GameState.save_game()
+	get_tree().current_scene.refresh()
+
+
+## All the actions of the spot (tonight) that sets this flag, including what a code/sequence does.
+func _actions_setting(flag: String) -> Array:
+	for id in Rooms.DATA:
+		for s in Rooms.get_room(id).get("spots", []):
+			var st: Array = s.get("stages", [1, GameState.MAX_STAGE])
+			if GameState.stage < st[0] or GameState.stage > st[1]:
+				continue
+			var acts := _flatten(s.get("do", []))
+			for a in acts:
+				if a.get("do", "") == "flag" and a.get("flag", "") == flag:
+					return acts
+	return []
+
+
+func _flatten(actions: Array) -> Array:
+	var out: Array = []
+	for a in actions:
+		out.append(a)
+		if a.has("then"):
+			out += _flatten(a["then"])
+	return out
 
 
 func _open() -> void:
@@ -149,9 +264,9 @@ func _clock() -> String:
 
 func _build_panel() -> void:
 	var tag := Label.new()
-	tag.text = "B: bug report"
+	tag.text = "B: bug report   N: skip mission   M: skip night"
 	tag.modulate = Color(1, 1, 1, 0.35)
-	tag.position = Vector2(1140, 692)
+	tag.position = Vector2(860, 692)
 	add_child(tag)
 	panel = PanelContainer.new()
 	panel.visible = false

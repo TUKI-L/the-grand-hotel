@@ -30,6 +30,7 @@ var memory_img: TextureRect
 var busy := false       # a flashback or the ending is playing
 var idle_time := 0.0    # seconds since the last bit of progress (a new flag)
 var idle_flags := -1    # how many flags were set when the clock last reset
+var talk_count := {}    # guest line -> how many times clicked (cycles their lines)
 var nudges := 0         # how many times the fox has "remembered" since then
 var no_chaos := false   # tests: no random doors / lift floors
 var art_path := ""      # the room svg in use (its _front.svg goes over the guests)
@@ -814,6 +815,12 @@ func run_actions(actions: Array) -> void:
 		match a.get("do", ""):
 			"say":
 				say(a["text"])
+			"talk":   # a guest with several lines: the next one each click (not saved)
+				var lines: Array = a["lines"]
+				var k: String = lines[0]
+				var i: int = talk_count.get(k, 0)
+				say(lines[i % lines.size()])
+				talk_count[k] = i + 1
 			"give":
 				GameState.give(a["item"])
 				sound.sfx("pickup")

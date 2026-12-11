@@ -97,6 +97,111 @@ N2 = dict(
 )
 
 
+# More lines: clicking a guest again gives the next one (it cycles). Night 1 starts with "line", night 2 with N2.
+MORE = dict(
+    badger={1: ["'Room 23, same as every year. I'd know that door in the dark.' He chuckles. 'Might have to, the way the bulbs go.'",
+                "Mr Badger lowers his voice. 'Do you hear the clocks? All slightly wrong. I like a hotel that doesn't rush you.'"]},
+    hound={1: ["'The luggage in the lobby has name tags, you know. Mine says PEMBERTON. Spelled correctly, for once.'",
+               "He sniffs the air. 'Lilies. Someone used to keep lilies in the glass house. They'll be thirsty by now.'"],
+           2: ["'Room 23 has gone very quiet. Badger snores like a steam engine, usually. Not a sound last night.'",
+               "'I've told the porter. The porter wrote it down. The porter has written down a great many things and found none of them.'"]},
+    horse={1: ["'The pool's downstairs, through there. Locked. Everything worth seeing in this hotel is locked.'",
+               "Whitlock checks his pocket watch against the wall clock. Then against the other wall clock. He sighs."],
+           2: ["'The cellar door was open this morning. Nobody closes doors in this place. Nobody closes anything.'",
+               "'If you're playing detective, sir, start where the drinking starts. It usually ends there too.'"]},
+    pig={1: ["'Your table is set wrong tonight, mein Freund. Read the menu card, the little one. She always read it first.'",
+             "Herr Brandt dabs his chin. 'Mrs Kowalska has told me the same story four times. It gets better every time.'"],
+         2: ["'Table 2 is empty. In thirty years Badger has never missed the soup. Never!'",
+             "He stirs his soup and doesn't eat it. 'It tastes of nothing tonight. Everything tastes of nothing tonight.'"]},
+    crow={1: ["'I sit near the door. One likes to see who leaves.'",
+              "Mrs Gallagher looks at your empty chair. Then at you. She says nothing, which is worse."],
+          2: ["'He's the first. He won't be the last. I've seen hotels like this before.'",
+              "'You keep a chair for her too. Don't think I haven't noticed. I notice everything in black.'"]},
+    tortoise={1: ["'This hotel used to have a band. Twelve players. Or was it two? I always count the trumpets twice.'",
+                  "'Mr Brandt keeps telling me about his soup. I keep pretending I haven't heard. We're very happy.'"],
+              2: ["'Badger was a boy here once, you know. Ran up and down the stairs. Or was that you?'",
+                  "She looks at the empty chair for a long time. 'People leave so quickly these days. It took me years to arrive.'"]},
+    sheep={1: ["'The conservatory is so warm I could cry. In Bergen we'd sell tickets to it.'",
+               "'Your lady, the white one. She used to water the lilies at this time of night. I'm sure of it.'"],
+           2: ["'I told Mrs Demir what I saw. She said I was imagining it. I don't imagine. I'm Norwegian.'",
+               "'Something is wrong in this hotel tonight. The wool on my neck knows it before I do.'"]},
+    stag={1: ["'The narrow door behind me goes down to the pool. Mosaics on the floor, so pretty. They tell you which way to turn things.'",
+              "Count Moretti lowers his voice. 'Madame Popescu is not a real madame. And I, of course, am not a real count. Shh.'"],
+          2: ["'A man goes swimming at midnight and does not come back. In Venezia we would call this an opera.'",
+              "'You look tired, amico. Like a man who has been asking too many questions to people who cannot answer.'"]},
+    stoat={1: ["'Mr Horváth watches the door all night. I watch Mr Horváth. Somebody must.'",
+               "'Have you been to the playroom upstairs? The dollhouse has an attic. Children always hide their treasures in the attic.'"],
+           2: ["'Mr Horváth says he saw nothing. Mr Horváth always says he saw nothing. That's how I know he saw something.'",
+               "'In Bucharest, when someone disappears, we set a plate for them. Just in case. Here they just fold the napkin.'"]},
+    wolf={1: ["'The Countess, the stoat. She thinks I don't see her watching me. I see everything from this corner.'",
+              "Mr Horváth flicks his ash into a teacup. 'You walk like a man looking for something he's already lost.'"],
+          2: ["'Don't look at me like that. I didn't touch him. I don't touch anybody.'",
+              "'Ask the barber. Barbers know who's going somewhere. Nobody gets a shave to stay in bed.'"]},
+    squirrel={1: ["'What time is it? No, don't tell me. Every clock in here says something different anyway.'",
+                  "'I've been meaning to go to the sun terrace all week. Two deckchairs out there, side by side. Nobody ever sits in them.'"],
+              2: ["'I was supposed to meet Badger for a drink at eleven. Or did I dream that? I always dream I'm late.'",
+                  "He checks his watch, shakes it, checks it again. 'Stopped. Twenty past something. Funny, mine did that too last week.'"]},
+    peacock={1: ["'Miss Hare dances with everyone. Everyone except the gentleman in the corner. Wise girl.'",
+                 "'The gramophone sounds tired tonight. Records wear out, you know. Like everything that's played too often.'"],
+             2: ["'He gave me a compliment last night. About my feathers. I'll miss that. Nobody else here notices feathers.'",
+                 "Mrs Mehra closes her fan with a snap. 'Three pieces of a record, scattered about. Someone broke your song, dear.'"]},
+    cat={1: ["Monsieur Fabre mimes opening a little drawer with a key. Then he mimes squinting. Then glasses. He looks very pleased.",
+             "He mimes a waltz with an invisible partner. Halfway through, he lets her go and stares at his empty paws."],
+         2: ["Monsieur Fabre mimes a record breaking in three. He holds up three fingers, then points: here, up, down.",
+             "He mimes knocking on a door. Nobody answers. He knocks again, softer."]},
+    hare={1: ["'Dance with me? No? You never do any more. You used to, with her. The whole room watched.'",
+              "'My room's 21, next to yours, silly. My key's on the hook downstairs, if somebody hung it right.'"],
+          2: ["'The gramophone won't play. Someone smashed the record. Find the pieces and I'll forgive everyone.'",
+              "'Mr Badger stepped on my toes every single Thursday. I'd give anything for a sore toe tonight.'"]},
+    goat={1: ["'Every night there is a masked ball, and every night I am the only one in a mask. Curious, no?'",
+              "'The staircase is the best seat in the house. You see who goes up, who comes down. And who doesn't.'"],
+          2: ["'I counted everyone going up last night. I counted fewer coming down. I am very good at counting.'",
+              "He turns the mask over in his hooves. 'Soon everyone will need one of these. You'll see.'"]},
+    frog={1: ["'Amsterdam has canals, this hotel has corridors. Both go round and round and you end up where you started.'",
+              "'Your watch, sir? Mine says June. The calendar says December. The radiator says August.'"],
+          2: ["'Mr Badger asked me the way, and I sent him to the wine cellar. Downstairs, I said. Always downstairs. Was that wrong?'",
+              "'I've packed my suitcase. Not to leave. Just to feel like I could.'"]},
+    otter={1: ["'The valves on the wall. Four of them. The mosaic shows which. My father taught me: read the floor before you turn the wheel.'",
+               "'Thirty years at sea and I've never once seen the bottom of the ocean. I'd like to see the bottom of this pool.'"],
+           2: ["'I've been down here since dawn. The drain keeps something. Water always keeps something.'",
+               "'The wet prints go to the service door. Not back up to the lounge. Who walks out of a pool into the dark?'"]},
+    raccoon={1: ["'You want a trick? Pick a card. Any card. Oh. I've forgotten the cards. And the trick.'",
+                 "'Room 18 or 19. The keys on the hooks downstairs don't have my name. Nobody ever writes my name.'"],
+             2: ["'Badger gave me a coin once. Real silver. I still have it. Or I had it. Juggled it away.'",
+                 "'There's a new code on Room 23. Lots of doors here have new codes. Mine doesn't even have a door.'"]},
+    bear={1: ["'The wine cellar is that way. Do not tell Mr Whitlock. He counts the bottles. And the drinkers.'",
+              "'In Leningrad the winters are dark. Here it is always night. I am feeling at home.'"],
+          2: ["'Rack three, row four. My favourite bottle. Gone! I will write a very angry letter. In my head.'",
+              "Mr Volkov sits on the bottom step. 'Badger was good man for chess. Always lost. Always smiled. Is rare.'"]},
+    hedgehog={1: ["'Do you know which table is mine? They all have little numbers. I can never read the little numbers.'",
+                  "'Mrs Halvorsen told me the conservatory has lilies. I don't like lilies. They look at you.'"],
+              2: ["'Mrs Halvorsen saw him go into the kitchen. I heard something fall. Between us, we are one good witness.'",
+                  "She holds her bag tighter. 'If people can disappear, so can bags. I'm keeping mine.'"]},
+    owl={1: ["'I keep a diary. Every night the same entry. One day it will be true.'",
+             "'Your swan used to sit with me when she couldn't sleep. We'd look at the stars. She knew all their names.'"],
+         2: ["'Badger and I came here the same summer. 1931. Everyone came in 1931. Nobody remembers leaving.'",
+             "'Don't be frightened of what you find tonight. Be frightened of what you forget.'"]},
+    heron={1: ["'My key is number 12, darling. On the hook, if that clumsy porter put it back.'",
+               "'Miss Hare plays her records too loud. I can hear them through two walls and a lifetime.'"],
+           2: ["'That barber. Bay rum and blood. I told him. I said, your hands are going, Ernesto.'",
+               "She smooths a feather that isn't out of place. 'We're getting fewer. You can feel it in the corridors.'"]},
+    mouse={1: ["'My mother wrote that the hotel had a little chapel. And a pool with a mosaic floor. She wrote about everything twice.'",
+               "'The playroom upstairs has a dollhouse of this hotel. Every room. I looked for my mother's room. I couldn't find it.'"],
+           2: ["'The corridor carpet. Something glinted there this morning. Small and silver. I did not touch it.'",
+               "'In Kyoto, when a guest leaves without saying goodbye, we leave the door open one night. Here they changed the code.'"]},
+    mole={1: ["'The memory, it is a hotel. Rooms open, rooms close. Some you never find again.'",
+              "'A year is a good key, my friend. People write them on the backs of photographs and use them for everything.'"],
+          2: ["'Your friend is gone and you are counting things. Good. Counting is how the mind holds on.'",
+              "'A cufflink, footprints, a table. Three numbers make a code. I study memory, not locks, but they are cousins.'"]},
+)
+
+
+
+def talk(lines):
+    """One line: a plain say. More: the engine cycles through them, one per click."""
+    return {"do": "say", "text": lines[0]} if len(lines) == 1 else {"do": "talk", "lines": lines}
+
+
 def sprite_id(g):
     if g.get("sit") and os.path.exists(os.path.join(here, "characters", g["id"] + "_sit.svg")):
         return g["id"] + "_sit"
@@ -158,11 +263,19 @@ NIGHT_LINES = {
     3: ["{n} starts to say good evening, stops, and starts again. And again.",
         "'Have we been introduced?' asks {n}. 'You look like someone I used to know.'",
         "{n} is counting the doors on the corridor. 'There were more yesterday. Or fewer.'",
-        "{n} smiles too long. 'Lovely night. Lovely night. Lovely night.'"],
+        "{n} smiles too long. 'Lovely night. Lovely night. Lovely night.'",
+        "{n} holds out a paw to shake yours, then forgets why and puts it away.",
+        "'Is it Thursday?' asks {n}. 'It's been Thursday for a very long time.'",
+        "{n} points down the corridor. 'Don't go that way. It comes back.'",
+        "{n} hums your song, the one from the gramophone, but gets the ending wrong."],
     4: ["The face is smooth and blank. A voice like {n}'s says: 'Do I know you, sir?'",
         "No face, just a mask. It turns toward you and says nothing at all.",
         "'I've forgotten my room,' says the mask that used to be {n}. 'I've forgotten my name.'",
-        "The mask tilts. 'She was looking for you,' it says. 'Or was it you looking for her?'"],
+        "The mask tilts. 'She was looking for you,' it says. 'Or was it you looking for her?'",
+        "The mask hums a waltz, very quietly, and stops when you come closer.",
+        "'Which room is yours?' asks the mask. 'Which room is mine? Which room is she in?'",
+        "A voice behind the mask laughs at a joke you didn't hear.",
+        "The mask leans in. 'Everyone in this hotel is waiting for someone. Who are you waiting for?'"],
 }
 LAST_WORDS = {   # night 5: the last four guests
     "hare": "Miss Hare isn't dancing any more. 'The band went home,' she whispers. 'Can you hear the music, though? Follow it, darling.'",
@@ -176,7 +289,7 @@ def write_gd():
     by_room = {}
     for g in sorted(GUESTS, key=lambda g: g["z"]):       # far guests first, so near ones draw on top
         s = {"label": g["name"], "sprite": sprite_id(g), "rect": rect(g), "stages": [g["stages"][0], min(g["stages"][1], 1 if g["id"] in N2 else 2)],
-             "do": [{"do": "say", "text": g["line"]}]}
+             "do": [talk([g["line"]] + MORE.get(g["id"], {}).get(1, []))]}
         if g.get("face"):
             s["face"] = g["face"]
         occ = write_occluder(g)
@@ -185,13 +298,17 @@ def write_gd():
         s["_d"] = depth(g)
         by_room.setdefault(g["room"], []).append(s)
         if g["id"] in N2 and g["stages"][1] >= 2:
-            by_room[g["room"]].append(dict(s, stages=[2, 2], do=[{"do": "say", "text": N2[g["id"]]}]))
+            by_room[g["room"]].append(dict(s, stages=[2, 2], do=[talk([N2[g["id"]]] + MORE.get(g["id"], {}).get(2, []))]))
         idx = GUESTS.index(g)
         for night in range(3, g["stages"][1] + 1):   # later nights: same spot, stranger words
-            text = LAST_WORDS.get(g["id"]) if night == 5 else NIGHT_LINES.get(night, [""])[idx % 4].format(n=g["name"])
-            if not text:
+            if night == 5:
+                texts = [LAST_WORDS[g["id"]]] if g["id"] in LAST_WORDS else []
+            else:
+                lines = NIGHT_LINES.get(night, [])
+                texts = [lines[(idx + k * 3) % len(lines)].format(n=g["name"]) for k in range(3)] if lines else []
+            if not texts:
                 continue
-            later = dict(s, stages=[night, night], do=[{"do": "say", "text": text}])
+            later = dict(s, stages=[night, night], do=[talk(texts)])
             if night >= 4:
                 later["label"] = "A guest"   # masks: you don't know who it is any more
             by_room[g["room"]].append(later)
