@@ -30,6 +30,7 @@ var memory_img: TextureRect
 var busy := false       # a flashback or the ending is playing
 var idle_time := 0.0    # seconds since the last bit of progress (a new flag)
 var idle_flags := -1    # how many flags were set when the clock last reset
+const OUTLINE := preload("res://scripts/outline.gdshader")
 var talk_count := {}    # guest line -> how many times clicked (cycles their lines)
 var nudges := 0         # how many times the fox has "remembered" since then
 var no_chaos := false   # tests: no random doors / lift floors
@@ -66,6 +67,12 @@ func _ready() -> void:
 			GameState.stage = int(arg.substr(8))
 		elif arg.begins_with("--flag="):
 			GameState.set_flag(arg.substr(7))
+		elif arg == "--glow":   # dev: show every hover highlight at once (for screenshots)
+			(func():
+				await get_tree().process_frame
+				for c in layer.get_children():
+					if (c is Node2D and c.get_child_count() == 2) or (c is TextureRect and c.material is ShaderMaterial and (c.material as ShaderMaterial).shader == OUTLINE):
+						c.visible = true).call_deferred()
 		elif arg == "--memory":   # dev: show a flashback (for screenshots)
 			_memory.call_deferred("A memory: rain on the chapel roof, the two of you soaked and laughing too loud. She squeezes your hand. 'Here,' she says.")
 	if dev:
@@ -352,7 +359,13 @@ func _make_button(text: String, rect: Rect2, fill: Color) -> Button:
 
 
 ## An invisible click area on top of the art: glows softly and shows its name on hover.
-func _make_hotspot(text: String, rect: Rect2, dim := false) -> Button:
+func _make_hotspot(text: String, rect: Rect2, dim := false, shape: Variant = null) -> Button:
+	# shape: a polygon (Array of [x, y]) or a node (a guest's outline) shown on hover instead of the box
+	var glow: CanvasItem = null
+	if shape is Array and shape.size() >= 3:
+		glow = _shape_glow(shape)
+	elif shape is CanvasItem:
+		glow = shape
 	var b := Button.new()
 	b.position = rect.position
 	b.size = rect.size
@@ -360,19 +373,47 @@ func _make_hotspot(text: String, rect: Rect2, dim := false) -> Button:
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0, 0, 0, 0.55) if dim else Color(0, 0, 0, 0)
-		if state == "hover" or state == "pressed":
+		if (state == "hover" or state == "pressed") and glow == null:
 			sb.bg_color = Color(0, 0, 0, 0.45) if dim else Color(1, 0.92, 0.75, 0.10)
 			sb.border_color = Color(1, 0.9, 0.7, 0.45)
 			sb.set_border_width_all(2)
 		sb.set_corner_radius_all(8)
 		b.add_theme_stylebox_override(state, sb)
 	b.mouse_entered.connect(func():
+		if glow:
+			glow.visible = true
 		hint.text = fade_text(text)
 		var hw := hint.get_minimum_size().x
 		hint.position = Vector2(clampf(rect.position.x + rect.size.x / 2 - hw / 2, 10, W - hw - 10), maxf(rect.position.y - 30, 100)))
-	b.mouse_exited.connect(func(): hint.text = "")
+	b.mouse_exited.connect(func():
+		if glow:
+			glow.visible = false
+		hint.text = "")
 	layer.add_child(b)
 	return b
+
+
+## The hover highlight in the shape of a thing: faint fill + soft outline.
+func _shape_glow(poly: Array) -> Node2D:
+	var pts := PackedVector2Array()
+	for p in poly:
+		pts.append(Vector2(p[0], p[1]))
+	var n := Node2D.new()
+	var fill := Polygon2D.new()
+	fill.polygon = pts
+	fill.color = Color(1, 0.92, 0.75, 0.08)
+	n.add_child(fill)
+	var line := Line2D.new()
+	line.points = pts
+	line.closed = true
+	line.width = 2.0
+	line.default_color = Color(1, 0.9, 0.7, 0.55)
+	line.antialiased = true
+	line.joint_mode = Line2D.LINE_JOINT_ROUND
+	n.add_child(line)
+	n.visible = false
+	layer.add_child(n)
+	return n
 
 
 # ---------- drawing the room ----------
@@ -412,6 +453,7 @@ func refresh() -> void:
 
 
 func _room_art(id: String) -> Texture2D:
+	id = Rooms.get_room(id).get("art", id)   # a room can borrow another room's art
 	var paths: Array = []
 	# Puzzle progress can swap the art: "art_flags": ["pool_drained"] -> pool_room__pool_drained.svg
 	var flags: Array = Rooms.get_room(id).get("art_flags", [])
@@ -488,7 +530,7 @@ func _draw_art_door(d: Dictionary) -> void:
 	elif state == "forgotten":
 		label = "?"
 	var rc: Array = d["rect"]
-	var b := _make_hotspot(label, Rect2(rc[0], rc[1], rc[2], rc[3]), state == "forgotten")
+	var b := _make_hotspot(label, Rect2(rc[0], rc[1], rc[2], rc[3]), state == "forgotten", ArtRects.get_poly(GameState.room, to))
 	b.pressed.connect(func(): try_door(to))
 
 
@@ -500,15 +542,16 @@ func _draw_spots(r: Dictionary) -> void:
 		var art_rc := ArtRects.get_rect(GameState.room, s.get("label", ""))
 		if has_art and not art_rc.is_empty() and not s.has("sprite"):
 			rc = art_rc
+		var shape: Variant = ArtRects.get_poly(GameState.room, s.get("label", "")) if has_art else null
 		if s.has("sprite"):
 			# From night 4 the faces are gone: blank masks.
-			_draw_sprite(s["sprite"], rc, "blank" if GameState.stage >= 4 else s.get("face", ""), s.get("occ", ""))
+			shape = _draw_sprite(s["sprite"], rc, "blank" if GameState.stage >= 4 else s.get("face", ""), s.get("occ", ""))
 		var rect := Rect2(rc[0], rc[1], rc[2], rc[3])
 		if s.has("sprite"):   # click only the body, not the empty canvas around it
 			rect = Rect2(rc[0] + rc[2] / 4, rc[1] + rc[3] / 20, rc[2] / 2, rc[3] * 9 / 10)
 		var b: Button
 		if has_art:
-			b = _make_hotspot(s.get("label", "?"), rect)
+			b = _make_hotspot(s.get("label", "?"), rect, false, shape)
 		else:
 			b = _make_button(s.get("label", "?"), rect, Color(0.3, 0.22, 0.12, 0.6))
 		b.pressed.connect(func(): run_spot(s))
@@ -517,12 +560,12 @@ func _draw_spots(r: Dictionary) -> void:
 ## A character (or other cut-out) standing in the room: art/characters/<id>.svg,
 ## drawn into the spot's rect and drained of colour like the room.
 ## face: "" (neutral), "sad", "scared" or "laughing" -> <id>_<face>.svg if it exists.
-func _draw_sprite(id: String, rc: Array, face: String = "", occ: String = "") -> void:
+func _draw_sprite(id: String, rc: Array, face: String = "", occ: String = "") -> CanvasItem:
 	var path := "res://art/characters/%s.svg" % id
 	if face != "" and ResourceLoader.exists("res://art/characters/%s_%s.svg" % [id, face]):
 		path = "res://art/characters/%s_%s.svg" % [id, face]
 	if not ResourceLoader.exists(path):
-		return
+		return null
 	var tex: Texture2D = load(path)
 	# Cast shadow: the same silhouette, squashed flat onto the floor and leaning back-right
 	# (the room light comes from the front left). Pivot = the feet (canvas 100,405).
@@ -535,6 +578,19 @@ func _draw_sprite(id: String, rc: Array, face: String = "", occ: String = "") ->
 	sh.skew = SHADOW_SKEW
 	sh.modulate = Color(0.08, 0.06, 0.05, SHADOW_ALPHA)
 	layer.add_child(sh)
+	# hover outline: drawn just behind the guest, so only the line around them shows
+	var ol := TextureRect.new()
+	ol.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ol.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ol.texture = tex
+	ol.position = Vector2(rc[0], rc[1])
+	ol.size = Vector2(rc[2], rc[3])
+	ol.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var om := ShaderMaterial.new()
+	om.shader = OUTLINE
+	ol.material = om
+	ol.visible = false
+	layer.add_child(ol)
 	var t := TextureRect.new()
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE   # must come before size, or the texture's own size wins
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -554,6 +610,7 @@ func _draw_sprite(id: String, rc: Array, face: String = "", occ: String = "") ->
 		o.material = art.material
 		layer.add_child(o)
 	front_index = layer.get_child_count()
+	return ol
 
 
 func _spot_visible(s: Dictionary) -> bool:
@@ -807,6 +864,11 @@ func run_spot(s: Dictionary) -> void:
 		if not GameState.has_item(str(n)):
 			say(s.get("fail", "Nothing happens."))
 			return
+	# a guest you can show something to: {"show": {"item", "flag", "do"}}
+	var show: Dictionary = s.get("show", {})
+	if not show.is_empty() and GameState.has_item(show["item"]) and not GameState.flag(show["flag"]):
+		run_actions(show["do"])
+		return
 	run_actions(s.get("do", []))
 
 
@@ -815,6 +877,14 @@ func run_actions(actions: Array) -> void:
 		match a.get("do", ""):
 			"say":
 				say(a["text"])
+			"cycle":   # turn something step by step: each click shows the next state; the answer state runs "then"
+				var states: Array = a["states"]
+				var n: int = (int(talk_count.get(a["id"], -1)) + 1) % states.size()
+				talk_count[a["id"]] = n
+				say(states[n])
+				if n == int(a["answer"]):
+					run_actions(a.get("then", []))
+					return
 			"talk":   # a guest with several lines: the next one each click (not saved)
 				var lines: Array = a["lines"]
 				var k: String = lines[0]
@@ -833,7 +903,7 @@ func run_actions(actions: Array) -> void:
 			"go":
 				GameState.room = a["room"]
 				# From night 3 the old lift sometimes stops at the wrong floor.
-				if GameState.stage >= 3 and not no_chaos and randf() < 0.3:
+				if GameState.stage >= 3 and not no_chaos and not a.get("exact", false) and randf() < 0.3:
 					GameState.room = ["basement_hall", "lobby", "corridor_1", "corridor_2"].pick_random()
 					say("The lift shudders and stops. This isn't the floor you pressed.")
 			"sleep":

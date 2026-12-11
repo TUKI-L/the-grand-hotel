@@ -10,7 +10,8 @@ sed -i "s/^config\/version=.*/config\/version=\"$V\"/" project.godot
 mkdir -p build && rm -f build/TheGrandHotel.exe build/TheGrandHotel.zip
 "$G" --headless --path . --export-release "Windows Desktop" build/TheGrandHotel.exe >/dev/null 2>&1
 cp tools/Uninstall.bat build/Uninstall.bat
-powershell -NoProfile -Command "Compress-Archive -Force -Path 'build\TheGrandHotel.exe','build\Uninstall.bat' -DestinationPath 'build\TheGrandHotel.zip'"
+cp WALKTHROUGH.md build/Walkthrough.txt
+powershell -NoProfile -Command "Compress-Archive -Force -Path 'build\TheGrandHotel.exe','build\Uninstall.bat','build\Walkthrough.txt' -DestinationPath 'build\TheGrandHotel.zip'"
 git add -A && git commit -qm "Release v$V" || true
 git tag "v$V" && git push -q && git push -q origin "v$V"
 gh release create "v$V" build/TheGrandHotel.zip --title "v$V" --notes "$NOTES"

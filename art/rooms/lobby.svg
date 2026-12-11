@@ -588,6 +588,18 @@
 <polygon points="538.6,448.8 594.9,448.8 594.9,445.4 538.6,445.4" fill="#e8dfcc" stroke="#1e1b18" stroke-width="1.2" stroke-linejoin="round" />
 <ellipse cx="727.5" cy="440.7" rx="18" ry="6" fill="#b08d57" stroke="#1e1b18" stroke-width="2"/>
 <path d="M717.5 436.7 q0 -18 -10 -22 q10 -4 10 -4 q10 0 10 4 q-10 4 -10 22 Z" fill="#d2b47a" stroke="#1e1b18" stroke-width="2"/>
+<polygon points="537.0,430.5 533.6,438.7 533.6,379.0 537.0,372.6" fill="#473121" stroke="#1e1b18" stroke-width="1.8" stroke-linejoin="round" />
+<polygon points="490.7,372.6 537.0,372.6 533.6,379.0 485.9,379.0" fill="#8d7360" stroke="#1e1b18" stroke-width="1.8" stroke-linejoin="round" />
+<polygon points="485.9,438.7 533.6,438.7 533.6,379.0 485.9,379.0" fill="#6e4c34" stroke="#1e1b18" stroke-width="1.8" stroke-linejoin="round" />
+<polygon points="491.3,427.9 528.2,427.9 528.2,384.5 491.3,384.5" fill="#1e1b18" stroke="#1e1b18" stroke-width="1.2" stroke-linejoin="round" />
+<ellipse cx="498.8" cy="395.4" rx="2.7" ry="2.7" fill="#d2b47a" stroke="#1e1b18" stroke-width="0.8" opacity="1.00"/>
+<ellipse cx="498.8" cy="411.7" rx="2.7" ry="2.7" fill="#d2b47a" stroke="#1e1b18" stroke-width="0.8" opacity="1.00"/>
+<ellipse cx="509.7" cy="395.4" rx="2.7" ry="2.7" fill="#d2b47a" stroke="#1e1b18" stroke-width="0.8" opacity="1.00"/>
+<ellipse cx="509.7" cy="411.7" rx="2.7" ry="2.7" fill="#d2b47a" stroke="#1e1b18" stroke-width="0.8" opacity="1.00"/>
+<ellipse cx="520.5" cy="395.4" rx="2.7" ry="2.7" fill="#d2b47a" stroke="#1e1b18" stroke-width="0.8" opacity="1.00"/>
+<ellipse cx="520.5" cy="411.7" rx="2.7" ry="2.7" fill="#d2b47a" stroke="#1e1b18" stroke-width="0.8" opacity="1.00"/>
+<line x1="498.8" y1="411.8" x2="512.4" y2="442.5" stroke="#6e2f35" stroke-width="2.0" opacity="1.00" stroke-linecap="round"/>
+<line x1="520.5" y1="395.5" x2="535.4" y2="440.5" stroke="#3c4a6a" stroke-width="2.0" opacity="1.00" stroke-linecap="round"/>
 <polygon points="241.7,535.2 357.8,535.2 328.0,573.2 199.6,573.2" fill="#1e1b18" opacity="0.16" />
 <polygon points="249.4,537.3 346.0,537.3 321.7,567.3 217.0,567.3" fill="#1e1b18" opacity="0.26" />
 <polygon points="225.1,570.0 352.4,570.0 316.1,619.9 172.7,619.9" fill="#1e1b18" opacity="0.16" />

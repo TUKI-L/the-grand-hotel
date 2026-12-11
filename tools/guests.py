@@ -84,7 +84,7 @@ N2 = dict(
     hedgehog="Mrs Demir hugs her bag. 'Something dropped in the kitchen last night, I heard it. Soft. Like a glove.'",
     stag="Count Moretti nods at the narrow door. 'Il signor Badger went through there, very late. To swim! At his age!'",
     stoat="Madame Popescu smooths her wrap. 'Wet paw prints on the floor this morning. Everyone pretends not to see them.'",
-    wolf="Mr Horváth keeps his eyes on the narrow door. 'He went in there. Towards the water. He didn't come back out.'",
+    wolf="Mr Horváth keeps his eyes on the door. 'I saw nothing. I was watching the door all night, and nothing came through it.'",
     squirrel="Mr MacLeod checks his watch. 'Badger? Late, like me. Wasn't he going for a swim? Who swims at midnight?'",
     peacock="Mrs Mehra fans herself. 'He smelled of shaving soap and wine. A strange perfume for a gentleman.'",
     cat="Monsieur Fabre mimes a razor at his chin, then a bottle, then wipes his paws. He points down.",
@@ -197,6 +197,13 @@ MORE = dict(
 
 
 
+# Night 2: show a guest something and they tell you more (engine: spot "show").
+SHOW = dict(
+    wolf={"item": "cufflink", "flag": "horvath_talked", "do": [{"do": "flag", "flag": "horvath_talked"}, {"do": "say", "text":
+          "Mr Horváth sees Mr Badger's cufflink and his ears go flat. 'All right. I saw him. At the telephone at reception, before midnight. Three calls: the lady who taught him to dance, the professor who studies memory, and the old bird he came here with in 1931. Then he went towards the water. Happy?'"}]},
+)
+
+
 def talk(lines):
     """One line: a plain say. More: the engine cycles through them, one per click."""
     return {"do": "say", "text": lines[0]} if len(lines) == 1 else {"do": "talk", "lines": lines}
@@ -298,7 +305,10 @@ def write_gd():
         s["_d"] = depth(g)
         by_room.setdefault(g["room"], []).append(s)
         if g["id"] in N2 and g["stages"][1] >= 2:
-            by_room[g["room"]].append(dict(s, stages=[2, 2], do=[talk([N2[g["id"]]] + MORE.get(g["id"], {}).get(2, []))]))
+            n2 = dict(s, stages=[2, 2], do=[talk([N2[g["id"]]] + MORE.get(g["id"], {}).get(2, []))])
+            if g["id"] in SHOW:
+                n2["show"] = SHOW[g["id"]]
+            by_room[g["room"]].append(n2)
         idx = GUESTS.index(g)
         for night in range(3, g["stages"][1] + 1):   # later nights: same spot, stranger words
             if night == 5:

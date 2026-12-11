@@ -4,7 +4,7 @@ Godot 4.7.2, GDScript, 2D point-and-click puzzle game. Boss is a hobby dev.
 
 ## Working with Boss
 - Boss comes up with the ideas, Claude builds. Ask open questions; only offer options when asked. Don't invent story/content without checking.
-- Always number questions (continue from the last number used; we're at 81) so Boss can answer "31. yes".
+- Always number questions (continue from the last number used; we're at 94) so Boss can answer "31. yes".
 - Casual tone. Money in euro. Be usage efficient: short replies, small slices, no re-explaining.
 - Make sure the plan is clear before coding.
 - Godot exe (console): `C:\Users\tukil\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`
@@ -56,6 +56,7 @@ Wake in your room → explore → find memory objects → solve puzzle → memor
 
 ### Puzzles in (Boss approved)
 - Stage 1: photo ("1931") → drawer code → glasses; luggage tags → hang 4 keys on hooks (Heron 12, Badger 23, Hare 21, Owl 9) → leftover pool key; menu card → set the table (spoon, bread plate, teacup, flower) → first swan memory; mosaic → pool valves (shell, fish, wave, moon) → white feather. Sleep requires memory_table + got_feather.
+- Added (Claude, Boss said add all): N1 dollhouse model → ring under her chair; N2 show cufflink to Horváth (engine: guest `show`) → switchboard 21,16,9; N3 Room 21 mirror → suitcase, lift card → button panel B,2,G,1 → lost_floor (art alias "art"); N4 desk lamp + feather `cycle` → swan shadow.
 - Stage 2: Mr Badger missing; note at reception + cufflink (7) + footprints (4) + table 2 → code 742 opens Room 23: blood stain, pocket watch "1931" (memories mixing), record piece. 3 record pieces (lounge, Room 23, pool drain) → gramophone plays "your song". Sleep requires got_watch + memory_record.
 
 ## Characters & guests (built)
@@ -79,6 +80,8 @@ Wake in your room → explore → find memory objects → solve puzzle → memor
 - Git repo, public on GitHub: https://github.com/TUKI-L/the-grand-hotel (push after commits). Commit after each working slice.
 - New version for friends: `sh tools/release.sh 0.2.0 "notes"` (tests, builds, zips, tags, uploads a GitHub Release).
 - Playtest mod (temporary): `scripts/playtest.gd` autoload, B = bug report (screenshot + state + comment), N = skip mission, M = skip night, into `playtest_reports/` next to the exe. Remove: delete the file + `Playtest=` line in project.godot.
+- `WALKTHROUGH.md`: full solution for testers (Bulgarian), shipped in the zip as Walkthrough.txt. Update it when puzzles change.
+- Hover outlines: room scripts' `r.spot` write `tools/polys/` (convex hull); hand-placed spots get `tools/auto_polys.py` (hull of drawn parts inside the rect). After room changes: room script → guests.py → auto_polys.py → build_rects.py. Guests get a sprite outline shader. Dev: `-- --glow` shows all outlines.
 - `TODO.md`: task list + changelog. `PLAYTEST.md`: click-through checklist. `art/STYLE.md`: shared art guide.
 - Assets: `art/rooms/`, `art/characters/`, `audio/music/`, `audio/sfx/`.
 - Art workflow: rooms are Python scripts using `tools/roomkit.py` (3D boxes, high camera). Haiku writes room scripts from STYLE.md, Claude renders (headless Edge screenshot), checks and fixes, Boss reviews.

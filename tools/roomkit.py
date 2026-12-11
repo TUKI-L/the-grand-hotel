@@ -58,6 +58,7 @@ class Room:
         self.defs = []
         self.parts = []
         self.spots = {}
+        self.polys = {}    # outline of each spot on screen (convex hull), for the hover highlight
         self.front_parts = []
         self._back_parts = None
         self.tag = None    # depth given to raw svg parts (inherits the last solid drawn)
@@ -148,6 +149,7 @@ class Room:
         x0, y0 = max(0, min(xs)), max(0, min(ys))
         x1, y1 = min(W, max(xs)), min(645, max(ys))   # keep clear of the inventory bar
         self.spots[name] = [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]
+        self.polys[name] = [[round(min(max(px, 0), W)), round(min(max(py, 0), 645))] for px, py in _hull(s)]
 
     def save(self, path):
         svg = ['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 %d %d" width="%d" height="%d">' % (W, H, W, H),
@@ -162,6 +164,25 @@ class Room:
             os.remove(fpath)
         for k, v in self.spots.items():
             print("%-12s rect %s" % (k, v))
+
+
+def _hull(points):
+    """Convex hull (monotone chain) of 2D points, counter-clockwise."""
+    pts = sorted(set((round(x, 1), round(y, 1)) for x, y in points))
+    if len(pts) < 3:
+        return pts
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
 
 
 # =====================================================================
@@ -366,6 +387,10 @@ def finish(r, path):
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, os.path.basename(path).replace(".svg", ".json")), "w", encoding="utf-8") as f:
         json.dump(r.spots, f, indent=1)
+    pdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "polys")
+    os.makedirs(pdir, exist_ok=True)
+    with open(os.path.join(pdir, os.path.basename(path).replace(".svg", ".json")), "w", encoding="utf-8") as f:
+        json.dump(r.polys, f)
 
 
 def stairs(r, name, x0, x1, up=True, n=9, h=2.4, z=0.0):

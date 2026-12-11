@@ -99,6 +99,7 @@ for x in (-0.25, 0.25):
     r.ellipse_on_wall(x, 0.79, 0.09, 0.05, C["paper"], z=2.0, sw=1.5)
     r.box(x - 0.08, x + 0.08, 0.76, 0.82, 1.9, 2.1, C["paper"], sw=1)
 chair(-0.25, 2.45, color=C["wood"], back="near")   # near chair, back toward the camera
+r.spot("Her chair", (-1.2, 0, 1.7), (-0.7, 1.0, 2.2))                 # the side chair: hers
 r.spot("Your table", (-0.5, 0, 1.55), (0.5, 1.0, 2.25))
 r.spot("Your table, set for two", (-0.5, 0, 1.55), (0.5, 1.0, 2.25))
 

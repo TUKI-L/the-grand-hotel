@@ -10,6 +10,7 @@ if errorlevel 2 exit /b
 rmdir /s /q "%APPDATA%\Godot\app_userdata\The Grand Hotel" 2>nul
 del /q "%~dp0TheGrandHotel.exe" 2>nul
 del /q "%~dp0TheGrandHotel.pck" 2>nul
+del /q "%~dp0Walkthrough.txt" 2>nul
 echo The Grand Hotel has been removed. Goodnight.
 timeout /t 3 >nul
 rem the script deletes itself (and the folder, if it is now empty) after it closes

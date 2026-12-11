@@ -14,6 +14,7 @@ Short task list. CLAUDE.md has the overview; this has the details and a changelo
 - [ ] Off-site backup (GitHub private repo?)
 
 ## Changelog
+- 2026-12-11: v0.4.0: 6 new puzzles (dollhouse ring, Horváth + switchboard, mirror, lost floor via lift, shadow swan), hover outlines in the shape of things, WALKTHROUGH.md in the zip.
 - 2026-12-11: v0.3.0: guests have 3 lines per night that cycle on click (talk action, MORE in guests.py), playtest keys N skip mission / M skip night.
 - 2026-12-11: v0.2.2: Count Moretti sits in the middle of the lounge sofa (was clipping through it).
 - 2026-12-10: playtest mod (v0.2.1): press B for a bug report with screenshot, game state and comment.

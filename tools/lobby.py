@@ -83,6 +83,16 @@ r.box(-0.9, -0.4, dk_h + 0.07, dk_h + 0.1, 2.2, 2.45, C["paper"], sw=1.2)
 bx, by = P(0.8, dk_h + 0.07, 2.25)
 r.raw('<ellipse cx="%.1f" cy="%.1f" rx="18" ry="6" fill="%s" stroke="%s" stroke-width="2"/>' % (bx, by, C["brass"], C["ink"]))
 r.raw('<path d="M%.1f %.1f q0 -18 -10 -22 q10 -4 10 -4 q10 0 10 4 q-10 4 -10 22 Z" fill="%s" stroke="%s" stroke-width="2"/>' % (bx - 10, by - 4, C["brass_lt"], C["ink"]))
+# the night switchboard: a small upright board with jacks, on the left end of the desk
+sw_y0 = dk_h + 0.07
+r.box(-1.42, -0.98, sw_y0, sw_y0 + 0.55, 1.98, 2.2, C["wood"], sw=1.8)
+r.wall_rect(-1.37, -1.03, sw_y0 + 0.1, sw_y0 + 0.5, C["ink"], z=2.202, sw=1.2)
+for jx in (-1.3, -1.2, -1.1):
+    for jy in (sw_y0 + 0.4, sw_y0 + 0.25):
+        r.ellipse_on_wall(jx, jy, 0.025, 0.025, C["brass_lt"], z=2.204, sw=0.8)
+r.line3((-1.3, sw_y0 + 0.25, 2.205), (-1.15, sw_y0 + 0.02, 2.35), C["wine"], sw=2)       # a cord hanging out
+r.line3((-1.1, sw_y0 + 0.4, 2.205), (-0.95, sw_y0 + 0.02, 2.3), C["navy_lt"], sw=2)
+r.spot("Switchboard", (-1.45, sw_y0, 1.98), (-0.95, sw_y0 + 0.58, 2.35))
 r.spot("Note at reception", (dk_x0, 0, dk_z0), (dk_x1, dk_h + 0.1, dk_z1))
 r.spot("Mr Badger", (dk_x0, 0, dk_z0), (dk_x1, dk_h + 0.1, dk_z1))
 

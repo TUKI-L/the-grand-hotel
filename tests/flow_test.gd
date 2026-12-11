@@ -51,7 +51,11 @@ func _ready() -> void:
 	walk(["corridor_2", "corridor_1", "kids_playroom"])
 	spot("kids_playroom", "Dollhouse attic"); spot("kids_playroom", "Music box")
 	check(GameState.flag("memory_musicbox"), "music box memory")
-	walk(["corridor_1", "corridor_2", "your_room"])
+	spot("kids_playroom", "Dollhouse")
+	walk(["corridor_1", "grand_staircase", "lobby", "dining_room"])
+	spot("dining_room", "Her chair")
+	check(GameState.flag("memory_ring"), "ring memory")
+	walk(["lobby", "grand_staircase", "corridor_1", "corridor_2", "your_room"])
 	spot("your_room", "Bed")
 	await get_tree().create_timer(7.0).timeout
 	check(GameState.stage == 2, "sleep -> Night 2")
@@ -79,7 +83,13 @@ func _ready() -> void:
 	walk(["corridor_2", "corridor_1", "grand_staircase", "lobby", "music_room"])
 	spot("music_room", "Gramophone")
 	check(GameState.flag("memory_record"), "gramophone plays")
-	walk(["lobby", "grand_staircase", "corridor_1", "barber_shop"])
+	walk(["lobby", "lounge"])
+	guest("lounge", "Mr László Horváth")
+	check(GameState.flag("horvath_talked"), "Horváth talks when shown the cufflink")
+	walk(["lobby"])
+	spot("lobby", "Switchboard"); seq(["Room 21", "Room 16", "Room 9"])
+	check(GameState.flag("heard_call"), "switchboard call")
+	walk(["grand_staircase", "corridor_1", "barber_shop"])
 	spot("barber_shop", "Appointment book")
 	walk(["corridor_1", "lift"]); spot("lift", "B")
 	walk(["wine_cellar"]); spot("wine_cellar", "Second rack")
@@ -120,7 +130,18 @@ func _ready() -> void:
 	walk(["guest_wing", "corridor_1", "corridor_2", "sun_terrace"])
 	spot("sun_terrace", "Her deckchair"); seq(["A blue scarf"])
 	check(GameState.flag("memory_terrace"), "terrace memory")
-	walk(["corridor_2", "your_room"])
+	walk(["corridor_2", "room_21"])
+	spot("room_21", "Mirror"); spot("room_21", "Suitcase")
+	check(GameState.flag("memory_mirror"), "mirror memory")
+	walk(["corridor_2", "lift"]); spot("lift", "B")
+
+	spot("basement_hall", "Card by the lift")
+	walk(["lift"]); spot("lift", "Button panel"); seq(["B", "2", "G", "1"])
+	check(GameState.room == "lost_floor", "lift goes to the lost floor")
+	spot("lost_floor", "A door with no number")
+	check(GameState.flag("memory_lostfloor"), "lost floor memory")
+	walk(["lift"]); spot("lift", "2")
+	walk(["your_room"])
 	await sleep_to(4)
 
 	# ---- Night 4 ----
@@ -153,6 +174,9 @@ func _ready() -> void:
 	spot("observatory", "Star chart")
 	spot("observatory", "Telescope"); seq(["Deneb", "Sadr", "Gienah", "Albireo"])
 	walk(["top_landing", "corridor_2", "your_room"])
+	for i in 5:
+		spot("your_room", "Desk lamp")
+	check(GameState.flag("memory_shadow"), "shadow memory")
 	await sleep_to(5)
 
 	# ---- Night 5 ----
@@ -182,7 +206,7 @@ func _ready() -> void:
 
 	# ---------- every room has art and every door/spot has a click area ----------
 	for id in Rooms.DATA:
-		var has := ResourceLoader.exists("res://art/rooms/%s.svg" % id)
+		var has := ResourceLoader.exists("res://art/rooms/%s.svg" % Rooms.get_room(id).get("art", id))
 		check(has, "art for " + id)
 		if not has:
 			continue
@@ -224,6 +248,16 @@ func spot(room: String, label: String) -> void:
 			main.run_spot(s)
 			return
 	check(false, "visible spot '%s' in %s" % [label, room])
+
+
+## Click a guest (their spots come from scripts/guests.gd).
+func guest(room: String, label: String) -> void:
+	check(GameState.room == room, "in %s before '%s'" % [room, label])
+	for s in Guests.for_room(room):
+		if s.get("label") == label and main._spot_visible(s):
+			main.run_spot(s)
+			return
+	check(false, "visible guest '%s' in %s" % [label, room])
 
 
 func code(c: String) -> void:

@@ -15,7 +15,22 @@ for room, spots in rooms.items():
         v = [max(0, x), max(0, y), w, h]
         lines.append('\t\t%s: %s,' % (json.dumps(k), json.dumps(v)))
     lines.append("\t},")
+lines += ["}", "", "## Outline of each spot on screen (convex hull of its 3D box), for the hover highlight.", "const POLYS := {"]
+allp = {}
+for f in sorted(glob.glob(os.path.join(here, "polys_auto", "*.json"))):   # tools/auto_polys.py: hand-placed spots
+    allp.setdefault(os.path.basename(f)[:-5], {}).update(json.load(open(f, encoding="utf-8")))
+for f in sorted(glob.glob(os.path.join(here, "polys", "*.json"))):        # room scripts' own r.spot outlines win
+    allp.setdefault(os.path.basename(f)[:-5], {}).update(json.load(open(f, encoding="utf-8")))
+for room, polys in sorted(allp.items()):
+    if not polys:
+        continue
+    lines.append('\t"%s": {' % room)
+    for k, v in polys.items():
+        lines.append('\t\t%s: %s,' % (json.dumps(k), json.dumps(v)))
+    lines.append("\t},")
 lines += ["}", "", "", "static func get_rect(room: String, key: String) -> Array:",
-          "\treturn RECTS.get(room, {}).get(key, [])", ""]
+          "\treturn RECTS.get(room, {}).get(key, [])", "", "",
+          "static func get_poly(room: String, key: String) -> Array:",
+          "\treturn POLYS.get(room, {}).get(key, [])", ""]
 open(os.path.join(here, "..", "scripts", "art_rects.gd"), "w", encoding="utf-8").write("\n".join(lines))
 print("rooms with rects:", ", ".join(rooms))
